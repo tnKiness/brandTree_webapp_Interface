@@ -1,0 +1,63 @@
+<!-- ============================================================================
+     CARD — Cây Thương Hiệu (Modern Soft)
+     CSS: css/components.css (§3,§4,§5). Base .card (+ --hover --flat --pad-0)
+     Biến thể trang: card-post (Cộng đồng) · card-video · card-article · card-template (Kinh nghiệm)
+     ============================================================================ -->
+
+<!-- ===== Card cơ bản ===== -->
+<div class="card">
+  <h3 class="card__title">Câu chuyện của Tiệm</h3>
+  <p class="card__meta">Elevation mềm · viền hairline · radius 14px</p>
+  <div class="card__foot">
+    <button class="btn btn--soft"><svg class="icon icon--sm"><use href="#i-book-open"></use></svg> Đọc 3 phút</button>
+    <button class="btn btn--ghost btn--sm">Lưu</button>
+  </div>
+</div>
+
+<!-- ===== card-post — bài Cộng đồng ===== -->
+<article class="card">
+  <div class="post__head">
+    <span class="avatar avatar--sm">T</span>
+    <div>
+      <div class="post__author">Tiệm Bưởi Năm Rành</div>
+      <div class="post__time">2 giờ trước · Chờ admin duyệt</div>
+    </div>
+    <span class="badge badge--pending" style="margin-left:auto">Chờ duyệt</span>
+  </div>
+  <p class="post__body">Hỏi: nên in nhãn ở đâu cho rẻ mà đẹp bà con ơi?</p>
+  <div class="card__foot">
+    <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg> 8 trả lời</button>
+    <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+  </div>
+</article>
+
+<!-- ===== card-video — Kinh nghiệm (xem nhanh) ===== -->
+<a class="card card--hover card--pad-0" href="#" style="display:block;text-decoration:none;color:inherit">
+  <img class="card__media" src="../assets/images/tree-model.jpg" alt="">
+  <div class="card__body">
+    <h3 class="card__title" style="font-size:var(--text-md)">Chụp ảnh món hàng bằng điện thoại</h3>
+    <p class="card__meta">Video · 1–2 phút</p>
+  </div>
+</a>
+
+<!-- ===== card-article — Ví dụ thực tiễn ===== -->
+<a class="card card--hover" href="#" style="display:flex;gap:var(--space-4);text-decoration:none;color:inherit">
+  <img src="../assets/images/profile-2a.jpg" alt="" style="width:96px;height:96px;border-radius:var(--radius-sm);object-fit:cover;flex:none">
+  <div>
+    <h3 class="card__title" style="font-size:var(--text-md)">Anh Tám nuôi ong: dán tem QR, khách tin hẳn</h3>
+    <p class="card__meta">Đọc 4 phút · Chuyện thật</p>
+    <span class="badge badge--success" style="margin-top:var(--space-2)">Chuyện thật</span>
+  </div>
+</a>
+
+<!-- ===== card-template — Mẫu lấy về dùng ===== -->
+<div class="card" style="display:flex;align-items:center;gap:var(--space-4)">
+  <span style="width:48px;height:48px;flex:none;border-radius:var(--radius-sm);background:var(--surface-tint);display:grid;place-items:center;color:var(--brand-strong)">
+    <svg class="icon icon--lg"><use href="#i-tag"></use></svg>
+  </span>
+  <div style="flex:1;min-width:0">
+    <h3 class="card__title" style="font-size:var(--text-md)">Mẫu bài đăng khuyến mãi</h3>
+    <p class="card__meta">Sửa vài chữ là đăng được ngay</p>
+  </div>
+  <button class="btn btn--soft btn--sm"><svg class="icon icon--sm"><use href="#i-download"></use></svg> Dùng mẫu này</button>
+</div>

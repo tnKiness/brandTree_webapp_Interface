@@ -1,0 +1,24 @@
+<!-- ============================================================================
+     ROOM CARD (Studio) — Cây Thương Hiệu | CSS: components.css (§12) + layout.css (§STUDIO)
+     Thẻ chọn phòng chat ở màn Studio. Đặt trong .room-grid (2 cột mobile / 4 cột desktop).
+     Icon = PNG minh hoạ brand (không dùng Lucide cho nhóm này — xem ICON-MAP §4).
+     aria-label bắt buộc: nhãn có <br> nên tên đọc bằng screen reader sẽ dính chữ.
+     ============================================================================ -->
+<div class="room-grid">
+  <button class="room-card" data-room="story" aria-label="Câu chuyện của Tiệm">
+    <span class="room-card__icon"><img src="../assets/icons/re.png" alt=""></span>
+    <span class="room-card__label">Câu chuyện<br>của Tiệm</span>
+  </button>
+  <button class="room-card" data-room="post" aria-label="Bài đăng mạng xã hội">
+    <span class="room-card__icon"><img src="../assets/icons/la.png" alt=""></span>
+    <span class="room-card__label">Bài đăng<br>mạng xã hội</span>
+  </button>
+  <button class="room-card" data-room="image" aria-label="Sáng tạo hình ảnh">
+    <span class="room-card__icon"><img src="../assets/icons/hoa-thom.png" alt=""></span>
+    <span class="room-card__label">Sáng tạo<br>hình ảnh</span>
+  </button>
+  <button class="room-card" data-room="video" aria-label="Sáng tạo video">
+    <span class="room-card__icon"><img src="../assets/icons/gio.png" alt=""></span>
+    <span class="room-card__label">Sáng tạo<br>video</span>
+  </button>
+</div>

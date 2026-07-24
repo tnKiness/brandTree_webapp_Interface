@@ -1,0 +1,321 @@
+/* ============================================================================
+   CÂY THƯƠNG HIỆU — RESPONSIVE LAYOUT BASE
+   3 pattern chuyển hình thái Desktop → Mobile:
+     1. rail-to-bottomnav   (Left Rail  ↔  Bottom Nav + Sidebar)
+     2. modal-to-sheet      (Modal giữa ↔  Bottom Sheet)
+     3. drawer-to-page      (Drawer phải↔  Sub-page full)
+   Breakpoint: >= 1024px = Desktop. Import sau tokens.css + base.css.
+   ============================================================================ */
+
+/* ---------- App shell chung ---------- */
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface-page);
+}
+.app__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+   PATTERN 1 — RAIL ↔ BOTTOM NAV
+   Markup:
+     <nav class="nav" data-nav>
+       <div class="nav__rail-head">…logo, brand switcher, account…</div>  (chỉ desktop)
+       <ul class="nav__items"> <li class="nav__item is-active">…</li> … </ul>
+     </nav>
+   ============================================================================ */
+.nav {
+  background: var(--surface-card);
+  z-index: var(--z-nav);
+}
+.nav__items { list-style: none; margin: 0; padding: 0; display: flex; }
+.nav__item {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap-min);
+  color: var(--text-muted);
+  background: none; border: none;
+  cursor: pointer;
+}
+.nav__item.is-active { color: var(--brand); font-weight: var(--weight-body-semibold); }
+/* nút Studio nổi (giữa) */
+.nav__item--raised .nav__icon-box {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--text-on-dark);
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--dur-base), transform var(--dur-base) var(--ease-snappy);
+}
+.nav__item--raised:hover .nav__icon-box { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+/* -- MOBILE (default, < 1024px): bottom nav -- */
+@media (max-width: 1023.98px) {
+  .app { flex-direction: column; }
+  .nav {
+    position: sticky; bottom: 0; order: 99;
+    border-top: var(--hairline) solid var(--border-hairline);
+    box-shadow: 0 -4px 16px rgba(25,25,25,.06);
+    padding: var(--space-2) var(--space-2) 10px;
+  }
+  .nav__rail-head { display: none; }               /* head → chuyển vào sidebar */
+  .nav__items {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr 1fr;       /* Studio giữa rộng hơn */
+    align-items: end;
+  }
+  .nav__item { flex-direction: column; gap: 3px; font-size: var(--text-sm2); padding: var(--space-1); color: var(--text-muted); position: relative; }
+  /* trạng thái tab đang chọn — rõ ràng là menu chuyển màn hình */
+  .nav--bottom .nav__item.is-active { color: var(--brand); font-weight: var(--weight-body-semibold); }
+  .nav--bottom .nav__item.is-active::after {
+    content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 3px; border-radius: var(--radius-pill); background: var(--brand);
+  }
+  .nav--bottom .nav__item--raised.is-active::after { display: none; } /* nút nổi đã tự nổi bật */
+}
+
+/* -- DESKTOP (>= 1024px): left rail -- */
+@media (min-width: 1024px) {
+  .nav {
+    width: var(--rail-w); flex: none;
+    height: 100vh; position: sticky; top: 0;
+    border-right: var(--hairline) solid var(--border-hairline);
+    display: flex; flex-direction: column; gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    overflow-y: auto;
+  }
+  .nav__items { flex-direction: column; gap: var(--space-1); }
+  .nav__item { padding: var(--space-3); border-radius: var(--radius-btn); transition: background var(--dur-fast); }
+  .nav__item:hover { background: var(--surface-muted); }
+  .nav__item.is-active { background: var(--surface-tint); color: var(--brand-strong); }
+}
+
+/* ============================================================================
+   PATTERN 2 — MODAL ↔ BOTTOM SHEET
+   Markup:
+     <div class="overlay" data-overlay hidden>
+       <div class="overlay__scrim" data-close></div>
+       <div class="sheet"> <div class="sheet__grab"></div> …nội dung… </div>
+     </div>
+   ============================================================================ */
+.overlay {
+  position: fixed; inset: 0; z-index: var(--z-overlay);
+  display: flex;
+}
+.overlay[hidden] { display: none; }
+.overlay__scrim {
+  position: absolute; inset: 0;
+  background: var(--scrim-soft);
+  backdrop-filter: var(--scrim-blur);
+  -webkit-backdrop-filter: var(--scrim-blur);
+  animation: scrim-in var(--dur-base) ease;
+}
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+.sheet {
+  position: relative;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xl);
+  display: flex; flex-direction: column;
+}
+.sheet__grab { display: none; }
+
+/* -- MOBILE: bottom sheet trượt đáy -- */
+@media (max-width: 1023.98px) {
+  .overlay { align-items: flex-end; }
+  .sheet {
+    width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    padding: var(--space-3) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    animation: sheet-up var(--dur-base) var(--ease-snappy);
+  }
+  .sheet__grab {
+    display: block; width: 36px; height: 4px; margin: 0 auto var(--space-4);
+    background: var(--border-strong); border-radius: var(--radius-pill);
+  }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* -- DESKTOP: modal căn giữa -- */
+@media (min-width: 1024px) {
+  .overlay { align-items: center; justify-content: center; padding: var(--space-6); }
+  .sheet {
+    width: min(520px, 100%);
+    max-height: 85vh;
+    border-radius: var(--radius-sheet);
+    padding: var(--space-6);
+    animation: modal-in var(--dur-base) var(--ease-snappy);
+  }
+}
+@keyframes modal-in { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ============================================================================
+   PATTERN 3 — DRAWER ↔ SUB-PAGE
+   Markup:
+     <section class="panel" data-panel hidden>
+       <header class="panel__head"> <button data-back>‹</button> <h2>Sổ tay</h2> </header>
+       <div class="panel__body">…</div>
+     </section>
+   ============================================================================ */
+.panel {
+  background: var(--surface-card);
+  z-index: var(--z-drawer);
+  display: flex; flex-direction: column;
+}
+.panel[hidden] { display: none; }
+.panel__head {
+  flex: none; display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: var(--hairline) solid var(--border-hairline);
+}
+.panel__body { flex: 1; overflow-y: auto; padding: var(--space-4); }
+
+/* -- MOBILE: full-screen sub-page -- */
+@media (max-width: 1023.98px) {
+  .panel {
+    position: fixed; inset: 0;
+    animation: page-in var(--dur-base) var(--ease-snappy);
+  }
+}
+@keyframes page-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+/* -- DESKTOP: side-drawer trượt phải (không rời trang) -- */
+@media (min-width: 1024px) {
+  .panel {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(440px, 100%);
+    border-left: var(--hairline) solid var(--border-hairline);
+    box-shadow: var(--shadow-xl);
+    animation: drawer-in var(--dur-base) var(--ease-snappy);
+  }
+  /* scrim đi kèm drawer trên desktop */
+  .panel-scrim { position: fixed; inset: 0; background: var(--scrim-soft); backdrop-filter: var(--scrim-blur); -webkit-backdrop-filter: var(--scrim-blur); z-index: calc(var(--z-drawer) - 1); }
+  .panel-scrim[hidden] { display: none; }
+}
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+/* ---------- SIDEBAR overlay (mobile-only) — chứa rail-head ---------- */
+.sidebar { display: none; }
+@media (max-width: 1023.98px) {
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: min(320px, 86vw); z-index: var(--z-drawer);
+    display: flex; flex-direction: column; gap: var(--space-4);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-xl);
+    padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom,0px));
+    overflow-y: auto;
+    animation: page-in var(--dur-base) var(--ease-snappy);
+  }
+  .sidebar[hidden] { display: none; }
+  .sidebar-scrim { position: fixed; inset: 0; background: var(--scrim-soft); backdrop-filter: var(--scrim-blur); -webkit-backdrop-filter: var(--scrim-blur); z-index: calc(var(--z-drawer) - 1); }
+  .sidebar-scrim[hidden] { display: none; }
+}
+
+/* ---------- Container tiện ích ---------- */
+.container { width: 100%; max-width: 720px; margin-inline: auto; padding-inline: var(--space-4); }
+@media (min-width: 1024px) { .container { max-width: 960px; padding-inline: var(--space-6); } }
+
+/* ============================================================================
+   PHASE 0 — SCAFFOLD PAGE (responsive gom chung)
+   ============================================================================ */
+/* Hai nav cùng tồn tại trong 1 file, tự ẩn/hiện theo breakpoint */
+.nav--rail   { display: none; }
+@media (min-width: 1024px) {
+  .nav--rail   { display: flex; }
+  .nav--bottom { display: none; }
+}
+
+/* Tiện ích hiển thị theo thiết bị (dùng !important để thắng display của component) */
+@media (max-width: 1023.98px) { .show-desktop { display: none !important; } }
+@media (min-width: 1024px)    { .show-mobile  { display: none !important; } }
+
+/* Thanh tiêu đề màn (mobile: hamburger + tên; desktop có thể ẩn) */
+.page-head {
+  flex: none; display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--hairline) solid var(--border-hairline);
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--surface-page) 88%, transparent);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+.page-head__title { font-family: var(--font-display); font-weight: var(--weight-display-bold); font-size: var(--text-xl); flex: 1; min-width: 0; }
+@media (min-width: 1024px) { .page-head--mobile-only { display: none; } }
+
+/* Thân trang cuộn được, chừa chỗ cho bottom nav trên mobile */
+.page-body { flex: 1; overflow-y: auto; }
+.app__main { height: 100vh; }
+@media (min-width: 1024px) { .app__main { height: auto; min-height: 100vh; } }
+
+/* ---------- FEED — layout 2 cột kiểu Facebook ---------- */
+.feed-layout {
+  display: grid; grid-template-columns: 1fr; gap: var(--space-5);
+  max-width: 680px; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-12);
+}
+.feed-main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.feed-side { display: none; }
+@media (min-width: 1024px) {
+  .feed-layout {
+    grid-template-columns: minmax(0, 640px) 320px;
+    justify-content: center; align-items: start;
+    max-width: 1040px; padding: var(--space-8) var(--space-6) var(--space-12);
+  }
+  .feed-side {
+    display: flex; flex-direction: column; gap: var(--space-4);
+    position: sticky; top: var(--space-6);
+  }
+}
+
+/* ============================================================================
+   STUDIO (CT-A1) — màn chat chiếm trọn chiều cao, composer ghim đáy
+   Khác feed: trang KHÔNG cuộn, chỉ khung tin nhắn cuộn bên trong.
+   ============================================================================ */
+/* main cao cố định ở CẢ desktop (mặc định desktop là height:auto) */
+.app__main--fixed { height: 100vh; }
+@media (min-width: 1024px) { .app__main--fixed { height: 100vh; min-height: 0; } }
+
+/* Mobile: shell khoá trong 1 màn — main ăn phần còn lại SAU bottom nav,
+   nếu không main 100vh + nav sẽ đẩy cả trang cuộn và composer tụt khỏi màn. */
+@media (max-width: 1023.98px) {
+  .app--fixed { height: 100vh; overflow: hidden; }
+  .app--fixed .app__main--fixed { height: auto; min-height: 0; flex: 1 1 auto; }
+}
+
+/* thân trang không tự cuộn — nhường việc cuộn cho .chat-scroll */
+.page-body--flush { overflow: hidden; min-height: 0; padding: 0; display: flex; flex-direction: column; }
+
+/* ---------- Màn chọn phòng ---------- */
+.room-picker {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-6); padding: var(--space-6) var(--space-4) var(--space-10);
+}
+.room-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);
+  width: 100%; max-width: 420px;
+}
+@media (min-width: 1024px) {
+  .room-grid { grid-template-columns: repeat(4, 190px); gap: var(--space-5); width: auto; max-width: none; }
+}
+
+/* ---------- Trong phòng chat ---------- */
+.studio { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chat-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.chat-thread {
+  max-width: 860px; margin-inline: auto;
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+.chat-dock {
+  flex: none; border-top: var(--hairline) solid var(--border-hairline);
+  background: color-mix(in srgb, var(--surface-page) 92%, transparent);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+.chat-dock__inner {
+  max-width: 860px; margin-inline: auto;
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}

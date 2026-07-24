@@ -1,0 +1,23 @@
+<!-- ============================================================================
+     CHAT BUBBLE — Cây Thương Hiệu | CSS: components.css (§7)
+     .bubble--ai (trái, trắng) · .bubble--user (phải, brand). AI kèm .bubble__actions.
+     Bọc trong container flex-column gap để xếp hội thoại.
+     ============================================================================ -->
+<div style="display:flex;flex-direction:column;gap:var(--space-4)">
+
+  <!-- AI -->
+  <div>
+    <div class="bubble bubble--ai">
+      Chào mừng bạn đến với Cây Thương Hiệu! Bạn muốn bắt đầu bán gì? Nói đại một món cũng được, mình làm thử cho coi.
+    </div>
+    <div class="bubble__actions">
+      <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy</button>
+      <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+      <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-image"></use></svg> Sáng tạo hình ảnh</button>
+    </div>
+  </div>
+
+  <!-- User -->
+  <div class="bubble bubble--user">Mình bán bưởi sấy với mật ong nè.</div>
+
+</div>

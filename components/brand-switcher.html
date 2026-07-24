@@ -1,0 +1,28 @@
+<!-- ============================================================================
+     BRAND SWITCHER + MENU — Cây Thương Hiệu | CSS: components.css (§9)
+     Nút .brand-switcher mở .menu (dropdown). Item đang chọn có dấu check.
+     ============================================================================ -->
+<div style="position:relative;max-width:280px">
+
+  <button class="brand-switcher">
+    <span class="brand-switcher__badge">B</span>
+    <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+    <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+  </button>
+
+  <!-- Dropdown (bỏ [hidden] để hiện) -->
+  <div class="menu" style="position:absolute;top:calc(100% + 6px);left:0;right:0">
+    <button class="menu__item">
+      <span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">B</span>
+      Tiệm Bưởi Năm Rành
+      <svg class="icon icon--sm" style="margin-left:auto;color:var(--brand)"><use href="#i-check"></use></svg>
+    </button>
+    <button class="menu__item">
+      <span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">C</span>
+      Cà phê Chị Tư
+    </button>
+    <div class="menu__sep"></div>
+    <button class="menu__item"><svg class="icon"><use href="#i-plus"></use></svg> Tạo thương hiệu mới</button>
+    <button class="menu__item"><svg class="icon"><use href="#i-settings"></use></svg> Quản lý thương hiệu</button>
+  </div>
+</div>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat AI — Cây Thương Hiệu</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+<!-- ===== ICON SPRITE ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-more-horizontal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+  <symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+  <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-message-square-plus" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10h6"/><path d="M12 7v6"/></symbol>
+</svg>
+
+<!-- ===== APP SHELL ===== -->
+<div class="app app--fixed">
+
+  <!-- NAV RAIL (desktop) -->
+  <nav class="nav nav--rail" aria-label="Điều hướng chính">
+    <div class="nav__top">
+      <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
+      <button class="brand-switcher">
+        <span class="brand-switcher__badge">B</span>
+        <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+        <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+      </button>
+    </div>
+
+    <div class="nav__divider"></div>
+
+    <nav class="nav__menu" aria-label="Chuyển màn hình">
+      <span class="nav__group-label">Khám phá</span>
+      <ul class="nav__items">
+        <li><a class="nav__item" href="community-feed.html"><img src="../assets/icons/re.png" alt=""> Cộng đồng</a></li>
+        <li><a class="nav__item is-active" href="studio-chat.html" aria-current="page"><img src="../assets/icons/binh-tuoi.png" alt=""> Chat AI</a></li>
+        <li><button class="nav__item"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</button></li>
+        <li><button class="nav__item"><img src="../assets/icons/qua-ngot.png" alt=""> Cá nhân</button></li>
+      </ul>
+    </nav>
+
+    <div class="nav__divider"></div>
+
+    <div class="brand-info">
+      <div class="brand-info__main">
+        <div class="brand-info__name">Tiệm Bưởi Năm Rành</div>
+        <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
+      </div>
+      <button class="brand-info__link">
+        <svg class="icon icon--sm"><use href="#i-book-open"></use></svg>
+        Sổ tay thương hiệu
+        <svg class="icon icon--sm brand-info__chev"><use href="#i-chevron-right"></use></svg>
+      </button>
+    </div>
+
+    <div class="nav__spacer"></div>
+    <div class="nav__divider"></div>
+
+    <div class="nav__footer">
+      <button class="nav__item"><span class="has-dot" data-count="2"><svg class="icon"><use href="#i-bell"></use></svg></span> Thông báo</button>
+      <button class="account">
+        <span class="avatar avatar--sm">D</span>
+        <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa đăng nhập</span></span>
+        <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="app__main app__main--fixed">
+    <!-- page-head (desktop + mobile) -->
+    <header class="page-head">
+      <button class="btn btn--ghost btn--icon show-mobile" data-open="#sidebar" aria-label="Menu">
+        <svg class="icon icon--sm"><use href="#i-menu"></use></svg>
+      </button>
+      <span class="page-head__title">Chat AI</span>
+      <button class="btn btn--ghost btn--sm" data-open="#history" aria-label="Lịch sử trò chuyện">
+        <svg class="icon icon--sm"><use href="#i-clock"></use></svg> <span class="show-desktop">Lịch sử</span>
+      </button>
+      <button class="btn btn--ghost btn--icon show-mobile" aria-label="Thông báo">
+        <span class="has-dot" data-count="2"><svg class="icon icon--sm"><use href="#i-bell"></use></svg></span>
+      </button>
+    </header>
+
+    <div class="page-body page-body--flush">
+
+      <!-- ===================== TRẠNG THÁI 1: CHỌN PHÒNG ===================== -->
+      <section class="room-picker" id="view-picker" aria-label="Chọn phòng chat">
+        <div class="room-picker__head">
+          <h1 class="room-picker__title">Hôm nay làm gì cho tiệm?</h1>
+          <p class="room-picker__sub">Chọn 1 phòng chat để bắt đầu</p>
+        </div>
+
+        <div class="room-grid">
+          <button class="room-card" data-room="story" aria-label="Câu chuyện của Tiệm">
+            <span class="room-card__icon"><img src="../assets/icons/re.png" alt=""></span>
+            <span class="room-card__label">Câu chuyện<br>của Tiệm</span>
+          </button>
+          <button class="room-card" data-room="post" aria-label="Bài đăng mạng xã hội">
+            <span class="room-card__icon"><img src="../assets/icons/la.png" alt=""></span>
+            <span class="room-card__label">Bài đăng<br>mạng xã hội</span>
+          </button>
+          <button class="room-card" data-room="image" aria-label="Sáng tạo hình ảnh">
+            <span class="room-card__icon"><img src="../assets/icons/hoa-thom.png" alt=""></span>
+            <span class="room-card__label">Sáng tạo<br>hình ảnh</span>
+          </button>
+          <button class="room-card" data-room="video" aria-label="Sáng tạo video">
+            <span class="room-card__icon"><img src="../assets/icons/gio.png" alt=""></span>
+            <span class="room-card__label">Sáng tạo<br>video</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================== TRẠNG THÁI 2: TRONG PHÒNG ===================== -->
+      <section class="studio" id="view-room" hidden aria-label="Phòng chat">
+
+        <!-- Đầu phòng -->
+        <div class="room-head">
+          <div class="room-head__inner">
+            <button class="btn btn--ghost btn--icon" data-room-back aria-label="Về trang chọn phòng">
+              <svg class="icon icon--sm"><use href="#i-arrow-left"></use></svg>
+            </button>
+            <span class="room-badge"><img src="../assets/icons/la.png" alt="" id="room-icon"></span>
+            <span class="room-head__name" id="room-name">Bài đăng mạng xã hội</span>
+            <button class="btn btn--soft btn--sm" onclick="toast('Đã mở trò chuyện mới')" aria-label="Trò chuyện mới">
+              <svg class="icon icon--sm"><use href="#i-message-square-plus"></use></svg>
+              <span class="show-desktop">Trò chuyện mới</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung tin nhắn -->
+        <div class="chat-scroll">
+          <div class="chat-thread">
+
+            <!-- Thẻ ngữ cảnh: chỉ hiện khi mở từ "Viết content" ở Bản tin ngành -->
+            <div class="ctx-card" id="ctx-card" hidden>
+              <svg class="icon icon--md"><use href="#i-newspaper"></use></svg>
+              <div style="min-width:0">
+                <div class="ctx-card__label">Viết từ bản tin ngành</div>
+                <div class="ctx-card__title" id="ctx-title">Giá bưởi da xanh tăng 15% dịp cuối năm</div>
+              </div>
+            </div>
+
+            <!-- ============ PHÒNG: CÂU CHUYỆN CỦA TIỆM ============ -->
+            <div class="thread" data-thread="story" hidden>
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai">
+                  Chào nhà mình! <b>Kể mình nghe tiệm mình bắt đầu từ đâu?</b>
+                  <span class="bubble__hint">Chuyện càng thiệt càng hay — mình gom lại thành câu chuyện thương hiệu.</span>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Nghề gia đình để lại</button>
+                  <button class="chip">Bỏ phố về vườn</button>
+                  <button class="chip">Bắt đầu từ 1 gốc bưởi</button>
+                </div>
+              </div>
+
+              <div class="msg msg--user">
+                <div class="bubble bubble--user">Vườn bưởi của ba mình, mình về tiếp quản năm 2021</div>
+                <div class="bubble__actions">
+                  <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
+                  <button class="bubble__action" onclick="toast('Đã sao chép')"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy</button>
+                </div>
+              </div>
+
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai">
+                  <p class="bubble__pre">Vậy là gốc rễ của tiệm nằm ở vườn bưởi của ba — thứ nhà mình có mà chỗ khác không có. Mình gợi ý câu chuyện xoay quanh 3 ý:
+
+1. Vườn bưởi ba trồng, hơn 20 năm bám đất.
+2. Năm 2021 nhà mình về, giữ cách trồng cũ nhưng làm thêm bưởi sấy.
+3. Mỗi hộp bưởi sấy là một mùa của vườn nhà.</p>
+                  <span class="bubble__hint">Ba ý này sẽ thành 3 tầng cây thương hiệu ở tab Cá nhân.</span>
+                </div>
+                <div class="bubble__actions">
+                  <button class="bubble__action" onclick="toast('Đã sao chép')"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy</button>
+                  <button class="bubble__action" onclick="toast('Đã ghi vô sổ tay')"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+                  <button class="bubble__action" onclick="toast('Đang viết lại giúp nhà mình…')"><svg class="icon icon--sm"><use href="#i-refresh-cw"></use></svg> Viết lại</button>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Kể dài hơn</button>
+                  <button class="chip">Bồi vô cây thương hiệu</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ PHÒNG: BÀI ĐĂNG MẠNG XÃ HỘI ============ -->
+            <div class="thread" data-thread="post">
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai">
+                  Chào nhà mình! <b>Hôm nay muốn đăng bài về món gì?</b>
+                  <span class="bubble__hint">Nói đại một món cũng được, mình viết thử cho coi.</span>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Bưởi sấy dẻo</button>
+                  <button class="chip">Combo quà Tết</button>
+                  <button class="chip">Bưởi da xanh tươi</button>
+                </div>
+              </div>
+
+              <div class="msg msg--user">
+                <div class="bubble bubble--user">Bưởi sấy dẻo, bán dịp Tết nha</div>
+                <div class="bubble__actions">
+                  <button class="bubble__action"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
+                  <button class="bubble__action" onclick="toast('Đã sao chép')"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy</button>
+                </div>
+              </div>
+
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai">
+                  <p class="bubble__pre">Tết này, nhà mình có bưởi sấy dẻo — bưởi hái tại vườn Năm Rành, sấy chậm 12 tiếng nên còn nguyên vị the the ngọt hậu.
+
+Ăn vặt cũng ngon, đặt lên bàn trà tiếp khách cũng đẹp. Hộp 250g, đặt trước 3 ngày để nhà mình sấy mẻ mới.
+
+Nhắn tin cho tiệm để mình gói phần Tết cho nhà mình nha!</p>
+                  <span class="bubble__hint">Mình viết theo giọng "Tiệm Bưởi Năm Rành" — thiệt thà, gần gũi.</span>
+                </div>
+                <div class="bubble__actions">
+                  <button class="bubble__action" onclick="toast('Đã sao chép')"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy</button>
+                  <button class="bubble__action" onclick="toast('Đã ghi vô sổ tay')"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+                  <button class="bubble__action" onclick="toast('Đang viết lại giúp nhà mình…')"><svg class="icon icon--sm"><use href="#i-refresh-cw"></use></svg> Viết lại</button>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Ngắn lại giúp mình</button>
+                  <button class="chip">Thêm giá bán</button>
+                  <button class="chip">Làm caption cho ảnh</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ PHÒNG: SÁNG TẠO HÌNH ẢNH ============ -->
+            <div class="thread" data-thread="image" hidden>
+              <!-- Vào lần đầu: chọn nhanh phong cách bằng ảnh mẫu -->
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai" style="max-width:100%">
+                  Chào nhà mình! <b>Mình chụp kiểu nào cho món của tiệm?</b>
+                  <span class="bubble__hint">Bấm một phong cách để làm nhanh, hoặc gõ mô tả riêng vô ô chat.</span>
+                </div>
+                <div class="style-grid" data-style-group>
+                  <button class="style-card" data-style="Ảnh thật sản phẩm">
+                    <img class="style-card__thumb" src="../assets/images/tree-model.jpg" alt="">
+                    <span class="style-card__name">Ảnh thật<br>sản phẩm</span>
+                  </button>
+                  <button class="style-card style-card--studio" data-style="Nền studio sạch">
+                    <img class="style-card__thumb" src="../assets/images/profile-1a.jpg" alt="">
+                    <span class="style-card__name">Nền studio<br>sạch</span>
+                  </button>
+                  <button class="style-card style-card--tet" data-style="Mâm Tết ấm cúng">
+                    <img class="style-card__thumb" src="../assets/images/profile-2a.jpg" alt="">
+                    <span class="style-card__name">Mâm Tết<br>ấm cúng</span>
+                  </button>
+                  <button class="style-card style-card--vintage" data-style="Mộc mạc hoài cổ">
+                    <img class="style-card__thumb" src="../assets/images/profile-1b.jpg" alt="">
+                    <span class="style-card__name">Mộc mạc<br>hoài cổ</span>
+                  </button>
+                  <button class="style-card style-card--poster" data-style="Poster khuyến mãi">
+                    <img class="style-card__thumb" src="../assets/images/profile-2b.jpg" alt="">
+                    <span class="style-card__name">Poster<br>khuyến mãi</span>
+                  </button>
+                  <button class="style-card style-card--macro" data-style="Cận cảnh chi tiết">
+                    <img class="style-card__thumb" src="../assets/images/tree-model.jpg" alt="">
+                    <span class="style-card__name">Cận cảnh<br>chi tiết</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="msg msg--user">
+                <div class="bubble bubble--user">Mâm Tết ấm cúng — hộp bưởi sấy đặt trên bàn trà</div>
+              </div>
+
+              <!-- Kết quả: khung ảnh + tải về / tạo lại, bấm ảnh để xem to -->
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai" style="max-width:100%">
+                  Xong rồi nha, mình làm 2 tấm cho nhà mình chọn:
+                  <div class="media-grid" style="margin-top:var(--space-3)">
+                    <figure class="media-card" style="margin:0">
+                      <img class="media-card__img" src="../assets/images/profile-2a.jpg" alt="Hộp bưởi sấy trên mâm Tết — phương án 1"
+                           style="filter:sepia(.35) saturate(1.4) hue-rotate(-12deg)"
+                           data-zoom-type="image" data-zoom-src="../assets/images/profile-2a.jpg" data-zoom-title="Mâm Tết ấm cúng — phương án 1">
+                      <span class="media-card__badge">1</span>
+                    </figure>
+                    <figure class="media-card" style="margin:0">
+                      <img class="media-card__img" src="../assets/images/profile-1b.jpg" alt="Hộp bưởi sấy trên mâm Tết — phương án 2"
+                           style="filter:sepia(.35) saturate(1.4) hue-rotate(-12deg)"
+                           data-zoom-type="image" data-zoom-src="../assets/images/profile-1b.jpg" data-zoom-title="Mâm Tết ấm cúng — phương án 2">
+                      <span class="media-card__badge">2</span>
+                    </figure>
+                  </div>
+                  <div class="media-actions">
+                    <button class="btn btn--soft btn--sm" onclick="toast('Đang tải ảnh về máy…')"><svg class="icon icon--sm"><use href="#i-download"></use></svg> Tải về</button>
+                    <button class="btn btn--ghost btn--sm" onclick="toast('Đang tạo lại 2 tấm mới…')"><svg class="icon icon--sm"><use href="#i-refresh-cw"></use></svg> Tạo lại</button>
+                    <button class="btn btn--ghost btn--sm" onclick="toast('Đã ghi vô sổ tay')"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+                  </div>
+                  <span class="bubble__hint">Bấm vào ảnh để coi cỡ lớn.</span>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Đổi nền sáng hơn</button>
+                  <button class="chip">Thêm logo tiệm</button>
+                  <button class="chip">Làm bản vuông cho Facebook</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ PHÒNG: SÁNG TẠO VIDEO ============ -->
+            <div class="thread" data-thread="video" hidden>
+              <!-- Vào lần đầu: chọn dạng video + tỉ lệ khung -->
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai" style="max-width:100%">
+                  Chào nhà mình! <b>Nhà mình muốn quay dạng video nào?</b>
+                  <span class="bubble__hint">Chọn một dạng để mình dựng nhanh, hoặc kể ý tưởng riêng vô ô chat.</span>
+                </div>
+                <div class="style-grid style-grid--wide" data-style-group>
+                  <button class="style-card style-card--tall" data-style="Giới thiệu tiệm 15 giây">
+                    <img class="style-card__thumb" src="../assets/images/tree-model.jpg" alt="">
+                    <span class="style-card__name">Giới thiệu tiệm<br>15 giây</span>
+                  </button>
+                  <button class="style-card style-card--tall style-card--studio" data-style="Quay quy trình làm ra sản phẩm">
+                    <img class="style-card__thumb" src="../assets/images/profile-1a.jpg" alt="">
+                    <span class="style-card__name">Quy trình<br>làm ra sản phẩm</span>
+                  </button>
+                  <button class="style-card style-card--tall style-card--vintage" data-style="Khách nói gì về mình">
+                    <img class="style-card__thumb" src="../assets/images/profile-2b.jpg" alt="">
+                    <span class="style-card__name">Khách nói gì<br>về mình</span>
+                  </button>
+                  <button class="style-card style-card--tall style-card--poster" data-style="Bắt trend nhạc nền">
+                    <img class="style-card__thumb" src="../assets/images/profile-1b.jpg" alt="">
+                    <span class="style-card__name">Bắt trend<br>nhạc nền</span>
+                  </button>
+                </div>
+                <div class="msg__chips" data-style-group>
+                  <button class="chip is-active" data-style="Khung dọc 9:16">Dọc 9:16 · TikTok, Reels</button>
+                  <button class="chip" data-style="Khung vuông 1:1">Vuông 1:1</button>
+                  <button class="chip" data-style="Khung ngang 16:9">Ngang 16:9</button>
+                </div>
+              </div>
+
+              <div class="msg msg--user">
+                <div class="bubble bubble--user">Giới thiệu tiệm 15 giây, khung dọc nha</div>
+              </div>
+
+              <!-- Kết quả: khung video + tải về / tạo lại, bấm để mở to -->
+              <div class="msg msg--ai">
+                <div class="bubble bubble--ai" style="max-width:100%">
+                  Video nháp của nhà mình đây:
+                  <div class="media-grid media-grid--one" style="margin-top:var(--space-3)">
+                    <figure class="media-card media-card--video" style="margin:0">
+                      <img class="media-card__img" src="../assets/images/tree-model.jpg" alt="Video giới thiệu Tiệm Bưởi Năm Rành">
+                      <button class="media-card__play" aria-label="Mở video cỡ lớn"
+                              data-zoom-type="video" data-zoom-src="../assets/images/tree-model.jpg" data-zoom-title="Giới thiệu Tiệm Bưởi Năm Rành · 0:15">
+                        <span><svg class="icon icon--lg"><use href="#i-play"></use></svg></span>
+                      </button>
+                      <span class="media-card__badge">0:15</span>
+                      <span class="media-card__badge media-card__badge--right">9:16</span>
+                    </figure>
+                  </div>
+                  <div class="media-actions">
+                    <button class="btn btn--soft btn--sm" onclick="toast('Đang tải video về máy…')"><svg class="icon icon--sm"><use href="#i-download"></use></svg> Tải về</button>
+                    <button class="btn btn--ghost btn--sm" onclick="toast('Đang dựng lại video…')"><svg class="icon icon--sm"><use href="#i-refresh-cw"></use></svg> Tạo lại</button>
+                    <button class="btn btn--ghost btn--sm" onclick="toast('Đã ghi vô sổ tay')"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+                  </div>
+                  <span class="bubble__hint">Bấm vô video để coi cỡ lớn.</span>
+                </div>
+                <div class="msg__chips">
+                  <button class="chip">Đổi nhạc nền</button>
+                  <button class="chip">Thêm phụ đề</button>
+                  <button class="chip">Làm bản 30 giây</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Ô nhập ghim đáy -->
+        <div class="chat-dock">
+          <div class="chat-dock__inner">
+
+            <!-- Nhắc đăng nhập (onboarding) -->
+            <div class="warn-bar" id="warn-login">
+              <span class="warn-bar__text">Đăng nhập để lưu tiến độ và mở khóa tính năng mới.</span>
+              <button class="btn btn--sm" onclick="toast('Mở màn đăng nhập…')">Đăng nhập &amp; Lưu</button>
+            </div>
+
+            <div class="composer composer--stack">
+              <textarea class="composer__input" rows="1" id="chat-input" placeholder="Nói đại một món, mình viết bài cho…" aria-label="Nhập tin nhắn"></textarea>
+              <div class="composer__row">
+
+                <!-- POPOVER: gửi kèm — mở ngay trên dấu +, không có lớp mờ -->
+                <div class="popover" id="pop-attach" hidden>
+                  <span class="popover__label">Gửi kèm</span>
+                  <button class="menu__item" onclick="toast('Mở máy ảnh…')"><svg class="icon"><use href="#i-camera"></use></svg> Chụp ảnh</button>
+                  <button class="menu__item" onclick="toast('Mở thư viện ảnh…')"><svg class="icon"><use href="#i-image"></use></svg> Ảnh trong máy</button>
+                  <button class="menu__item" onclick="toast('Mở tệp…')"><svg class="icon"><use href="#i-file-text"></use></svg> Tệp khác</button>
+                </div>
+
+                <!-- POPOVER: chuyển phòng — cùng kiểu, neo trên chip phòng -->
+                <div class="popover" id="pop-room" hidden>
+                  <span class="popover__label">Chuyển phòng chat</span>
+                  <button class="menu__item" data-room="story"><img src="../assets/icons/re.png" alt="" style="width:24px;height:24px;object-fit:contain"> Câu chuyện của Tiệm</button>
+                  <button class="menu__item" data-room="post"><img src="../assets/icons/la.png" alt="" style="width:24px;height:24px;object-fit:contain"> Bài đăng mạng xã hội</button>
+                  <button class="menu__item" data-room="image"><img src="../assets/icons/hoa-thom.png" alt="" style="width:24px;height:24px;object-fit:contain"> Sáng tạo hình ảnh</button>
+                  <button class="menu__item" data-room="video"><img src="../assets/icons/gio.png" alt="" style="width:24px;height:24px;object-fit:contain"> Sáng tạo video</button>
+                </div>
+
+                <button class="btn btn--ghost btn--icon" data-pop="#pop-attach" aria-label="Gửi kèm" aria-expanded="false">
+                  <svg class="icon icon--sm"><use href="#i-plus"></use></svg>
+                </button>
+                <button class="room-chip" data-pop="#pop-room" aria-label="Chuyển phòng chat" aria-expanded="false">
+                  <img src="../assets/icons/la.png" alt="" id="chip-icon">
+                  <span class="room-chip__name" id="chip-name">Bài đăng mạng xã hội</span>
+                  <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+                </button>
+                <button class="btn btn--icon composer__send" style="margin-left:auto" aria-label="Gửi" onclick="toast('Đang soạn giúp nhà mình…')">
+                  <svg class="icon icon--sm"><use href="#i-send"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hạn mức — chỉ phòng video -->
+            <div class="quota" id="quota" hidden>Hôm nay nhà mình làm được 3 video — còn 3</div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- NAV BOTTOM (mobile) -->
+  <nav class="nav nav--bottom" aria-label="Điều hướng chính">
+    <ul class="nav__items">
+      <li><a class="nav__item" href="community-feed.html"><img src="../assets/icons/re.png" alt=""> Cộng đồng</a></li>
+      <li><a class="nav__item nav__item--raised is-active" href="studio-chat.html"><span class="nav__icon-box"><img src="../assets/icons/binh-tuoi.png" alt="" style="width:24px;height:24px"></span> Chat AI</a></li>
+      <li><button class="nav__item"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</button></li>
+      <li><button class="nav__item"><img src="../assets/icons/qua-ngot.png" alt=""> Cá nhân</button></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- ===== SIDEBAR (mobile) ===== -->
+<div class="sidebar-scrim" id="sidebar-scrim" hidden data-close="#sidebar"></div>
+<aside class="sidebar" id="sidebar" hidden aria-label="Menu">
+  <div class="nav__top">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
+      <button class="btn btn--ghost btn--icon" data-close="#sidebar" aria-label="Đóng"><svg class="icon icon--sm"><use href="#i-x"></use></svg></button>
+    </div>
+    <button class="brand-switcher">
+      <span class="brand-switcher__badge">B</span>
+      <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+    </button>
+  </div>
+
+  <div class="nav__divider"></div>
+
+  <div class="brand-info">
+    <div class="brand-info__main">
+      <div class="brand-info__name">Tiệm Bưởi Năm Rành</div>
+      <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
+    </div>
+    <button class="brand-info__link">
+      <svg class="icon icon--sm"><use href="#i-book-open"></use></svg>
+      Sổ tay thương hiệu
+      <svg class="icon icon--sm brand-info__chev"><use href="#i-chevron-right"></use></svg>
+    </button>
+  </div>
+
+  <div class="nav__divider"></div>
+
+  <div class="nav__menu">
+    <span class="nav__group-label">Thương hiệu</span>
+    <button class="menu__item"><svg class="icon"><use href="#i-plus"></use></svg> Tạo thương hiệu mới</button>
+    <button class="menu__item"><svg class="icon"><use href="#i-settings"></use></svg> Quản lý thương hiệu</button>
+  </div>
+
+  <div class="nav__spacer"></div>
+  <div class="nav__divider"></div>
+
+  <div class="nav__footer">
+    <button class="menu__item"><span class="has-dot" data-count="2"><svg class="icon"><use href="#i-bell"></use></svg></span> Thông báo</button>
+    <button class="account">
+      <span class="avatar avatar--sm">D</span>
+      <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa đăng nhập</span></span>
+      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+    </button>
+    <button class="menu__item" style="color:var(--danger)"><svg class="icon"><use href="#i-log-out"></use></svg> Đăng xuất</button>
+  </div>
+</aside>
+
+<!-- ===== LIGHTBOX: xem ảnh / video cỡ lớn ===== -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox__inner">
+    <div class="lightbox__stage">
+      <!-- src đặt lúc mở; KHÔNG để src="" (trình duyệt sẽ gọi lại chính trang) --><img class="lightbox__media" id="lightbox-img" alt="">
+      <div class="lightbox__note" id="lightbox-note" hidden>Bản xem trước — video thật sẽ phát ở đây.</div>
+    </div>
+    <div class="lightbox__bar">
+      <span class="lightbox__title" id="lightbox-title"></span>
+      <button class="btn btn--soft btn--sm" onclick="toast('Đang tải về máy…')">
+        <svg class="icon icon--sm"><use href="#i-download"></use></svg> Tải về
+      </button>
+      <button class="btn btn--ghost btn--icon" data-close="#lightbox" aria-label="Đóng"
+              style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">
+        <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRANG CON: LỊCH SỬ PHÒNG (drawer↔page) ===== -->
+<div class="panel-scrim" id="history-scrim" hidden data-close="#history"></div>
+<section class="panel" id="history" hidden aria-label="Lịch sử trò chuyện">
+  <header class="panel__head">
+    <button class="btn btn--ghost btn--icon" data-close="#history" aria-label="Đóng">
+      <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+    </button>
+    <div style="flex:1;min-width:0">
+      <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">Lịch sử trò chuyện</h2>
+      <div style="font-size:var(--text-sm);color:var(--text-muted)" id="history-room">Bài đăng mạng xã hội</div>
+    </div>
+  </header>
+  <div class="panel__body">
+    <button class="btn btn--soft btn--block" data-close="#history" onclick="toast('Đã mở trò chuyện mới')">
+      <svg class="icon icon--sm"><use href="#i-message-square-plus"></use></svg> Trò chuyện mới
+    </button>
+
+    <div class="input-group" style="margin-top:var(--space-3)">
+      <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+      <input class="input" placeholder="Tìm cuộc trò chuyện…">
+    </div>
+
+    <div class="history__label">Gần đây</div>
+    <ul class="history-list">
+      <li><button class="history-item" data-close="#history">
+        <svg class="icon icon--sm"><use href="#i-message-circle"></use></svg>
+        Bài Tết cho bưởi sấy <span class="history-item__time">hôm qua</span>
+      </button></li>
+      <li><button class="history-item" data-close="#history">
+        <svg class="icon icon--sm"><use href="#i-message-circle"></use></svg>
+        Viết bài xả kho <span class="history-item__time">3 ngày trước</span>
+      </button></li>
+      <li><button class="history-item" data-close="#history">
+        <svg class="icon icon--sm"><use href="#i-message-circle"></use></svg>
+        Chuyện lò sấy <span class="history-item__time">tuần trước</span>
+      </button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== TOAST REGION ===== -->
+<div class="toast-region"></div>
+
+<script src="../js/ui.js"></script>
+<script>
+/* ---------------------------------------------------------------------------
+   STUDIO — JS chỉ toggle trạng thái + đổi nhãn:
+     1. picker ↔ phòng, mỗi phòng 1 .thread có sẵn trong HTML
+     2. popover đính kèm / chuyển phòng (neo trên nút, không lớp mờ)
+     3. lightbox xem ảnh–video cỡ lớn
+   Toàn bộ nội dung hội thoại nằm trong HTML (page self-contained).
+   --------------------------------------------------------------------------- */
+(function () {
+  "use strict";
+
+  var ROOMS = {
+    story: { name: "Câu chuyện của Tiệm",  icon: "../assets/icons/re.png",       ph: "Kể mình nghe chuyện của tiệm…" },
+    post:  { name: "Bài đăng mạng xã hội", icon: "../assets/icons/la.png",       ph: "Nói đại một món, mình viết bài cho…" },
+    image: { name: "Sáng tạo hình ảnh",    icon: "../assets/icons/hoa-thom.png", ph: "Tả tấm hình nhà mình muốn…" },
+    video: { name: "Sáng tạo video",       icon: "../assets/icons/gio.png",      ph: "Video này kể chuyện gì?" }
+  };
+
+  var picker = document.getElementById("view-picker");
+  var room   = document.getElementById("view-room");
+  var pops   = [].slice.call(document.querySelectorAll(".popover"));
+
+  /* ---------- 1. Phòng ---------- */
+  function setRoom(key) {
+    var r = ROOMS[key]; if (!r) return;
+    document.getElementById("room-name").textContent = r.name;
+    document.getElementById("chip-name").textContent = r.name;
+    document.getElementById("history-room").textContent = r.name;
+    document.getElementById("room-icon").src = r.icon;
+    document.getElementById("chip-icon").src = r.icon;
+    document.getElementById("chat-input").placeholder = r.ph;
+    document.getElementById("quota").hidden = (key !== "video");
+    document.querySelectorAll("[data-thread]").forEach(function (t) {
+      t.hidden = (t.getAttribute("data-thread") !== key);
+    });
+    document.querySelectorAll("#pop-room [data-room]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-room") === key);
+    });
+  }
+
+  function openRoom(key) { setRoom(key); picker.hidden = true;  room.hidden = false; }
+  function backToPicker() {              picker.hidden = false; room.hidden = true; closePops(); }
+
+  /* ---------- 2. Popover ---------- */
+  function closePops(except) {
+    pops.forEach(function (p) { if (p !== except) p.hidden = true; });
+    document.querySelectorAll("[data-pop]").forEach(function (t) {
+      var el = document.querySelector(t.getAttribute("data-pop"));
+      t.setAttribute("aria-expanded", el && !el.hidden ? "true" : "false");
+    });
+  }
+
+  /* ---------- 3. Lightbox ---------- */
+  function openZoom(el) {
+    var img = document.getElementById("lightbox-img");
+    img.src = el.getAttribute("data-zoom-src");
+    img.alt = el.getAttribute("data-zoom-title") || "";
+    document.getElementById("lightbox-title").textContent = el.getAttribute("data-zoom-title") || "";
+    document.getElementById("lightbox-note").hidden = (el.getAttribute("data-zoom-type") !== "video");
+    document.getElementById("lightbox").hidden = false;
+  }
+
+  document.addEventListener("click", function (e) {
+    /* mở/đóng popover */
+    var popTrigger = e.target.closest("[data-pop]");
+    if (popTrigger) {
+      var target = document.querySelector(popTrigger.getAttribute("data-pop"));
+      var willOpen = target.hidden;
+      closePops();
+      target.hidden = !willOpen;
+      popTrigger.setAttribute("aria-expanded", String(willOpen));
+      return;
+    }
+
+    var zoom = e.target.closest("[data-zoom-src]");
+    if (zoom) { openZoom(zoom); return; }
+
+    var pick = e.target.closest("[data-room]");
+    if (pick) { openRoom(pick.getAttribute("data-room")); closePops(); return; }
+
+    if (e.target.closest("[data-room-back]")) { backToPicker(); return; }
+
+    /* chọn nhanh phong cách ảnh / dạng video */
+    var style = e.target.closest("[data-style]");
+    if (style) {
+      style.closest("[data-style-group]").querySelectorAll("[data-style]")
+        .forEach(function (b) { b.classList.toggle("is-active", b === style); });
+      toast("Đã chọn: " + style.getAttribute("data-style"));
+    }
+
+    /* bấm ra ngoài → đóng popover; bấm nền lightbox → đóng lightbox */
+    if (!e.target.closest(".popover")) closePops();
+    if (e.target.id === "lightbox") document.getElementById("lightbox").hidden = true;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closePops();
+    document.getElementById("lightbox").hidden = true;
+  });
+
+  /* Vào thẳng phòng khi được gọi từ nơi khác:
+     studio-chat.html?room=post&ctx=<tiêu đề bản tin>  (nút "Viết content") */
+  var q = new URLSearchParams(location.search);
+  var ctx = q.get("ctx");
+  if (ctx) {
+    document.getElementById("ctx-title").textContent = ctx;
+    document.getElementById("ctx-card").hidden = false;
+  }
+  if (q.get("room") || ctx) openRoom(q.get("room") || "post");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!-- ============================================================================
+     SIDEBAR DRAWER (Mobile <1024px) — Cây Thương Hiệu
+     CSS: layout.css (.sidebar + .sidebar-scrim) + components.css (§9).
+     Bản mobile của "rail-head": cùng cấu trúc nhóm với nav-rail
+       [Top: logo + close + brand switcher] · [Thẻ thương hiệu + Sổ tay]
+       · [Nhóm thương hiệu] · (spacer) · [Footer: Thông báo + Account]
+     Mở/đóng: data-open="#sidebar" / data-close="#sidebar".
+     ============================================================================ -->
+
+<div class="sidebar-scrim" id="sidebar-scrim" hidden data-close="#sidebar"></div>
+
+<aside class="sidebar" id="sidebar" hidden aria-label="Menu">
+
+  <!-- Nhóm 1: logo + đóng + chọn thương hiệu -->
+  <div class="nav__top">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <a class="nav__brand" href="#"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
+      <button class="btn btn--ghost btn--icon" data-close="#sidebar" aria-label="Đóng">
+        <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <button class="brand-switcher">
+      <span class="brand-switcher__badge">B</span>
+      <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+    </button>
+  </div>
+
+  <div class="nav__divider"></div>
+
+  <!-- Nhóm 2: Thẻ thông tin thương hiệu + Sổ tay -->
+  <div class="brand-info">
+    <div class="brand-info__main">
+      <div class="brand-info__name">Tiệm Bưởi Năm Rành</div>
+      <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
+    </div>
+    <button class="brand-info__link">
+      <svg class="icon icon--sm"><use href="#i-book-open"></use></svg>
+      Sổ tay thương hiệu
+      <svg class="icon icon--sm brand-info__chev"><use href="#i-chevron-right"></use></svg>
+    </button>
+  </div>
+
+  <div class="nav__divider"></div>
+
+  <!-- Nhóm 3: Quản lý thương hiệu -->
+  <div class="nav__menu">
+    <span class="nav__group-label">Thương hiệu</span>
+    <button class="menu__item"><svg class="icon"><use href="#i-plus"></use></svg> Tạo thương hiệu mới</button>
+    <button class="menu__item"><svg class="icon"><use href="#i-settings"></use></svg> Quản lý thương hiệu</button>
+  </div>
+
+  <!-- Đẩy footer xuống đáy -->
+  <div class="nav__spacer"></div>
+  <div class="nav__divider"></div>
+
+  <!-- Nhóm 4: Thông báo + tài khoản -->
+  <div class="nav__footer">
+    <button class="menu__item"><span class="has-dot" data-count="2"><svg class="icon"><use href="#i-bell"></use></svg></span> Thông báo</button>
+    <button class="account">
+      <span class="avatar avatar--sm">D</span>
+      <span class="account__meta">
+        <span class="account__name">Doanh chủ mới</span>
+        <span class="account__role">Chưa đăng nhập</span>
+      </span>
+      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+    </button>
+    <button class="menu__item" style="color:var(--danger)"><svg class="icon"><use href="#i-log-out"></use></svg> Đăng xuất</button>
+  </div>
+</aside>

@@ -1,0 +1,58 @@
+/* ============================================================================
+   CÂY THƯƠNG HIỆU — BASE (reset + fonts + body)
+   Import sau tokens.css
+   ============================================================================ */
+
+/* ---------- Fonts (self-hosted, gộp từ 2 bản) ---------- */
+@font-face { font-family:"Hepta Slab"; src:url("../assets/fonts/HeptaSlab-Medium.ttf") format("truetype"); font-weight:500; font-display:swap; }
+@font-face { font-family:"Hepta Slab"; src:url("../assets/fonts/HeptaSlab-Bold.ttf")   format("truetype"); font-weight:700; font-display:swap; }
+@font-face { font-family:"Inter";      src:url("../assets/fonts/Inter-Regular.ttf")     format("truetype"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Inter";      src:url("../assets/fonts/Inter-SemiBold.ttf")    format("truetype"); font-weight:600; font-display:swap; }
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,h6 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display-bold); line-height: var(--leading-tight); }
+p { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+button { font-family: var(--font-body); cursor: pointer; }
+input, textarea, select { font-family: var(--font-body); }
+::placeholder { color: var(--text-placeholder); }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { color: var(--text-link-hover); }
+
+/* [hidden] phải luôn thắng display của component (style tác giả vốn đè UA style) */
+[hidden] { display: none !important; }
+
+/* ---------- Scrollbar (từ bản mobile) ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--grey-300) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Keyframes brand (giữ nguyên 2 bản) ---------- */
+@keyframes blinkY { 0%,100%{ background: var(--yellow); } 50%{ background: var(--white); } }
+@keyframes fadeHl { 0%{ background: var(--yellow); } 100%{ background: rgba(242,233,61,0); } }
+
+/* ---------- Icon utility (Lucide sprite) ---------- */
+.icon {
+  width: 1.25em; height: 1.25em;
+  stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  fill: none; flex: none;
+}
+.icon--sm { width: 16px; height: 16px; }
+.icon--md { width: 20px; height: 20px; }
+.icon--lg { width: 24px; height: 24px; }
+
+/* Icon minh họa brand (PNG) — dùng cho feature card, empty state, nav */
+.spot { width: 48px; height: 48px; object-fit: contain; }

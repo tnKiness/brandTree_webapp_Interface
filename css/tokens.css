@@ -1,0 +1,156 @@
+/* ============================================================================
+   CÂY THƯƠNG HIỆU — DESIGN TOKENS (single source of truth)
+   Gộp: Colors + Typography + Spacing + Radius + Effects
+   Nguồn: _ds tokens gốc + hoà giải drift Desktop(1)/Mobile(9) (xem REPORT §4-B/GIÁ TRỊ CHỐT)
+   Quy tắc: KHÔNG hardcode hex trong component — luôn dùng var(--...).
+   ============================================================================ */
+:root {
+  /* ---------- 1. COLOR — base palette (from ASE) ---------- */
+  --black:        #191919;   /* ink, never pure #000 */
+  --white:        #ffffff;
+  --yellow:       #f2e93d;   /* accent */
+  --gold:         #d9bf00;   /* accent-strong / warning */
+  --green-light:  #d4fae7;   /* tint */
+  --green:        #068043;   /* brand (logo) */
+  --green-dark:   #034031;   /* brand strong */
+
+  /* ---------- 1b. COLOR — neutral greens (drift đã hoà giải) ---------- */
+  --grey-100:     #f6faf7;   /* canvas ngoài (chọn bản DT) */
+  --grey-150:     #eafcf4;   /* tint nhạt */
+  --grey-200:     #c8d8cd;   /* line nhạt */
+  --grey-300:     #a8bfb0;   /* muted border/scrollbar (chọn bản MB) */
+  --grey-400:     #7a8680;   /* placeholder (chọn bản đậm, dễ đọc) */
+  --grey-500:     #4d5a53;   /* muted text (token DS gốc) */
+
+  /* ---------- 1c. COLOR — semantic aliases ---------- */
+  --ink:              var(--black);
+  --paper:            var(--white);
+  --brand:            var(--green);
+  --brand-strong:     var(--green-dark);
+  --brand-tint:       var(--green-light);
+  --accent:           var(--yellow);
+  --accent-strong:    var(--gold);
+
+  --text-body:        var(--black);
+  --text-muted:       var(--grey-500);
+  --text-placeholder: var(--grey-400);
+  --text-on-dark:     var(--white);
+  --text-brand:       var(--green-dark);
+  --text-link:        var(--green);
+  --text-link-hover:  var(--green-dark);
+
+  --surface-page:     var(--grey-100);
+  --surface-card:     var(--white);
+  --surface-tint:     var(--green-light);
+  --surface-dark:     var(--green-dark);
+  --surface-highlight:var(--yellow);
+
+  --border-ink:       var(--black);
+  --border-muted:     var(--grey-300);
+
+  --success:          var(--green);
+  --warning:          var(--gold);
+  --danger:           #c03a2b;
+  --scrim:            rgba(25,25,25,.4);   /* overlay 40% */
+
+  /* ---------- 2. TYPOGRAPHY ---------- */
+  --font-display: "Hepta Slab", "Georgia", serif;      /* headings, numbers */
+  --font-body:    "Inter", "Helvetica Neue", sans-serif;/* UI + body */
+
+  --weight-display-medium: 500;
+  --weight-display-bold:   700;
+  --weight-body-regular:   400;
+  --weight-body-semibold:  600;
+
+  /* Type scale — token DS + 13/15/17 (thực tế 2 bản dùng nhiều) */
+  --text-xs:   12px;
+  --text-sm:   13px;   /* thêm: dùng nhiều ở cả 2 bản */
+  --text-sm2:  14px;
+  --text-base: 15px;   /* thêm: size body phổ biến nhất (125+ lần) */
+  --text-md:   16px;
+  --text-lg:   17px;   /* thêm */
+  --text-lg2:  18px;
+  --text-xl:   22px;   /* screen title */
+  --text-2xl:  28px;   /* page hero (desktop max) */
+  --text-3xl:  36px;
+  --text-4xl:  40px;   /* hero mobile / slides */
+
+  --leading-tight: 1.15;
+  --leading-snug:  1.3;
+  --leading-body:  1.55;
+
+  /* ---------- 3. SPACING ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- 4. RADIUS ---------- */
+  --radius-sm:   8px;    /* chips, tags, inputs */
+  --radius-md:   12px;   /* buttons */
+  --radius-lg:   16px;   /* cards */
+  --radius-xl:   24px;   /* sheets, modals */
+  --radius-pill: 999px;
+
+  /* ---------- 5. EFFECTS — legacy neobrutalism (giữ cho prototype cũ) ---------- */
+  --border-w:       2px;
+  --border-w-rail:  3px;
+  --shadow-hard:    4px 4px 0 var(--ink);
+  --shadow-hard-sm: 3px 3px 0 var(--ink);
+  --shadow-hard-lg: 6px 6px 0 var(--ink);
+  --shadow-press:   0 0 0 var(--ink);
+  --translate-press: translate(2px, 2px);
+
+  /* ---------- 5b. MODERN SOFT UI (mặc định mới — hướng SaaS clean) ---------- */
+  /* Surfaces & borders trung tính */
+  --surface-subtle:  #f4f7f5;   /* nền input, fill phụ */
+  --surface-muted:   #eef2f0;   /* hover row, chip nền */
+  --surface-sunken:  #f8faf9;   /* vùng lõm nhẹ */
+  --border-hairline: #e6ece9;   /* đường kẻ mảnh */
+  --border-default:  #d7e0db;   /* viền input/card mặc định */
+  --border-strong:   #c2cec8;   /* viền nhấn khi cần */
+
+  /* Elevation mềm (layered, có blur) */
+  --shadow-xs: 0 1px 2px rgba(25,25,25,.06);
+  --shadow-sm: 0 1px 3px rgba(25,25,25,.08), 0 1px 2px rgba(25,25,25,.05);
+  --shadow-md: 0 4px 12px rgba(25,25,25,.09), 0 2px 4px rgba(25,25,25,.05);
+  --shadow-lg: 0 12px 32px rgba(25,25,25,.12), 0 4px 10px rgba(25,25,25,.06);
+  --shadow-xl: 0 24px 56px rgba(25,25,25,.16), 0 8px 16px rgba(25,25,25,.08);
+
+  /* Focus ring brand */
+  --ring-brand: 0 0 0 3px rgba(6,128,67,.20);
+  --ring-danger: 0 0 0 3px rgba(192,58,43,.20);
+
+  /* Border width mềm + radii tinh chỉnh */
+  --hairline: 1px;
+  --border-soft: 1.5px;
+  --radius-btn:   10px;
+  --radius-input: 10px;
+  --radius-card:  14px;
+  --radius-sheet: 20px;
+
+  /* Scrim hiện đại (nhạt + blur) */
+  --scrim-soft: rgba(15,32,25,.32);
+  --scrim-blur: saturate(120%) blur(3px);
+
+  /* ---------- 6. MOTION ---------- */
+  --dur-fast:   120ms;
+  --dur-base:   180ms;
+  --ease-snappy: cubic-bezier(.2, .8, .2, 1.2);
+
+  /* ---------- 7. LAYOUT / HIT TARGET ---------- */
+  --tap-min:      44px;
+  --rail-w:       280px;   /* desktop left rail */
+  --phone-w:      390px;   /* mobile-first frame */
+  --bp-desktop:   1024px;  /* breakpoint rail↔bottomnav */
+  --z-nav:        20;
+  --z-drawer:     40;
+  --z-overlay:    60;
+  --z-toast:      80;
+}

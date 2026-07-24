@@ -1,0 +1,69 @@
+<!-- ============================================================================
+     FORM INPUTS — Cây Thương Hiệu (Modern Soft)
+     CSS: css/components.css (§2). Field: .field > .field__label + .input + .field__hint
+     Biến thể: .input--error · .input-group (icon dẫn đầu) · .select-wrap>.select
+     Controls: .check (checkbox) · .check--radio · .switch
+     ============================================================================ -->
+
+<!-- Text field + hint -->
+<div class="field">
+  <label class="field__label" for="q">Câu hỏi cho bà con</label>
+  <input class="input" id="q" placeholder="Bạn muốn hỏi gì bà con?">
+  <span class="field__hint">Nói ngắn gọn cũng được.</span>
+</div>
+
+<!-- Textarea -->
+<div class="field">
+  <label class="field__label" for="note">Nội dung</label>
+  <textarea class="input" id="note" rows="3" placeholder="Nói đại một món cũng được…"></textarea>
+</div>
+
+<!-- Error state -->
+<div class="field">
+  <label class="field__label" for="mail">Email nhận thông báo</label>
+  <input class="input input--error" id="mail" value="sai@email">
+  <span class="field__hint field__hint--error">Email chưa đúng, thử lại nha.</span>
+</div>
+
+<!-- Input với icon (search) -->
+<div class="field">
+  <label class="field__label" for="s">Tìm bài</label>
+  <div class="input-group">
+    <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+    <input class="input" id="s" placeholder="Tìm mẫu, bài viết…">
+  </div>
+</div>
+
+<!-- Select -->
+<div class="field">
+  <label class="field__label" for="cat">Nhóm ngành</label>
+  <div class="select-wrap">
+    <select class="input select" id="cat">
+      <option>Ăn uống</option>
+      <option>Thời trang</option>
+      <option>Nông sản</option>
+    </select>
+    <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+  </div>
+</div>
+
+<!-- Checkbox -->
+<label class="check">
+  <input type="checkbox" checked>
+  <span class="check__box"><svg class="icon"><use href="#i-check"></use></svg></span>
+  Lưu tiến độ vào máy
+</label>
+
+<!-- Radio -->
+<label class="check check--radio">
+  <input type="radio" name="plan" checked>
+  <span class="check__box"></span>
+  Gói miễn phí
+</label>
+
+<!-- Switch -->
+<label class="switch">
+  <input type="checkbox" checked>
+  <span class="switch__track"></span>
+  <span class="switch__thumb"></span>
+</label>

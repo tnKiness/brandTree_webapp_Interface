@@ -1,0 +1,41 @@
+<!-- ============================================================================
+     BUTTON — Cây Thương Hiệu (Modern Soft)
+     CSS: css/components.css (§1). Cần: css/tokens.css, base.css. Icon: components/icon-sprite.html
+     Phân cấp: .btn (primary/brand) › .btn--accent › .btn--soft › .btn--ghost › .btn--danger
+     Cỡ: .btn--sm | .btn--lg | .btn--icon | .btn--block
+     State: :hover :active :focus-visible[disabled] .btn--loading
+     ============================================================================ -->
+
+<!-- Primary (brand) -->
+<button class="btn">Gửi cho mình</button>
+
+<!-- Accent (vàng) — CTA phụ -->
+<button class="btn btn--accent">
+  <svg class="icon icon--sm"><use href="#i-send"></use></svg> Gửi câu hỏi
+</button>
+
+<!-- Soft (tint) — hành động nhẹ -->
+<button class="btn btn--soft">
+  <svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ
+</button>
+
+<!-- Ghost — thứ cấp -->
+<button class="btn btn--ghost">Xem tiếp</button>
+
+<!-- Danger -->
+<button class="btn btn--danger">
+  <svg class="icon icon--sm"><use href="#i-trash"></use></svg> Xoá
+</button>
+
+<!-- Icon-only -->
+<button class="btn btn--ghost btn--icon" aria-label="Đóng">
+  <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+</button>
+
+<!-- Cỡ & block -->
+<button class="btn btn--sm">Nút nhỏ</button>
+<button class="btn btn--lg btn--block">Bắt đầu trồng cây</button>
+
+<!-- Loading & Disabled -->
+<button class="btn btn--loading">Đang gửi</button>
+<button class="btn" disabled>Disabled</button>

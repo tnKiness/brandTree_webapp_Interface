@@ -1,0 +1,23 @@
+<!-- ============================================================================
+     ACCOUNT MENU — Cây Thương Hiệu | CSS: components.css (§9)
+     Hàng .account (avatar + tên + vai trò) mở .menu. Trạng thái: đã / chưa đăng nhập.
+     ============================================================================ -->
+<div style="position:relative;max-width:280px">
+
+  <button class="account">
+    <span class="avatar avatar--sm">D</span>
+    <span class="account__meta">
+      <span class="account__name">Doanh chủ mới</span>
+      <span class="account__role">Chưa đăng nhập</span>
+    </span>
+    <svg class="icon icon--sm" style="margin-left:auto;color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+  </button>
+
+  <!-- Dropdown (bỏ [hidden] để hiện) -->
+  <div class="menu" style="position:absolute;bottom:calc(100% + 6px);left:0;right:0">
+    <button class="menu__item"><svg class="icon"><use href="#i-user"></use></svg> Hồ sơ</button>
+    <button class="menu__item"><svg class="icon"><use href="#i-settings"></use></svg> Cài đặt tài khoản</button>
+    <div class="menu__sep"></div>
+    <button class="menu__item" style="color:var(--danger)"><svg class="icon"><use href="#i-log-out"></use></svg> Đăng xuất</button>
+  </div>
+</div>

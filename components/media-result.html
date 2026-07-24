@@ -1,0 +1,58 @@
+<!-- ============================================================================
+     MEDIA (Studio) — Cây Thương Hiệu | CSS: components.css (§13)
+     3 khối của phòng Sáng tạo hình ảnh / video:
+       1. .style-grid  — chọn nhanh phong cách ảnh (mẫu ảnh + tên), 3 cột mobile / 6 desktop
+                         biến thể .style-grid--wide + .style-card--tall cho dạng video (thumb 9:16)
+       2. .media-card  — khung kết quả; ảnh có data-zoom-* để mở lightbox, video thêm nút play
+       3. .media-actions — Tải về · Tạo lại · Ghi vào sổ
+     Phong cách đang mô phỏng bằng filter CSS (.style-card--studio/tet/vintage/poster/macro)
+     — thay bằng ảnh mẫu thật khi có (xem PROGRESS §7).
+     ============================================================================ -->
+
+<!-- 1 · Chọn nhanh phong cách ảnh -->
+<div class="style-grid" data-style-group>
+  <button class="style-card" data-style="Ảnh thật sản phẩm">
+    <img class="style-card__thumb" src="../assets/images/tree-model.jpg" alt="">
+    <span class="style-card__name">Ảnh thật<br>sản phẩm</span>
+  </button>
+  <button class="style-card style-card--studio" data-style="Nền studio sạch">
+    <img class="style-card__thumb" src="../assets/images/profile-1a.jpg" alt="">
+    <span class="style-card__name">Nền studio<br>sạch</span>
+  </button>
+  <button class="style-card style-card--tet is-active" data-style="Mâm Tết ấm cúng">
+    <img class="style-card__thumb" src="../assets/images/profile-2a.jpg" alt="">
+    <span class="style-card__name">Mâm Tết<br>ấm cúng</span>
+  </button>
+</div>
+
+<!-- 2+3 · Kết quả ảnh: bấm ảnh để mở lightbox -->
+<div class="media-grid" style="margin-top:var(--space-4)">
+  <figure class="media-card" style="margin:0">
+    <img class="media-card__img" src="../assets/images/profile-2a.jpg" alt="Kết quả — phương án 1"
+         data-zoom-type="image" data-zoom-src="../assets/images/profile-2a.jpg" data-zoom-title="Phương án 1">
+    <span class="media-card__badge">1</span>
+  </figure>
+  <figure class="media-card" style="margin:0">
+    <img class="media-card__img" src="../assets/images/profile-1b.jpg" alt="Kết quả — phương án 2"
+         data-zoom-type="image" data-zoom-src="../assets/images/profile-1b.jpg" data-zoom-title="Phương án 2">
+    <span class="media-card__badge">2</span>
+  </figure>
+</div>
+<div class="media-actions">
+  <button class="btn btn--soft btn--sm"><svg class="icon icon--sm"><use href="#i-download"></use></svg> Tải về</button>
+  <button class="btn btn--ghost btn--sm"><svg class="icon icon--sm"><use href="#i-refresh-cw"></use></svg> Tạo lại</button>
+  <button class="btn btn--ghost btn--sm"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Ghi vào sổ</button>
+</div>
+
+<!-- 2b · Kết quả video: thumb 9:16 + nút play + badge thời lượng / tỉ lệ -->
+<div class="media-grid media-grid--one" style="margin-top:var(--space-4)">
+  <figure class="media-card media-card--video" style="margin:0">
+    <img class="media-card__img" src="../assets/images/tree-model.jpg" alt="Video nháp">
+    <button class="media-card__play" aria-label="Mở video cỡ lớn"
+            data-zoom-type="video" data-zoom-src="../assets/images/tree-model.jpg" data-zoom-title="Video nháp · 0:15">
+      <span><svg class="icon icon--lg"><use href="#i-play"></use></svg></span>
+    </button>
+    <span class="media-card__badge">0:15</span>
+    <span class="media-card__badge media-card__badge--right">9:16</span>
+  </figure>
+</div>

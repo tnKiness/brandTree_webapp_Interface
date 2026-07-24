@@ -1,0 +1,56 @@
+<!-- ============================================================================
+     STUDIO DOCK — Cây Thương Hiệu | CSS: components.css (§12) + layout.css (§STUDIO)
+     Cụm ghim đáy phòng chat: warn-bar (nhắc đăng nhập) + composer dạng stack
+     (ô nhập trên, hàng nút dưới: đính kèm · chip phòng · gửi) + dòng hạn mức.
+     Khác components/chat-composer.html (1 hàng, dùng cho chat ngắn) —
+     bản này dành cho Studio vì cần chip chuyển phòng.
+     Bọc ngoài bằng .chat-dock > .chat-dock__inner khi đặt vào page.
+     ============================================================================ -->
+<div class="chat-dock">
+  <div class="chat-dock__inner">
+
+    <!-- Nhắc đăng nhập — chỉ hiện khi chưa đăng nhập (onboarding) -->
+    <div class="warn-bar">
+      <span class="warn-bar__text">Đăng nhập để lưu tiến độ và mở khóa tính năng mới.</span>
+      <button class="btn btn--sm">Đăng nhập &amp; Lưu</button>
+    </div>
+
+    <div class="composer composer--stack">
+      <textarea class="composer__input" rows="1" placeholder="Nói đại một món, mình viết bài cho…" aria-label="Nhập tin nhắn"></textarea>
+      <!-- .composer__row là mốc neo (position:relative) cho 2 popover bên dưới -->
+      <div class="composer__row">
+
+        <!-- Popover mở NGAY TRÊN nút, không dùng overlay/scrim (menu ngắn, không che trang) -->
+        <div class="popover" id="pop-attach" hidden>
+          <span class="popover__label">Gửi kèm</span>
+          <button class="menu__item"><svg class="icon"><use href="#i-camera"></use></svg> Chụp ảnh</button>
+          <button class="menu__item"><svg class="icon"><use href="#i-image"></use></svg> Ảnh trong máy</button>
+          <button class="menu__item"><svg class="icon"><use href="#i-file-text"></use></svg> Tệp khác</button>
+        </div>
+
+        <div class="popover" id="pop-room" hidden>
+          <span class="popover__label">Chuyển phòng chat</span>
+          <button class="menu__item" data-room="story"><img src="../assets/icons/re.png" alt="" style="width:24px;height:24px;object-fit:contain"> Câu chuyện của Tiệm</button>
+          <button class="menu__item is-active" data-room="post"><img src="../assets/icons/la.png" alt="" style="width:24px;height:24px;object-fit:contain"> Bài đăng mạng xã hội</button>
+          <button class="menu__item" data-room="image"><img src="../assets/icons/hoa-thom.png" alt="" style="width:24px;height:24px;object-fit:contain"> Sáng tạo hình ảnh</button>
+          <button class="menu__item" data-room="video"><img src="../assets/icons/gio.png" alt="" style="width:24px;height:24px;object-fit:contain"> Sáng tạo video</button>
+        </div>
+
+        <button class="btn btn--ghost btn--icon" data-pop="#pop-attach" aria-label="Gửi kèm" aria-expanded="false">
+          <svg class="icon icon--sm"><use href="#i-plus"></use></svg>
+        </button>
+        <button class="room-chip" data-pop="#pop-room" aria-label="Chuyển phòng chat" aria-expanded="false">
+          <img src="../assets/icons/la.png" alt="">
+          <span class="room-chip__name">Bài đăng mạng xã hội</span>
+          <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
+        </button>
+        <button class="btn btn--icon composer__send" style="margin-left:auto" aria-label="Gửi">
+          <svg class="icon icon--sm"><use href="#i-send"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hạn mức — chỉ phòng "Sáng tạo video" -->
+    <div class="quota">Hôm nay nhà mình làm được 3 video — còn 3</div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cây Thương Hiệu — Component Gallery</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  .wrap { max-width: 1000px; margin-inline: auto; padding: var(--space-8) var(--space-5); }
+  h1 { font-size: var(--text-4xl); color: var(--brand-strong); }
+  .lead { color: var(--text-muted); margin-bottom: var(--space-8); }
+  .sec { margin-top: var(--space-10); }
+  .sec > h2 { font-size: var(--text-xl); color: var(--brand-strong); margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2); border-bottom: var(--hairline) solid var(--border-hairline); }
+  .demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;
+    padding: var(--space-6); background: var(--surface-sunken);
+    border: var(--hairline) solid var(--border-hairline); border-radius: var(--radius-card); }
+  .demo--col { flex-direction: column; align-items: stretch; }
+  .demo--col > * { max-width: 460px; }
+  .demo .file { width: 100%; font-size: var(--text-xs); color: var(--text-muted); font-family: ui-monospace, monospace; }
+  .frame { width: 300px; height: 460px; border: var(--hairline) solid var(--border-default); border-radius: var(--radius-sheet);
+    overflow: hidden; position: relative; background: var(--surface-page); box-shadow: var(--shadow-md); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="color:var(--text-muted)">Cây Thương Hiệu · Modular Build</p>
+  <h1>Component Gallery</h1>
+  <p class="lead">Mỗi khối được <strong>fetch trực tiếp từ file partial</strong> trong <code>/components/</code> — chứng minh chúng render đúng với hệ Modern Soft.</p>
+
+  <div id="mount"></div>
+</div>
+
+<script>
+// Nạp sprite icon (1 lần) rồi fetch từng partial thật
+const groups = [
+  { title: "1 · Button", file: "button.html" },
+  { title: "2 · Form Inputs", file: "form-input.html", col: true },
+  { title: "3 · Card", file: "card.html", col: true },
+  { title: "4 · Badge & Chip", file: "badge.html" },
+  { title: "5 · Avatar", file: "avatar.html" },
+  { title: "6 · Tabs", file: "tabs.html", col: true },
+  { title: "7 · Chat Bubble", file: "chat-bubble.html", col: true },
+  { title: "8 · Chat Composer", file: "chat-composer.html", col: true },
+  { title: "9 · Brand Switcher", file: "brand-switcher.html", col: true },
+  { title: "10 · Account Menu", file: "account-menu.html", col: true },
+  { title: "11 · Toast", file: "toast.html" },
+  { title: "12 · Studio — Room Card (chọn phòng)", file: "room-card.html", col: true },
+  { title: "13 · Studio — Dock (warn-bar + composer + chip phòng)", file: "studio-dock.html", col: true },
+  { title: "14 · Studio — Media (phong cách · kết quả ảnh/video)", file: "media-result.html", col: true },
+];
+
+async function load() {
+  // sprite
+  const sprite = await (await fetch("icon-sprite.html")).text();
+  document.body.insertAdjacentHTML("afterbegin", sprite);
+
+  const mount = document.getElementById("mount");
+  for (const g of groups) {
+    const html = await (await fetch(g.file)).text();
+    const sec = document.createElement("section");
+    sec.className = "sec";
+    sec.innerHTML = `<h2>${g.title}</h2>
+      <div class="demo ${g.col ? "demo--col" : ""}">
+        <span class="file">components/${g.file}</span>
+        ${html}
+      </div>`;
+    mount.appendChild(sec);
+  }
+
+  // Nav — hiển thị trong khung điện thoại
+  const navBottom = await (await fetch("nav-bottom.html")).text();
+  const navSec = document.createElement("section");
+  navSec.className = "sec";
+  navSec.innerHTML = `<h2>15 · Nav (rail desktop / bottom mobile)</h2>
+    <div class="demo">
+      <span class="file">components/nav-bottom.html · nav-rail.html · sidebar-drawer.html</span>
+      <div class="frame">
+        <div class="app" style="height:100%;flex-direction:column">
+          <div class="app__main" style="padding:var(--space-4);color:var(--text-muted)">Vùng nội dung…</div>
+          ${navBottom}
+        </div>
+      </div>
+      <p style="max-width:360px;color:var(--text-muted);font-size:var(--text-sm2)">
+        Bottom nav (mobile) trong khung. Rail desktop dùng cùng <code>.nav</code> nhưng đổi hình thái ở ≥1024px (xem layout.css).
+      </p>
+    </div>`;
+  mount.appendChild(navSec);
+}
+load();
+</script>
+</body>
+</html>
