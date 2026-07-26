@@ -16,9 +16,9 @@ Mục lục tài liệu. Cập nhật: **2026-07-24**.
 
 - ✅ **Foundation**: `css/tokens.css · base.css · layout.css · components.css` + `js/ui.js` + `index.html` (style guide)
 - ✅ **Components**: 18 partial trong `components/` + `preview.html` (gallery fetch partial thật, 15 nhóm)
-- ✅ **Pages (2/10)**: `community-feed.html` · `studio-chat.html` — đều qua đủ 8 cổng nghiệm thu
-- 🔗 **Đã nối**: *Viết content* (bản tin ngành) → mở thẳng phòng chat kèm ngữ cảnh; nav đi lại 2 chiều giữa 2 trang
-- ⬅️ **Tiếp theo**: `pages/knowledge-base.html` (CT-A3 — tabs Video / Ví dụ / Template)
+- ✅ **Pages (4/10)** — **hết Phase 2, 4 tab chính**: `community-feed` · `studio-chat` · `knowledge-base` · `profile-brand-tree` — đều qua đủ 8 cổng nghiệm thu
+- 🔗 **Đã nối**: *Viết content* & *insight → Viết ngay* mở phòng chat kèm ngữ cảnh; **4 tab liên thông 2 chiều đầy đủ**
+- ⬅️ **Tiếp theo**: Phase 3 — overlays & trang phụ (notebook, brand-manage/settings, content-viewer, otp…)
 
 ## Quy ước quan trọng
 
@@ -35,6 +35,6 @@ Mục lục tài liệu. Cập nhật: **2026-07-24**.
 cd "build-modular" && python -m http.server 8800
 ```
 Rồi mở `http://localhost:8800/index.html` (style guide), `/components/preview.html` (gallery),
-`/pages/community-feed.html` và `/pages/studio-chat.html` (trang thật — thử cả cửa sổ ≥1024px và <1024px).
+4 trang thật trong `/pages/`: `community-feed` · `studio-chat` · `knowledge-base` · `profile-brand-tree` (thử cả cửa sổ ≥1024px và <1024px).
 
 Thử nhanh luồng đã nối: ở community-feed bấm **Viết content** trong "Bản tin ngành" → phải nhảy sang studio-chat, vào phòng *Bài đăng mạng xã hội* với thẻ ngữ cảnh mang tiêu đề tin.

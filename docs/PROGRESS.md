@@ -134,6 +134,48 @@ Thêm `components/room-card.html` · `studio-dock.html` · `media-result.html`, 
 
 ---
 
+## 4b. PAGE: `pages/knowledge-base.html` (CT-A3) — xong ✅
+
+Trang thứ 3, tab Kinh nghiệm. Đơn giản hơn studio nên nhanh.
+
+> **Cập nhật (2026-07-25, theo phản hồi):** bỏ tab, **gộp cả 3 mục vào 1 trang cuộn**. Mỗi mục có **header nổi bật** (icon trong ô bo góc + tiêu đề display + phụ đề + badge đếm) trên **nền tint bo góc**, cách nhau `space-10` (40px) để phân tách trực quan rõ. CSS `.kb-section*`. Đã gỡ `.kb__tabs/.kb__panel/.kb__intro`.
+
+- **3 mục** Video / Ví dụ thực tiễn / Template mẫu — xếp dọc, tất cả hiện cùng lúc (không còn `data-tab`/`data-panel`).
+- **Video**: lưới `1 → 2 → 3` cột (breakpoint 600/1024), thẻ `.kb-video` thumbnail 16:9 + nút play + badge thời lượng; bấm mở **lightbox** (tái dùng `.lightbox` §13 từ studio).
+- **Ví dụ thực tiễn**: lưới `1 → 2` cột, thẻ `.kb-article` ảnh-trái + tiêu đề + "Đọc N phút · Chuyện thật" + badge; bấm mở **blog reader** (§14b).
+- **Template**: **hàng slider ngang** (`.kb-carousel`, scroll-snap, nút cuộn desktop); bấm thẻ mở **popup xem thử slide** (§14c).
+
+### 4b-1 · Blog reader (2026-07-25) — mục Ví dụ
+Popup đọc bài như blog. Desktop = modal giữa 768px, bo góc, `max-height:90vh` cuộn trong; mobile = trang full-screen trượt phải. Cấu trúc: header dính (‹ back · nhãn mục · chia sẻ) → ảnh bìa 16:9 → cột đọc 660px (kicker, tiêu đề display, byline avatar+thời gian, prose cỡ `text-lg` line-height 1.72, blockquote viền brand) → chân bài (Ghi vào sổ · Đọc bài khác). **2 bài viết đủ nội dung nằm trong HTML** (`#reader-caba`, `#reader-tam`), mở bằng `data-open` — đúng quy ước self-contained, không JS inj nội dung. Bài thứ 3 vẫn `data-locked` → gate.
+
+### 4b-2 · Slider + popup xem thử template (2026-07-25) — mục Template
+- Mục Template đổi từ lưới sang **hàng cuộn ngang** (card 230px, scroll-snap; desktop có nút ‹ › cuộn 250px).
+- Bấm thẻ → **slide viewer** `#tpl-viewer`: header (tên mẫu · "Trang X / N" · đóng), sân khấu có trang mô phỏng (mock document dựng bằng CSS: band/line/img skeleton) + nút ‹ › hai bên, chân có nút *Dùng mẫu này*.
+- **Xem thử 3 trang đầu** (`TPL_FREE=3`), sang trang 4 = **trang khoá** (icon khoá + "mở khoá N trang còn lại" + Đăng nhập); nút *next* disable tại trang khoá, *prev* vẫn về được. Số trang còn lại **tính động** theo `data-pages` mỗi mẫu (8/6/5/10). Điều hướng thêm bằng phím ←/→, đóng bằng Esc/nền/nút.
+- **Gate đăng nhập** (giữ logic prototype "miễn phí 2, cái thứ 3 khoá"): item thứ 3 mỗi mục gắn `data-locked` — thumbnail blur + nhãn khoá; bấm mở overlay `#gate` (modal↔sheet) thay vì mở nội dung. Dải nhắc `.kb-gate-note` cuối trang.
+- **Bổ sung `js/ui.js`**: đồng bộ `aria-selected` cho nút `role="tab"` khi `data-tab` (dùng chung, an toàn) — vẫn giữ vì trang khác có thể dùng, dù knowledge-base nay không còn tab.
+- CSS mới: `components.css §14` (`.kb`, `.kb-section*`, `.kb-grid`, `.kb-video`, `.kb-article`, `.kb-tpl`, `.kb-lock`, `.kb-gate-note`), **§14b `.reader*`** (blog), **§14c `.kb-carousel*` · `.slidev*` · `.tpl-page*`** (slider + slide viewer).
+
+Nghiệm thu: console 0 lỗi, network 200, desktop 1280 (3 mục xếp dọc, header nền tint, video 3 cột / tpl-article 2 cột, cách nhau 40px), mobile 390 (tất cả 1 cột, không tràn ngang, gate = bottom sheet, lightbox vừa màn), nav 3 trang liên thông 2 chiều.
+
+---
+
+## 4c. PAGE: `pages/profile-brand-tree.html` (CT-A4) — xong ✅
+
+Trang thứ 4, tab Cá nhân — **hoàn tất Phase 2 (4/4 tab chính)**.
+
+- **Card thương hiệu**: badge chữ cái + tên + "Thành lập 2021 · Nông sản · Bến Tre" + nút *Cài đặt thương hiệu* (→ toast, chờ CT-B6). Mobile: nút xuống full-width.
+- **Insight card** (`.insight`): gợi ý bồi đắp cây theo xu hướng ("kể chuyện lò sấy để bồi tầng Sản phẩm") + nút **Viết ngay** → `studio-chat.html?room=story&ctx=…` (nối hệ sinh thái, dùng lại luồng ctx như "Viết content").
+- **Cây Thương Hiệu**: header (tiêu đề + "Càng kể nhiều, cây càng xanh" + nút *Sửa cây* → toast, chờ chat-branch CT-B9). Lưới 2 cột (mobile 1): **trái** = hình `tree-model.jpg` bo góc + caption "2/3 tầng đã xanh"; **phải** = **3 tầng accordion** dùng `<details>` (không cần JS): Gốc rễ 2/2 · Sản phẩm 1/2 · Khách hàng 0/2. Mỗi tầng có nhánh con `.branch--filled` (dấu check) / `.branch--empty` (viền đứt, dấu +, "Chưa kể — bấm để bồi đắp"). Chevron xoay 90° khi mở.
+- **2 danh sách**: *Bài viết đã lưu (3)* + *Bài viết đã đăng* (2 cột desktop / 1 cột mobile), có mục "Admin đã đăng & trả lời" nền tint và mục "chờ admin duyệt".
+- CSS mới: `components.css §15` (`.profile`, `.brand-head`, `.insight`, `.tree*`, `.tier*`, `.branch*`, `.post-cols`, `.post-item*`).
+- **Accordion dùng `<details>/<summary>`** — self-contained, không JS, a11y sẵn. Chevron `list-style:none` + ẩn marker.
+- Nav *Cá nhân* đã đấu `href` ở rail + bottom của **cả 4 page**. **4 tab nay liên thông 2 chiều hoàn chỉnh.**
+
+Nghiệm thu: console 0 lỗi, network 200, 0 ảnh hỏng. Desktop 1280 (tree 2 cột 374/506, post 2 cột, accordion mở/đóng + chevron xoay). Mobile 390 (tất cả 1 cột, brand-head wrap nút full-width, không tràn ngang). Nav 4 trang xác nhận đủ.
+
+---
+
 ## 5. Bug đã sửa trong quá trình làm
 
 | # | Vấn đề | Cách sửa |
