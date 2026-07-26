@@ -74,7 +74,7 @@ Mỗi full-page = **App Shell**:
 
 - **Phase 0 — Scaffold** ✅ *XONG*: util responsive, `page-head`, `js/ui.js`, app shell.
 - **Phase 1 — Trang mẫu** ✅ *XONG*: `community-feed` (đã đổi trang mẫu từ studio-chat → community-feed vì đơn giản hơn để lập chuẩn). Kèm redesign nav rail + mobile nav, layout feed 2 cột, bản tin ngành.
-- **Phase 2 — 3 tab còn lại** 🔄 *ĐANG LÀM (1/3)*: ✅ `studio-chat` → ⬅️ `knowledge-base` → `profile-brand-tree`. *Test: cổng §C mỗi trang.*
+- **Phase 2 — 3 tab còn lại** ✅ *XONG (3/3)*: ✅ `studio-chat` · ✅ `knowledge-base` · ✅ `profile-brand-tree`. 4 tab chính liên thông đủ.
 - **Phase 3 — Overlays & trang phụ:** notebook, brand-manage/settings, content-viewer + nhóm overlay. *Test: mở từ page cha, modal↔sheet, drawer↔page.*
 - **Phase 4 — Mobile-only + điều hướng:** chat-branch; nối nav chuyển 4 tab (js). *Test: chuyển tab giữ trạng thái, chat-branch chỉ mobile.*
 - **Phase 5 — Audit tổng:** responsive sweep 360/390/768/1024/1280, parity vs prototype, dọn CSS thừa, **soát bằng mắt trên ảnh render**. *Test: full checklist.*
@@ -89,17 +89,24 @@ dock đáy (warn-bar + composer + chip phòng + hạn mức) · **popover** *G�
 panel *Lịch sử* · **luồng "Viết content" đã nối thật**.
 KHÔNG port thanh Demo S1–S10. Chi tiết: `PROGRESS.md` §4.
 
-### 🔜 Ngay kế tiếp: `pages/knowledge-base.html` (CT-A3)
-- Ghép: shell + nav + `tabs` + `card` (video / article / template).
-- Block đặc thù: 3 danh sách theo tab — **Video** · **Ví dụ thực tiễn** ("Đọc 3 phút · Chuyện thật") · **Template** ("Dùng mẫu này").
-- Desktop nhiều cột hơn mobile (xem REPORT §CT-A3).
-- Dùng `data-tab` / `data-panel` sẵn có trong `js/ui.js` — không cần script riêng.
-- Nhớ đấu `href` nav *Kinh nghiệm* ở cả 3 nơi (rail · bottom nav · sidebar) của **cả 3 page** đã dựng.
+### ✅ Đã xong: `pages/knowledge-base.html` (CT-A3)
+**Gộp 3 mục vào 1 trang cuộn** (không tab, theo phản hồi 2026-07-25): **Video / Ví dụ thực tiễn / Template mẫu**, mỗi mục có header nền tint (icon + tiêu đề + badge đếm), cách nhau 40px.
+Video = lưới 1→2→3 cột, thumbnail 16:9 + play + thời lượng, bấm mở **lightbox**.
+Ví dụ = card ảnh-trái 1→2 cột, bấm mở **blog reader** (2 bài đủ nội dung trong HTML). Template = **slider ngang**, bấm mở **slide viewer** xem thử 3 trang → khoá.
+**Gate đăng nhập**: mỗi mục item thứ 3 gắn `data-locked` (thumbnail blur + nhãn khoá) → mở overlay `#gate` (modal↔sheet); template gate sau 3 trang xem thử.
+Nav *Kinh nghiệm* đã đấu `href` ở rail + bottom nav của cả 3 page. Sidebar 3 page chưa có mục điều hướng 4-tab (chỉ có menu Thương hiệu) — để nguyên.
+**Bonus:** thêm đồng bộ `aria-selected` cho `role="tab"` vào `js/ui.js` (dùng chung).
 
-### Sau đó
-1. `profile-brand-tree` (CT-A4) — Tree Model, insight card, "Bài đã đăng"; nút **Sửa** → chat-branch (mobile).
-2. **Trả nợ kỹ thuật**: tách `compose` / `post` / `news-widget` ra `components/` (PROGRESS §7.1); đặt accessible name cho `brand-switcher` + `account` (§7.5).
-3. Phase 3 → 4 → 5 theo §D.
+### ✅ Đã xong: `pages/profile-brand-tree.html` (CT-A4)
+Card thương hiệu · **insight card** (nút Viết ngay → studio-chat với ctx) · **Cây 3 tầng** (hình + 3 `<details>` accordion, nhánh filled/empty) · 2 danh sách *đã lưu / đã đăng*. Nút *Sửa cây* + *Cài đặt* tạm toast (chờ chat-branch CT-B9 / brand-settings CT-B6). Nav *Cá nhân* đã đấu href ở cả 4 page.
+
+### 🔜 Ngay kế tiếp: Phase 3 — Overlays & trang phụ
+Theo §D: `notebook` (CT-B4), `brand-manage` (CT-B5), `brand-settings` (CT-B6), `content-viewer` (CT-B13) + nhóm overlay (`otp-verify`, `create-brand`…). Nhiều nút ở 4 tab hiện bắn toast — Phase 3 nối chúng vào trang/overlay thật.
+
+### Xen kẽ / nợ kỹ thuật
+1. Tách `compose` / `post` / `news-widget` ra `components/` (PROGRESS §7.1); đặt accessible name cho `brand-switcher` + `account` (§7.5).
+2. Back-port partial mới của Phase 2 (reader, slidev, tree/tier) nếu muốn thư viện đầy đủ.
+3. Phase 4 (chat-branch, nav tab đã xong) → Phase 5 audit.
 
 ### Việc nhỏ nên làm xen kẽ
 - Cập nhật `components/preview.html` khi có partial mới *(đã làm cho room-card / studio-dock)*.
@@ -119,8 +126,8 @@ KHÔNG port thanh Demo S1–S10. Chi tiết: `PROGRESS.md` §4.
 |---|:--:|:--:|:--:|:--:|:--:|:--:|---|
 | community-feed | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (trang mẫu Phase 1) |
 | studio-chat | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (+ a11y, + nối luồng Viết content) |
-| knowledge-base | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬅️ làm tiếp |
-| profile-brand-tree | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
+| knowledge-base | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (1 trang gộp 3 mục có header, gate, lightbox) |
+| profile-brand-tree | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (cây 3 tầng `<details>`, insight, 2 danh sách) |
 | notebook | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
 | brand-manage | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
 | brand-settings | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |

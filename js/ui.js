@@ -35,7 +35,11 @@
 
     if (t.hasAttribute("data-tab")) {
       var name = t.getAttribute("data-tab");
-      document.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-tab") === name); });
+      document.querySelectorAll("[data-tab]").forEach(function (b) {
+        var on = b.getAttribute("data-tab") === name;
+        b.classList.toggle("is-active", on);
+        if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", on ? "true" : "false");
+      });
       document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = (p.getAttribute("data-panel") !== name); });
     }
   });
