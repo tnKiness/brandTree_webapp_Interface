@@ -1,0 +1,88 @@
+<!-- ============================================================================
+     BRAND SETTINGS — Cài đặt / Sửa thông tin thương hiệu (CT-B6 / CT-B8)
+     Pattern: modal↔sheet (layout.css §2). Desktop = popup giữa · Mobile = bottom sheet.
+     Mở bằng: data-open="#brand-settings"  ·  Đóng: scrim / nút / data-close="#brand-settings"
+     Dùng chung cho cả "Cài đặt thương hiệu" (profile) và "Sửa" (brand-manage).
+     Cần sprite: i-x, i-check, i-chevron-down, i-trash.
+     ============================================================================ -->
+<div class="overlay" id="brand-settings" hidden>
+  <div class="overlay__scrim" data-close="#brand-settings"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bs-title" style="width:min(540px,100%);gap:var(--space-4)">
+    <div class="sheet__grab"></div>
+
+    <header style="display:flex;align-items:flex-start;gap:var(--space-3)">
+      <div style="flex:1;min-width:0">
+        <h2 id="bs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-xl)">Cài đặt thương hiệu</h2>
+        <p style="margin:4px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Chỉnh thông tin của <b>Tiệm Bưởi Năm Rành</b>.</p>
+      </div>
+      <button class="btn btn--ghost btn--icon" data-close="#brand-settings" aria-label="Đóng">
+        <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+
+    <form style="display:flex;flex-direction:column;gap:var(--space-4)" onsubmit="return false">
+      <!-- Ảnh đại diện (chữ cái) -->
+      <div style="display:flex;align-items:center;gap:var(--space-4)">
+        <span class="brand-head__badge" style="width:52px;height:52px">B</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:var(--text-sm2);font-weight:var(--weight-body-semibold)">Ảnh đại diện</div>
+          <div style="font-size:var(--text-sm);color:var(--text-muted)">Tạm dùng chữ cái đầu — tải logo sau cũng được.</div>
+        </div>
+        <button class="btn btn--ghost btn--sm" onclick="toast('Mở thư viện ảnh…')">Đổi ảnh</button>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bs-name">Tên thương hiệu</label>
+        <input class="input" id="bs-name" value="Tiệm Bưởi Năm Rành" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bs-cat">Ngành nghề</label>
+        <div class="select-wrap">
+          <select class="input select" id="bs-cat">
+            <option selected>Nông sản</option>
+            <option>Ăn uống</option>
+            <option>Thời trang</option>
+            <option>Thủ công · Quà tặng</option>
+            <option>Khác</option>
+          </select>
+          <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+        <div class="field" style="flex:1;min-width:120px">
+          <label class="field__label" for="bs-year">Năm thành lập</label>
+          <input class="input" id="bs-year" value="2021" inputmode="numeric">
+        </div>
+        <div class="field" style="flex:2;min-width:160px">
+          <label class="field__label" for="bs-place">Nơi bán</label>
+          <input class="input" id="bs-place" value="Bến Tre" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bs-desc">Giới thiệu ngắn</label>
+        <textarea class="input" id="bs-desc" rows="2">Bưởi da xanh &amp; bưởi sấy dẻo, làm từ vườn nhà hơn 20 năm.</textarea>
+      </div>
+    </form>
+
+    <!-- Vùng nguy hiểm -->
+    <div class="card" style="border-color:var(--danger);background:transparent;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
+      <div style="flex:1;min-width:160px">
+        <div style="font-weight:var(--weight-body-semibold);font-size:var(--text-sm2)">Xoá thương hiệu này</div>
+        <div style="font-size:var(--text-sm);color:var(--text-muted)">Sổ tay, cây và nội dung của thương hiệu sẽ bị gỡ.</div>
+      </div>
+      <button class="btn btn--ghost btn--sm" style="color:var(--danger)" onclick="toast('Cần xác nhận để xoá — thao tác này không hoàn tác')">
+        <svg class="icon icon--sm"><use href="#i-trash"></use></svg> Xoá
+      </button>
+    </div>
+
+    <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
+      <button class="btn btn--ghost" data-close="#brand-settings">Huỷ</button>
+      <button class="btn" data-close="#brand-settings" onclick="toast('Đã lưu thay đổi')">
+        <svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu thay đổi
+      </button>
+    </div>
+  </div>
+</div>

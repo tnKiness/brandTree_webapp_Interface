@@ -18,7 +18,7 @@ Mục lục tài liệu. Cập nhật: **2026-07-24**.
 - ✅ **Components**: 18 partial trong `components/` + `preview.html` (gallery fetch partial thật, 15 nhóm)
 - ✅ **Pages (4/10)** — **hết Phase 2, 4 tab chính**: `community-feed` · `studio-chat` · `knowledge-base` · `profile-brand-tree` — đều qua đủ 8 cổng nghiệm thu
 - 🔗 **Đã nối**: *Viết content* & *insight → Viết ngay* mở phòng chat kèm ngữ cảnh; **4 tab liên thông 2 chiều đầy đủ**
-- ⬅️ **Tiếp theo**: Phase 3 — overlays & trang phụ (notebook, brand-manage/settings, content-viewer, otp…)
+- 🔄 **Phase 3 (đang làm)**: ✅ **Sổ tay** (drawer↔page overlay `#notebook` nhúng cả 4 tab; desktop drawer phải, mobile full-screen; chỉ ghi chú, không ghim) → còn brand-manage/settings, content-viewer, otp…
 
 ## Quy ước quan trọng
 

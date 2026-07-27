@@ -75,7 +75,7 @@ Mỗi full-page = **App Shell**:
 - **Phase 0 — Scaffold** ✅ *XONG*: util responsive, `page-head`, `js/ui.js`, app shell.
 - **Phase 1 — Trang mẫu** ✅ *XONG*: `community-feed` (đã đổi trang mẫu từ studio-chat → community-feed vì đơn giản hơn để lập chuẩn). Kèm redesign nav rail + mobile nav, layout feed 2 cột, bản tin ngành.
 - **Phase 2 — 3 tab còn lại** ✅ *XONG (3/3)*: ✅ `studio-chat` · ✅ `knowledge-base` · ✅ `profile-brand-tree`. 4 tab chính liên thông đủ.
-- **Phase 3 — Overlays & trang phụ:** notebook, brand-manage/settings, content-viewer + nhóm overlay. *Test: mở từ page cha, modal↔sheet, drawer↔page.*
+- **Phase 3 — Overlays & trang phụ:** 🔄 *ĐANG LÀM* — ✅ **Sổ tay** (drawer↔page overlay, nhúng cả 4 tab, không ghim) → còn `brand-manage/settings`, `content-viewer` + nhóm overlay. *Test: mở từ page cha, modal↔sheet, drawer↔page.*
 - **Phase 4 — Mobile-only + điều hướng:** chat-branch; nối nav chuyển 4 tab (js). *Test: chuyển tab giữ trạng thái, chat-branch chỉ mobile.*
 - **Phase 5 — Audit tổng:** responsive sweep 360/390/768/1024/1280, parity vs prototype, dọn CSS thừa, **soát bằng mắt trên ảnh render**. *Test: full checklist.*
 
@@ -128,11 +128,13 @@ Theo §D: `notebook` (CT-B4), `brand-manage` (CT-B5), `brand-settings` (CT-B6), 
 | studio-chat | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (+ a11y, + nối luồng Viết content) |
 | knowledge-base | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (1 trang gộp 3 mục có header, gate, lightbox) |
 | profile-brand-tree | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (cây 3 tầng `<details>`, insight, 2 danh sách) |
-| notebook | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
-| brand-manage | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
-| brand-settings | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
+| notebook (Sổ tay) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (drawer↔page, nhúng 4 tab; sửa/bỏ/thêm; không ghim) |
+| brand-manage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (CT-B5 · danh sách brand · dropdown switcher 4 tab · ?new=1) |
+| brand-settings | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (CT-B6 overlay modal↔sheet · nhúng profile + brand-manage) |
+| create-brand (overlay) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (CT-B7) |
+| confirm-switch (overlay) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (CT-C4 · nhúng 4 tab) |
 | content-viewer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
-| onboarding | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | chưa |
+| onboarding | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **XONG** (CT-B1/B2/B3 gộp 3 bước 1 trang · nối 3 CTA đăng nhập · KHÔNG port Demo S1–S10) |
 | chat-branch (MB) | ⬜ | ⬜ | — | ⬜ | ⬜ | ⬜ | chưa |
 
 > **Lưu ý về cột "Desktop/Mobile":** trong phiên 2026-07-24 các mục này được xác nhận bằng **đo DOM/computed style qua JS**, chưa phải bằng ảnh screenshot (Browser pane không compositing).

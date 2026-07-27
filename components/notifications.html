@@ -1,0 +1,70 @@
+<!-- ============================================================================
+     NOTIFICATIONS — Thông báo | CSS: components.css §17 + layout.css (§PATTERN 3)
+     Drawer↔page (giống Sổ tay): desktop = drawer phải 480px + scrim; mobile = full-screen.
+     Mở bằng: data-open="#notifications"  (ui.js toggle + hiện #notifications-scrim).
+     "Đánh dấu đã đọc" (data-notif-read) do js/ui.js xử lý: bỏ .notif--unread + chấm + badge chuông.
+     Dán 1 lần vào mỗi page (trước .toast-region). Cần sprite: i-x, i-bell, i-check,
+                    i-message-circle, i-newspaper, i-sparkles.
+     ============================================================================ -->
+<div class="panel-scrim" id="notifications-scrim" hidden data-close="#notifications"></div>
+<section class="panel panel--wide" id="notifications" hidden aria-label="Thông báo">
+  <header class="panel__head">
+    <button class="btn btn--ghost btn--icon" data-close="#notifications" aria-label="Đóng thông báo">
+      <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+    </button>
+    <div style="flex:1;min-width:0">
+      <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
+        <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)"><use href="#i-bell"></use></svg> Thông báo
+      </h2>
+      <div style="font-size:var(--text-sm);color:var(--text-muted)">Cập nhật mới nhất về nhà mình</div>
+    </div>
+    <button class="btn btn--ghost btn--sm" data-notif-read style="flex:none">
+      <svg class="icon icon--sm"><use href="#i-check"></use></svg> Đánh dấu đã đọc
+    </button>
+  </header>
+  <div class="panel__body">
+    <div class="notif-list" id="notif-list">
+
+      <div class="notif-group__label">Mới</div>
+
+      <a class="notif notif--unread" href="community-feed.html">
+        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg></span>
+        <div class="notif__body">
+          <div class="notif__text">Admin vừa <b>trả lời</b> câu hỏi “Bao bì bưởi sấy nên dùng loại nào để giòn lâu?” của bạn.</div>
+          <div class="notif__time">2 giờ trước</div>
+        </div>
+        <span class="notif__dot"></span>
+      </a>
+
+      <a class="notif notif--unread" href="community-feed.html">
+        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-newspaper"></use></svg></span>
+        <div class="notif__body">
+          <div class="notif__text"><b>Bản tin ngành</b> mới: “Bưởi da xanh tăng giá 15% dịp cuối năm” — có thể làm bài đăng.</div>
+          <div class="notif__time">Hôm nay</div>
+        </div>
+        <span class="notif__dot"></span>
+      </a>
+
+      <div class="notif-group__label">Trước đó</div>
+
+      <a class="notif" href="profile-brand-tree.html">
+        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
+        <div class="notif__body">
+          <div class="notif__text">Tầng <b>Sản phẩm &amp; cách làm</b> còn 1 nhánh chưa kể — bồi thêm để cây xanh hơn nha.</div>
+          <div class="notif__time">2 ngày trước</div>
+        </div>
+      </a>
+
+      <a class="notif" href="studio-chat.html?room=story">
+        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
+        <div class="notif__body">
+          <div class="notif__text">Chào mừng nhà mình! Bắt đầu bằng việc <b>kể câu chuyện đầu tiên</b> cho cây thương hiệu.</div>
+          <div class="notif__time">3 ngày trước</div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="notif-empty" id="notif-empty" hidden>Chưa có thông báo nào.</div>
+  </div>
+</section>

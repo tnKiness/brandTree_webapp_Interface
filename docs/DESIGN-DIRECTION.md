@@ -38,6 +38,7 @@ States: hover (đậm màu + `translateY(-1px)` + shadow-sm) · active (về 0 +
 | Xem media cỡ lớn | **`.lightbox`** — nền tối + blur, có thanh *Tải về* / Đóng | ảnh & video của Studio |
 | Đọc bài dài (blog) | **`.reader`** — desktop modal 768px `max-height:90vh`; mobile trang full-screen | Ví dụ thực tiễn (Kinh nghiệm) |
 | Xem thử tài liệu nhiều trang | **`.slidev`** — slide ‹ › + gate sau N trang free | Template mẫu (Kinh nghiệm) |
+| Sổ tay / ghi chú theo ngữ cảnh | **`.panel` (drawer↔page)** — desktop drawer phải 480px, mobile full-screen | Sổ tay thương hiệu (mọi tab) |
 
 > Lý do bỏ scrim ở popover: menu mở/đóng liên tục **ngay trong lúc soạn tin**; lớp mờ toàn màn làm ngắt mạch thao tác và che mất chính đoạn chat người dùng đang tham chiếu.
 
