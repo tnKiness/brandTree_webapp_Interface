@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập — Cây Thương Hiệu</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  /* ===== ONBOARDING / AUTH (CT-B1/B2/B3) — style riêng cho trang đăng nhập ===== */
+  .auth { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface-subtle); }
+  .auth__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+  .auth__bar img { height: 30px; display: block; }
+  .auth__main { flex: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-5); }
+  .auth-card {
+    width: 100%; max-width: 440px; background: var(--surface-card);
+    border: var(--hairline) solid var(--border-hairline); border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-lg); padding: var(--space-7);
+  }
+  .auth-step { display: flex; flex-direction: column; gap: var(--space-4); }
+  .auth-step[hidden] { display: none; }
+  .auth__eyebrow { font-size: var(--text-sm); font-weight: 700; color: var(--brand-strong); letter-spacing: .04em; text-transform: uppercase; }
+  .auth__title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; }
+  .auth__sub { margin: 0; color: var(--text-muted); font-size: var(--text-sm2); line-height: 1.5; }
+  .auth__fine { font-size: var(--text-sm); color: var(--text-muted); text-align: center; line-height: 1.5; }
+  .auth__fine a, .auth__link { color: var(--brand-strong); font-weight: 600; }
+  .auth__back { align-self: flex-start; margin-bottom: calc(-1 * var(--space-2)); }
+  /* segmented Zalo / Email */
+  .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-muted); border-radius: var(--radius-md); }
+  .seg__btn { flex: 1; padding: var(--space-2) var(--space-3); border: none; background: none; border-radius: 8px;
+    cursor: pointer; font-size: var(--text-md); font-weight: 600; color: var(--text-muted); }
+  .seg__btn.is-active { background: var(--surface-card); color: var(--text-body); box-shadow: var(--shadow-xs); }
+  /* ô nhập OTP */
+  .otp-input { text-align: center; font-family: var(--font-display); font-size: 26px; letter-spacing: 10px; padding-left: 10px; }
+  @media (max-width: 600px) {
+    .auth { background: var(--surface-card); }
+    .auth-card { padding: var(--space-5) var(--space-4); box-shadow: none; border: none; background: transparent; max-width: 460px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== ICON SPRITE ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+</svg>
+
+<div class="auth">
+
+  <!-- Thanh trên: logo + để sau -->
+  <header class="auth__bar">
+    <a class="nav__brand" href="community-feed.html" aria-label="Cây Thương Hiệu"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
+    <a class="btn btn--ghost btn--sm" href="community-feed.html">Để sau</a>
+  </header>
+
+  <main class="auth__main">
+    <div class="auth-card">
+
+      <!-- ===== BƯỚC 1 · Chọn cách đăng nhập ===== -->
+      <section class="auth-step" id="ob-method" aria-label="Đăng nhập">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="auth__eyebrow">Đăng nhập / Đăng ký</span>
+          <h1 class="auth__title">Chào mừng nhà mình!</h1>
+          <p class="auth__sub">Đăng nhập để lưu <b>cây thương hiệu</b>, sổ tay và nội dung đã tạo — miễn phí, không mất gì.</p>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Cách đăng nhập">
+          <button class="seg__btn is-active" role="tab" aria-selected="true" data-tab="zalo">Zalo</button>
+          <button class="seg__btn" role="tab" aria-selected="false" data-tab="email">Email</button>
+        </div>
+
+        <div data-panel="zalo">
+          <div class="field">
+            <label class="field__label" for="ob-phone">Số điện thoại Zalo</label>
+            <input class="input" id="ob-phone" type="tel" inputmode="numeric" placeholder="VD: 090 123 4567" autocomplete="tel">
+          </div>
+        </div>
+        <div data-panel="email" hidden>
+          <div class="field">
+            <label class="field__label" for="ob-email">Email</label>
+            <input class="input" id="ob-email" type="email" placeholder="VD: tiem@nhaminh.com" autocomplete="email">
+          </div>
+        </div>
+
+        <button class="btn btn--block" data-close="#ob-method" data-open="#ob-otp">Gửi mã xác nhận</button>
+
+        <p class="auth__fine">Bằng việc tiếp tục, bạn đồng ý với <a href="#" onclick="return false">Điều khoản</a> &amp; <a href="#" onclick="return false">Chính sách</a> của Cây Thương Hiệu.</p>
+      </section>
+
+      <!-- ===== BƯỚC 2 · Nhập mã OTP ===== -->
+      <section class="auth-step" id="ob-otp" hidden aria-label="Nhập mã xác nhận">
+        <button class="btn btn--ghost btn--sm auth__back" data-close="#ob-otp" data-open="#ob-method">
+          <svg class="icon icon--sm"><use href="#i-arrow-left"></use></svg> Đổi cách khác
+        </button>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h2 class="auth__title">Nhập mã 6 số</h2>
+          <p class="auth__sub">Tụi mình vừa gửi mã tới Zalo <b>090 •••• 567</b>. Nhập vô đây giúp nha.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="ob-code" style="text-align:center">Mã xác nhận</label>
+          <input class="input otp-input" id="ob-code" inputmode="numeric" maxlength="6" placeholder="––––––" aria-label="Mã xác nhận 6 số">
+        </div>
+
+        <button class="btn btn--block" data-close="#ob-otp" data-open="#ob-name">Xác nhận</button>
+
+        <p class="auth__fine">Chưa nhận được mã? <a class="auth__link" href="#" onclick="toast('Đã gửi lại mã'); return false">Gửi lại</a></p>
+      </section>
+
+      <!-- ===== BƯỚC 3 · Đặt tên (sau OTP) ===== -->
+      <section class="auth-step" id="ob-name" hidden aria-label="Đặt tên">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="auth__eyebrow" style="display:flex;align-items:center;gap:6px"><svg class="icon icon--sm"><use href="#i-check"></use></svg> Đã xác nhận</span>
+          <h2 class="auth__title">Cho tụi mình biết tên nhé</h2>
+          <p class="auth__sub">Để xưng hô cho thân, và dựng <b>cây thương hiệu đầu tiên</b> của nhà mình.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="ob-uname">Tên của bạn</label>
+          <input class="input" id="ob-uname" placeholder="VD: Chị Năm" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="field__label" for="ob-bname">Tên thương hiệu đầu tiên</label>
+          <input class="input" id="ob-bname" placeholder="VD: Tiệm Bưởi Năm Rành" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="ob-bproduct">Sản phẩm chính <span style="color:var(--text-muted);font-weight:400">(không bắt buộc)</span></label>
+          <input class="input" id="ob-bproduct" placeholder="VD: Bưởi sấy dẻo" autocomplete="off">
+        </div>
+
+        <a class="btn btn--block" href="community-feed.html">
+          <svg class="icon icon--sm"><use href="#i-check"></use></svg> Bắt đầu dùng Cây Thương Hiệu
+        </a>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== TOAST REGION ===== -->
+<div class="toast-region"></div>
+
+<script src="../js/ui.js"></script>
+</body>
+</html>

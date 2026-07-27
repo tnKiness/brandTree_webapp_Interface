@@ -120,6 +120,8 @@
   background: var(--surface-card);
   box-shadow: var(--shadow-xl);
   display: flex; flex-direction: column;
+  overflow-y: auto;              /* nội dung cao hơn max-height thì cuộn trong sheet, không tràn khỏi khung */
+  overscroll-behavior: contain;
 }
 .sheet__grab { display: none; }
 

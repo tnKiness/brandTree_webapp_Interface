@@ -1,0 +1,24 @@
+<!-- ============================================================================
+     CONFIRM SWITCH BRAND — Xác nhận đổi thương hiệu (CT-C4) | Pattern: modal↔sheet
+     Desktop = popup giữa · Mobile = bottom sheet. Mở bằng: data-open="#confirm-switch"
+     Dán 1 lần vào page (trước .toast-region). Cần sprite: i-x, i-check.
+     ============================================================================ -->
+<div class="overlay" id="confirm-switch" hidden>
+  <div class="overlay__scrim" data-close="#confirm-switch"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title" style="width:min(420px,100%);gap:var(--space-4);text-align:center;align-items:center">
+    <div class="sheet__grab"></div>
+
+    <span class="brand-switcher__badge" style="width:56px;height:56px;font-size:var(--text-xl)">C</span>
+    <div>
+      <h2 id="cs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-lg2)">Đổi sang “Cà phê Chị Tư”?</h2>
+      <p style="margin:8px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Sổ tay, cây thương hiệu và nội dung sẽ hiển thị theo thương hiệu này. Đổi lại lúc nào cũng được.</p>
+    </div>
+
+    <div style="display:flex;gap:var(--space-3);width:100%">
+      <button class="btn btn--ghost" data-close="#confirm-switch" style="flex:1">Thôi</button>
+      <button class="btn" data-close="#confirm-switch" onclick="toast('Đã đổi sang Cà phê Chị Tư')" style="flex:1">
+        <svg class="icon icon--sm"><use href="#i-check"></use></svg> Đổi thương hiệu
+      </button>
+    </div>
+  </div>
+</div>

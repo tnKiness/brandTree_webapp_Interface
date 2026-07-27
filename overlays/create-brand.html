@@ -1,0 +1,67 @@
+<!-- ============================================================================
+     CREATE BRAND — Tạo thương hiệu mới (CT-B7) | Pattern: modal↔sheet (layout.css §2)
+     Desktop = modal giữa · Mobile = bottom sheet trượt đáy.
+     Mở bằng: data-open="#create-brand"  ·  Đóng: scrim / nút / data-close="#create-brand"
+     Dán 1 lần vào page (trước .toast-region). Cần sprite: i-x, i-plus, i-chevron-down.
+     ============================================================================ -->
+<div class="overlay" id="create-brand" hidden>
+  <div class="overlay__scrim" data-close="#create-brand"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cb-title" style="width:min(520px,100%);gap:var(--space-4)">
+    <div class="sheet__grab"></div>
+
+    <header style="display:flex;align-items:flex-start;gap:var(--space-3)">
+      <div style="flex:1;min-width:0">
+        <h2 id="cb-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-xl)">Tạo thương hiệu mới</h2>
+        <p style="margin:4px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Mỗi tiệm một thương hiệu riêng — có sổ tay, cây và nội dung riêng.</p>
+      </div>
+      <button class="btn btn--ghost btn--icon" data-close="#create-brand" aria-label="Đóng">
+        <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+
+    <form style="display:flex;flex-direction:column;gap:var(--space-4)" onsubmit="return false">
+      <div class="field">
+        <label class="field__label" for="cb-name">Tên thương hiệu</label>
+        <input class="input" id="cb-name" placeholder="VD: Tiệm Bưởi Năm Rành" autocomplete="off">
+        <span class="field__hint">Tên tiệm hay gọi ở nhà cũng được.</span>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="cb-cat">Ngành nghề</label>
+        <div class="select-wrap">
+          <select class="input select" id="cb-cat">
+            <option>Nông sản</option>
+            <option>Ăn uống</option>
+            <option>Thời trang</option>
+            <option>Thủ công · Quà tặng</option>
+            <option>Khác</option>
+          </select>
+          <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+        <div class="field" style="flex:1;min-width:120px">
+          <label class="field__label" for="cb-year">Năm thành lập</label>
+          <input class="input" id="cb-year" placeholder="2021" inputmode="numeric">
+        </div>
+        <div class="field" style="flex:2;min-width:160px">
+          <label class="field__label" for="cb-place">Nơi bán</label>
+          <input class="input" id="cb-place" placeholder="VD: Bến Tre" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="cb-desc">Giới thiệu ngắn <span style="color:var(--text-muted);font-weight:400">(không bắt buộc)</span></label>
+        <textarea class="input" id="cb-desc" rows="2" placeholder="Một câu về tiệm mình…"></textarea>
+      </div>
+    </form>
+
+    <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
+      <button class="btn btn--ghost" data-close="#create-brand">Thôi</button>
+      <button class="btn" data-close="#create-brand" onclick="toast('Đã tạo thương hiệu mới')">
+        <svg class="icon icon--sm"><use href="#i-plus"></use></svg> Tạo thương hiệu
+      </button>
+    </div>
+  </div>
+</div>

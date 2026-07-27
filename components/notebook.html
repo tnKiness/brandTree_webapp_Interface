@@ -1,0 +1,98 @@
+<!-- ============================================================================
+     NOTEBOOK — Sổ tay thương hiệu (CT-B4) | CSS: components.css §16 + layout.css (§PATTERN 3)
+     Drawer↔page: desktop = drawer phải 480px + scrim; mobile = trang full-screen.
+     Mở bằng: <button class="brand-info__link" data-open="#notebook">…  (ui.js toggle + hiện #notebook-scrim)
+     Thao tác note (⋯ menu · Sửa inline · Bỏ · thêm mới · empty state) do js/ui.js xử lý qua data-note-*.
+     Chỉ chứa ghi chú — KHÔNG ghim. Dán 1 lần vào mỗi page trước <div class="toast-region">.
+     Cần sprite có: i-x, i-book-open, i-plus, i-more-horizontal, i-pencil, i-trash,
+                    i-check, i-message-circle, i-newspaper, i-sparkles.
+     ============================================================================ -->
+<div class="panel-scrim" id="notebook-scrim" hidden data-close="#notebook"></div>
+<section class="panel panel--wide" id="notebook" hidden aria-label="Sổ tay thương hiệu">
+  <header class="panel__head">
+    <button class="btn btn--ghost btn--icon" data-close="#notebook" aria-label="Đóng sổ tay">
+      <svg class="icon icon--sm"><use href="#i-x"></use></svg>
+    </button>
+    <div style="flex:1;min-width:0">
+      <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
+        <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)"><use href="#i-book-open"></use></svg> Sổ tay thương hiệu
+      </h2>
+      <div style="font-size:var(--text-sm);color:var(--text-muted)">Chỉ mình bạn thấy · bỏ lúc nào cũng được</div>
+    </div>
+  </header>
+  <div class="panel__body">
+    <div class="notebook-body">
+
+      <p class="notebook__intro">Nơi gom những điều muốn nhớ về thương hiệu — một câu chuyện, một ý tưởng, một lời khách khen.</p>
+
+      <!-- Ô soạn ghi chú -->
+      <div class="card note-compose">
+        <textarea class="input" id="note-input" placeholder="Ghi lại điều muốn nhớ…" aria-label="Ghi chú mới"></textarea>
+        <button class="btn btn--sm" style="align-self:flex-end" data-note-add>
+          <svg class="icon icon--sm"><use href="#i-plus"></use></svg> Lưu vào sổ
+        </button>
+      </div>
+
+      <!-- Danh sách ghi chú -->
+      <div class="note-list" id="note-list">
+
+        <article class="card note">
+          <div class="note__top">
+            <div class="note__text">Vườn bưởi của ba, hơn 20 năm — dùng làm <b>câu chuyện gốc</b> của thương hiệu.</div>
+            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
+          </div>
+          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> Chat AI</span> · 3 ngày trước</div>
+          <div class="note__actions" hidden>
+            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
+            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
+          </div>
+          <div class="note__edit" hidden>
+            <textarea class="input"></textarea>
+            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
+          </div>
+        </article>
+
+        <article class="card note">
+          <div class="note__top">
+            <div class="note__text">Bao bì bưởi sấy nên hút chân không để giữ giòn lâu.</div>
+            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
+          </div>
+          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg> Cộng đồng · Admin trả lời</span> · Hôm qua</div>
+          <div class="note__actions" hidden>
+            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
+            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
+          </div>
+          <div class="note__edit" hidden>
+            <textarea class="input"></textarea>
+            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
+          </div>
+        </article>
+
+        <article class="card note">
+          <div class="note__top">
+            <div class="note__text">Giá bưởi da xanh tăng 15% dịp cuối năm — có thể làm bài đăng.</div>
+            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
+          </div>
+          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-newspaper"></use></svg> Bản tin ngành</span> · 2 ngày trước</div>
+          <div class="note__actions" hidden>
+            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
+            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
+          </div>
+          <div class="note__edit" hidden>
+            <textarea class="input"></textarea>
+            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty state (hiện khi sổ trống) -->
+      <div class="note-empty" id="note-empty" hidden>
+        <img src="../assets/icons/binh-tuoi.png" alt="">
+        <div class="note-empty__title">Sổ còn trống</div>
+        <div class="note-empty__sub">Thấy bài hay ở Cộng đồng hay Bản tin ngành thì bấm “Ghi vào sổ”, hoặc gõ trực tiếp ở ô trên.</div>
+      </div>
+
+    </div>
+  </div>
+</section>

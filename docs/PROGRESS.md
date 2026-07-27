@@ -176,6 +176,74 @@ Nghiệm thu: console 0 lỗi, network 200, 0 ảnh hỏng. Desktop 1280 (tree 2
 
 ---
 
+## 4d. PHASE 3 — Overlays & trang phụ (đang làm)
+
+### Sổ tay thương hiệu (CT-B4) — **drawer↔page overlay** ✅
+Việc phụ đầu tiên của Phase 3. **Chọn làm trước vì kết nối nhất**: link "Sổ tay thương hiệu" có ở rail + sidebar của cả 4 tab (trước đây chết), và mọi nút "Ghi vào sổ" khắp app trỏ về đây.
+
+**Lịch sử 2 vòng:**
+1. Vòng 1 dựng **trang độc lập** `notebook.html` + href.
+2. **Vòng 2 (theo phản hồi 2026-07-26):** chuyển sang **drawer↔page overlay** (desktop = **drawer phải 480px** + scrim `.panel--wide`; mobile = **trang full-screen** trượt phải) và **bỏ ghim** — chỉ còn ghi chú. Đã **xoá `pages/notebook.html`** (thay bằng panel), nguồn khuôn giữ ở `components/notebook.html`.
+
+- **Panel `#notebook`** nhúng vào **cả 4 tab** (trước `.toast-region`). Mở bằng `.brand-info__link` (rail + sidebar) → `data-open="#notebook"` (ui.js tự hiện `#notebook-scrim`).
+- **Nội dung:** header (Sổ tay + đóng) → intro → ô soạn (textarea + *Lưu vào sổ*) → 1 danh sách ghi chú (không nhóm, không ghim). Mỗi note: text + nguồn (Chat AI / Cộng đồng / Bản tin ngành / Mình tự ghi) + thời gian + ⋯ → **Sửa** (inline) · **Bỏ**. **Thêm note** prepend. **Empty state** "Sổ còn trống".
+- **JS chuyển vào `js/ui.js` dùng chung** (`data-note-add/menu/edit/save/del` + `NOTE_TPL` + empty refresh) — không lặp script 4×, guard an toàn khi trang không có `#notebook`.
+- **Sprite:** thêm icon thiếu từng trang (i-more-horizontal/pencil/trash/newspaper/sparkles) — chỉ phần thiếu, tránh trùng id.
+
+**Bug đã sửa (vòng 1, vẫn giữ cách sửa):** `addNote()` từng `cloneNode` note có sẵn → crash khi sổ trống. Dựng note từ `NOTE_TPL` string, không phụ thuộc DOM. Verify cả 4 trang: drawer phải (desktop 480px, flush mép phải) / full-screen (mobile), menu·sửa·thêm·xoá→empty, đóng bằng scrim/nút; console 0 lỗi, icon resolve đủ, 0 ảnh hỏng.
+
+### Cụm Brand Switcher (CT-B5 · CT-B6 · CT-B7 · CT-C4) — **xong ✅** (2026-07-26)
+Nối trọn vòng "quản lý thương hiệu" — trước đây nút brand-switcher trơ, "Cài đặt thương hiệu" chỉ bắn toast.
+
+**Trang mới:** `pages/brand-manage.html` (CT-B5) — app shell đầy đủ, danh sách 2 thương hiệu (thẻ badge + tên + meta; thẻ đang dùng có badge *Đang dùng* + nút **Cài đặt**; thẻ khác có **Dùng** + **Cài đặt**), nút **Tạo thương hiệu** (page-head desktop + nút full-width mobile), nhúng cả 3 overlay + sổ tay. Vào bằng `?new=1` tự mở overlay Tạo (script nhỏ trong page). Không đấu nav 4-tab active (trang thuộc ngữ cảnh brand switcher, không phải tab chính).
+
+**3 overlay nguồn** (`overlays/`, pattern **modal↔sheet**: desktop popup giữa / mobile bottom sheet):
+- `create-brand.html` (CT-B7) — form Tạo (tên · ngành select · năm · nơi bán · giới thiệu).
+- `brand-settings.html` (CT-B6/CT-B8) — form Cài đặt/Sửa (prefilled) + đổi ảnh + **vùng nguy hiểm** Xoá. Dùng chung cho "Cài đặt thương hiệu" (profile) và "Sửa" (brand-manage).
+- `confirm-switch-brand.html` (CT-C4) — xác nhận đổi sang thương hiệu khác.
+
+**Dropdown brand-switcher (mới):** nút `.brand-switcher` ở **rail + sidebar** của cả 4 tab nay mở `.menu.menu--pop` (`data-toggle`). Rail = danh sách brand (active có ✓) + *Tạo* + *Quản lý* (link `brand-manage.html`). Sidebar = chỉ danh sách brand (Tạo/Quản lý đã có ở `nav__menu` bên dưới, đã đổi `<button>`→`<a href>`). Item brand khác → mở `#confirm-switch`.
+
+**JS (`js/ui.js`):** thêm xử lý `.menu--pop` — đóng khi bấm ra ngoài (trigger + menu) / `Esc`; chọn item có `data-open` tự đóng dropdown chứa nó. Guard an toàn, không ảnh hưởng trang cũ.
+
+**Nhúng vào 4 tab:** `#confirm-switch` (cả 4) + `#brand-settings` (riêng profile — nút *Cài đặt thương hiệu* nay `data-open` thật). "Tạo thương hiệu mới" ở 4 tab dẫn `brand-manage.html?new=1` (không nhúng overlay tạo ở tab).
+
+**Trả nợ kỹ thuật §7.5 (một phần):** `.brand-switcher` nay có `aria-label="Đổi thương hiệu"` ở cả 8 chỗ (`.account` vẫn còn nợ).
+
+**Nghiệm thu (http localhost, cả 5 trang):** console **0 lỗi**, mọi asset **200**, 0 ảnh hỏng, `i-arrow-left-right` resolve. Desktop 1280: dropdown mở/đóng ngoài/Esc, overlay = **modal căn giữa** (`justify-content:center`, sheet 520/540/420px). Mobile 375: overlay = **bottom sheet** (`align-items:flex-end`, grab hiện, radius top 20/left 0, max-h 90vh), `?new=1` auto-mở, sidebar + side-dropdown + confirm nổi trên sidebar (z60>z40), **không tràn ngang** (375=375). Studio `.app--fixed` nguyên vẹn.
+
+### Cụm Đăng nhập / Onboarding (CT-B1 · CT-B2 · CT-B3) — **xong ✅** (2026-07-27)
+Gỡ dead-link đăng nhập rải khắp app (trước đây các nút *Đăng nhập* đều bắn `toast('Mở màn đăng nhập…')`).
+
+**Trang mới:** `pages/onboarding.html` — **trang auth độc lập, 3 bước trong 1 file** (gộp CT-B1/B2/B3): 
+1. **Chọn cách** — segmented **Zalo | Email** (dùng `data-tab` của ui.js, đổi panel + `aria-selected`) + ô nhập → *Gửi mã xác nhận*.
+2. **Nhập OTP** — ô mã 6 số (`.otp-input` letter-spacing) + *Xác nhận* + *Gửi lại* + nút *Đổi cách khác* (quay lại).
+3. **Đặt tên** — Tên của bạn + Tên thương hiệu đầu tiên + Sản phẩm chính (tùy chọn) → *Bắt đầu dùng* (link `community-feed.html`).
+
+**Chuyển bước KHÔNG cần thêm JS:** mỗi nút mang đồng thời `data-close="#buoc-hiện"` + `data-open="#buoc-kế"` — ui.js xử lý 2 attr độc lập nên tự ẩn bước này/hiện bước kia. Đúng quy ước self-contained.
+
+**Style riêng** (`<style>` scoped trong trang, tránh phình `components.css`): `.auth*` (nền `--surface-subtle`, card 440px giữa màn + `--shadow-lg`), `.seg*` (segmented control), `.otp-input`. Desktop = card nổi giữa; **mobile = full-screen phẳng** (bỏ viền/bóng/nền card, ≤600px).
+
+**Nối 3 CTA thật** (toast → `location.href='onboarding.html'`): studio-chat *"Đăng nhập & Lưu"* (warn-bar), knowledge-base *gate* + *"Đăng nhập để xem tiếp"*.
+
+**Nghiệm thu:** console 0 lỗi, không tràn ngang. Chuyển bước 2 chiều (method↔otp↔name) đúng; segmented đổi panel; link *Bắt đầu*→feed; card 440px giữa viewport (desktop 1280), full-screen phẳng (mobile 375). Đã soát **bằng ảnh render** cả 2 breakpoint.
+> **Chưa nối:** nút `.account` "Chưa đăng nhập" (rail + sidebar, 8 chỗ) chưa trỏ onboarding — để đợt sau (kèm trả nợ §7.5 accessible name cho `.account`).
+
+### Thông báo + Menu tài khoản — **xong ✅** (2026-07-27)
+Bổ sung 2 tương tác cho nav-footer, nhúng đủ **5 trang** (4 tab + brand-manage).
+
+**1 · Panel Thông báo** (`#notifications`) — **drawer↔page giống Sổ tay**: desktop = drawer phải **480px** (`.panel--wide`) + scrim; mobile = **full-screen**. Nguồn khuôn `components/notifications.html`; CSS `components.css §17` (`.notif*`). Danh sách nhóm **Mới / Trước đó**, mỗi tin có icon (ô tint bo góc) + nội dung + thời gian; 2 tin "Mới" có **chấm chưa đọc**. Mỗi tin là link tới trang liên quan (Cộng đồng/Cá nhân/Studio). Nút **"Đánh dấu đã đọc"** (`data-notif-read`, ui.js) bỏ `.notif--unread` + chấm + **xoá badge số ở cả 3 chuông** (rail/page-head/sidebar). Mở bằng chuông ở: rail (desktop), page-head (mobile, 4 tab), sidebar (mobile).
+- CSS thêm `.has-dot:not([data-count])::after{display:none}` để badge ẩn hẳn khi đã đọc.
+
+**2 · Menu tài khoản** — bấm hàng `.account` (rail + sidebar) mở `.menu.menu--pop` **bật LÊN TRÊN** (`bottom:calc(100%+6px)`) gồm đúng 4 mục: **Cài đặt hồ sơ · Gói thành viên · Trợ giúp & góp ý · Đăng xuất** (Đăng xuất màu danger). Dùng chung cơ chế `menu--pop` (đóng khi bấm ngoài/Esc) từ cụm brand-switcher. Trên sidebar mobile đã **gỡ nút "Đăng xuất" đứng lẻ** (gộp vào menu, hết trùng).
+
+**Trả nợ §7.5:** `.account` nay có `aria-label="Tài khoản"` + `aria-haspopup` ở cả 8 chỗ → **hết nợ accessible-name cho brand-switcher + account**.
+
+**Nghiệm thu (desktop 1280 + mobile 375, đo computed + fresh asset):** console 0 lỗi, 0 ảnh hỏng. Panel = drawer phải 480px (desktop) / full-screen inset:0 (mobile), scrim + đóng bằng scrim; mark-read đưa unread/chấm/badge về 0 và ẩn badge. Account menu bật lên trên đúng 4 mục, đóng khi bấm ngoài; sidebar footer chỉ còn 1 nút lẻ (chuông). Không tràn ngang.
+> ⚠️ **Cache asset khi test:** đổi ui.js/CSS xong phải cache-bust cả `?v=` cho `ui.js` + `link` CSS (không chỉ HTML) — lần đầu quên nên tưởng mark-read hỏng.
+
+---
+
 ## 5. Bug đã sửa trong quá trình làm
 
 | # | Vấn đề | Cách sửa |
@@ -189,6 +257,7 @@ Nghiệm thu: console 0 lỗi, network 200, 0 ảnh hỏng. Desktop 1280 (tree 2
 | 7 | Lưới phòng lệch trái trên desktop (`.room-grid{width:100%}` từ rule mobile không được gỡ) | Desktop: `width: auto` → lưới 820px canh giữa |
 | 8 | Nút chỉ-có-icon trên mobile (Lịch sử / Đổi phòng / Trò chuyện mới) mất tên do nhãn nằm trong `.show-desktop`; thẻ phòng có `<br>` nên đọc dính chữ | Thêm `aria-label` cho 4 thẻ phòng + 3 nút |
 | 9 | Typo nội dung bản tin: "miễn phí phí đăng ký" | Sửa thành "miễn phí đăng ký" (2 chỗ) |
+| 10 | Popup **Cài đặt thương hiệu** (form dài) tràn khỏi khung: `.sheet` có `max-height` (85vh desktop / 90vh mobile) nhưng `overflow-y:visible` → nội dung cao hơn hộp thì lòi ra ngoài khung bo góc | `layout.css §PATTERN 2`: thêm `overflow-y:auto` + `overscroll-behavior:contain` cho `.sheet` → cuộn trong popup. Fix chung cho mọi overlay modal↔sheet; overlay ngắn không bị ảnh hưởng. Verify desktop (hộp kẹp 612px, nội dung 721px cuộn trong, nút Lưu tới được) + mobile (bottom sheet dán đáy, cuộn nội bộ) |
 
 ---
 
@@ -209,5 +278,5 @@ Mọi thay đổi đều verify bằng: **console 0 lỗi** + **network toàn 20
 3. **Nội dung bản tin / hội thoại mẫu đang hardcode** — chờ nguồn dữ liệu thật.
 3b. **Media của phòng ảnh/video đều là mock:** phong cách mô phỏng bằng filter CSS trên 5 ảnh có sẵn; lightbox video hiện ảnh poster + dòng ghi chú thay vì `<video>` (chưa có file video mẫu). Cần designer xuất **6 ảnh mẫu phong cách** + **1 video mẫu ngắn** để thay.
 4. **Chưa soát bằng mắt** trên ảnh render (xem §6).
-5. **`.brand-switcher` và `.account` chưa có accessible name** — lỗi này có ở *cả* community-feed, studio-chat và partial gốc; sửa 1 lần trong `components/brand-switcher.html` + `account-menu.html` rồi đồng bộ sang các page.
+5. ~~**`.brand-switcher` và `.account` chưa có accessible name**~~ → **đã xong** (2026-07-27): `.brand-switcher` có `aria-label="Đổi thương hiệu"` (cụm brand-switcher), `.account` có `aria-label="Tài khoản"` + `aria-haspopup` (cụm Thông báo + Menu tài khoản), đủ 8 chỗ mỗi loại.
 6. **Nav *Kinh nghiệm* / *Cá nhân* còn trơ** — đấu `href` khi 2 trang đó dựng xong.
