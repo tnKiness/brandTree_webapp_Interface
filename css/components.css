@@ -1675,13 +1675,13 @@ textarea.input {
   padding-inline: var(--space-1);
 }
 
-.style-grid > .style-card {
+.style-grid>.style-card {
   flex: 0 0 auto;
   width: 92px;
   scroll-snap-align: start;
 }
 
-.style-grid--wide > .style-card {
+.style-grid--wide>.style-card {
   width: 104px;
 }
 
@@ -3459,10 +3459,13 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  margin-top: auto;
+  width: 100%;
 }
 
 .kb-tpl {
-  padding-bottom: 8;
+  display: flex;
+  flex-direction: column;
 }
 
 .kb-tpl__hint {
@@ -3470,7 +3473,7 @@ textarea.input {
 }
 
 .kb-tpl .kb-tpl__use {
-  flex: none;
+  width: 100%;
 }
 
 /* --- 4b · Hình cây chia 3 dải, mờ-rõ theo mức hoàn thành ---
@@ -3487,7 +3490,7 @@ textarea.input {
 }
 
 /* Ảnh cây tự nhiên, cắt đúng khung (object-fit:cover) — không ép méo */
-.tree-figure__stack > img {
+.tree-figure__stack>img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3509,17 +3512,17 @@ textarea.input {
 
 .tree-band--top {
   top: 0;
-  height: 33.34%;
+  height: 55.50%;
 }
 
 .tree-band--mid {
-  top: 33.33%;
-  height: 33.34%;
+  top: 55.50%;
+  height: 24.00%;
 }
 
 .tree-band--bottom {
-  top: 66.66%;
-  height: 33.34%;
+  top: 79.50%;
+  height: 20.50%;
 }
 
 /* đường ranh mảnh giữa các dải cho dễ đọc "3 phần" */
