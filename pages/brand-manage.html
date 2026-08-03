@@ -190,10 +190,10 @@
           </button>
           <div class="menu menu--pop" id="account-menu-rail" hidden
             style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
-            <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon">
+            <button class="menu__item" onclick="location.href='account-settings.html'"><svg class="icon">
                 <use href="#i-settings"></use>
               </svg> Cài đặt hồ sơ</button>
-            <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon">
+            <button class="menu__item" onclick="location.href='brand-settings.html?tab=goi'"><svg class="icon">
                 <use href="#i-sparkles"></use>
               </svg> Gói thành viên</button>
             <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon">
@@ -225,8 +225,7 @@
       </header>
 
       <div class="page-body">
-        <div class="brand-manage"
-          style="max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-4)">
+        <div class="settings-page">
 
           <p style="margin:0;color:var(--text-muted);font-size:var(--text-sm2)">
             Mỗi thương hiệu có <b>sổ tay</b>, <b>cây</b> và nội dung riêng. Nhà mình đang dùng <b>Tiệm Bưởi Năm
@@ -240,57 +239,73 @@
             </svg> Tạo thương hiệu mới
           </button>
 
-          <!-- Danh sách thương hiệu -->
-          <div class="brand-list" style="display:flex;flex-direction:column;gap:var(--space-3)">
-
-            <!-- Đang dùng -->
-            <div class="card" style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
-              <span class="brand-head__badge" style="width:52px;height:52px">B</span>
-              <div style="flex:1;min-width:160px">
-                <div style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap">
-                  <span
-                    style="font-family:var(--font-display);font-weight:var(--weight-display-bold);font-size:var(--text-lg)">Tiệm
-                    Bưởi Năm Rành</span>
-                  <span class="badge badge--success">Đang dùng</span>
-                </div>
-                <div style="font-size:var(--text-sm2);color:var(--text-muted);margin-top:2px">Thành lập 2021 · Nông sản
-                  · Bến Tre</div>
-              </div>
-              <button class="btn btn--ghost btn--sm" data-open="#brand-settings">
-                <svg class="icon icon--sm">
-                  <use href="#i-settings"></use>
-                </svg> Cài đặt
-              </button>
-            </div>
-
-            <!-- Thương hiệu khác -->
-            <div class="card" style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
-              <span class="brand-head__badge" style="width:52px;height:52px">C</span>
-              <div style="flex:1;min-width:160px">
-                <div
-                  style="font-family:var(--font-display);font-weight:var(--weight-display-bold);font-size:var(--text-lg)">
-                  Cà phê Chị Tư</div>
-                <div style="font-size:var(--text-sm2);color:var(--text-muted);margin-top:2px">Thành lập 2023 · Ăn uống ·
-                  Bến Tre</div>
-              </div>
-              <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-                <button class="btn btn--soft btn--sm" data-open="#confirm-switch">
-                  <svg class="icon icon--sm">
-                    <use href="#i-arrow-left-right"></use>
-                  </svg> Dùng
-                </button>
-                <button class="btn btn--ghost btn--sm" data-open="#brand-settings">
-                  <svg class="icon icon--sm">
-                    <use href="#i-settings"></use>
-                  </svg> Cài đặt
-                </button>
-              </div>
-            </div>
-
+          <!-- Bảng thương hiệu -->
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên thương hiệu</th>
+                  <th>ID</th>
+                  <th>Ngày tạo</th>
+                  <th>Thành viên</th>
+                  <th>Gói thành viên</th>
+                  <th style="text-align:right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="tcell-brand">
+                      <span class="brand-head__badge" style="width:40px;height:40px;font-size:var(--text-lg)">B</span>
+                      <div style="min-width:0">
+                        <div style="font-weight:var(--weight-body-semibold)">Tiệm Bưởi Năm Rành</div>
+                        <span class="badge badge--success" style="margin-top:3px">Đang dùng</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-muted)">#BR-001</td>
+                  <td style="color:var(--text-muted)">12/03/2021</td>
+                  <td>2</td>
+                  <td>Hạt mầm · Miễn phí</td>
+                  <td>
+                    <div class="tcell-actions">
+                      <a class="btn btn--ghost btn--sm" href="brand-settings.html"><svg class="icon icon--sm">
+                          <use href="#i-settings"></use>
+                        </svg> Cài đặt</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="tcell-brand">
+                      <span class="brand-head__badge" style="width:40px;height:40px;font-size:var(--text-lg)">C</span>
+                      <div style="min-width:0">
+                        <div style="font-weight:var(--weight-body-semibold)">Cà phê Chị Tư</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-muted)">#BR-002</td>
+                  <td style="color:var(--text-muted)">08/06/2023</td>
+                  <td>1</td>
+                  <td>Hạt mầm · Miễn phí</td>
+                  <td>
+                    <div class="tcell-actions">
+                      <button class="btn btn--soft btn--sm" data-open="#confirm-switch"><svg class="icon icon--sm">
+                          <use href="#i-arrow-left-right"></use>
+                        </svg> Dùng</button>
+                      <a class="btn btn--ghost btn--sm" href="brand-settings.html"><svg class="icon icon--sm">
+                          <use href="#i-settings"></use>
+                        </svg> Cài đặt</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <p style="margin:var(--space-2) 0 0;color:var(--text-muted);font-size:var(--text-sm);text-align:center">
-            Tạo tối đa 3 thương hiệu miễn phí. Cần thêm thì nâng cấp sau.
+          <p style="margin:0;color:var(--text-muted);font-size:var(--text-sm)">
+            Gói <b>Hạt mầm</b> miễn phí cho 1 thành viên. Nâng lên <b>Cây lớn</b> để thêm thành viên và mở hết kho kiến
+            thức &amp; template. Tạo tối đa 3 thương hiệu miễn phí.
           </p>
 
         </div>
@@ -386,10 +401,10 @@
         </button>
         <div class="menu menu--pop" id="account-menu-side" hidden
           style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
-          <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon">
+          <button class="menu__item" onclick="location.href='account-settings.html'"><svg class="icon">
               <use href="#i-settings"></use>
             </svg> Cài đặt hồ sơ</button>
-          <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon">
+          <button class="menu__item" onclick="location.href='brand-settings.html?tab=goi'"><svg class="icon">
               <use href="#i-sparkles"></use>
             </svg> Gói thành viên</button>
           <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon">
@@ -571,90 +586,6 @@
             class="icon icon--sm">
             <use href="#i-plus"></use>
           </svg> Tạo thương hiệu</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== OVERLAY: Cài đặt thương hiệu (nguồn: overlays/brand-settings.html) ===== -->
-  <div class="overlay" id="brand-settings" hidden>
-    <div class="overlay__scrim" data-close="#brand-settings"></div>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bs-title"
-      style="width:min(540px,100%);gap:var(--space-4)">
-      <div class="sheet__grab"></div>
-      <header style="display:flex;align-items:flex-start;gap:var(--space-3)">
-        <div style="flex:1;min-width:0">
-          <h2 id="bs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-xl)">Cài đặt thương
-            hiệu</h2>
-          <p style="margin:4px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Chỉnh thông tin của <b>Tiệm Bưởi
-              Năm Rành</b>.</p>
-        </div>
-        <button class="btn btn--ghost btn--icon" data-close="#brand-settings" aria-label="Đóng"><svg
-            class="icon icon--sm">
-            <use href="#i-x"></use>
-          </svg></button>
-      </header>
-      <form style="display:flex;flex-direction:column;gap:var(--space-4)" onsubmit="return false">
-        <div style="display:flex;align-items:center;gap:var(--space-4)">
-          <span class="brand-head__badge" style="width:52px;height:52px">B</span>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:var(--text-sm2);font-weight:var(--weight-body-semibold)">Ảnh đại diện</div>
-            <div style="font-size:var(--text-sm);color:var(--text-muted)">Tạm dùng chữ cái đầu — tải logo sau cũng được.
-            </div>
-          </div>
-          <button class="btn btn--ghost btn--sm" onclick="toast('Mở thư viện ảnh…')">Đổi ảnh</button>
-        </div>
-        <div class="field">
-          <label class="field__label" for="bs-name">Tên thương hiệu</label>
-          <input class="input" id="bs-name" value="Tiệm Bưởi Năm Rành" autocomplete="off">
-        </div>
-        <div class="field">
-          <label class="field__label" for="bs-cat">Ngành nghề</label>
-          <div class="select-wrap">
-            <select class="input select" id="bs-cat">
-              <option selected>Nông sản</option>
-              <option>Ăn uống</option>
-              <option>Thời trang</option>
-              <option>Thủ công · Quà tặng</option>
-              <option>Khác</option>
-            </select>
-            <svg class="icon icon--sm">
-              <use href="#i-chevron-down"></use>
-            </svg>
-          </div>
-        </div>
-        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
-          <div class="field" style="flex:1;min-width:120px">
-            <label class="field__label" for="bs-year">Năm thành lập</label>
-            <input class="input" id="bs-year" value="2021" inputmode="numeric">
-          </div>
-          <div class="field" style="flex:2;min-width:160px">
-            <label class="field__label" for="bs-place">Nơi bán</label>
-            <input class="input" id="bs-place" value="Bến Tre" autocomplete="off">
-          </div>
-        </div>
-        <div class="field">
-          <label class="field__label" for="bs-desc">Giới thiệu ngắn</label>
-          <textarea class="input" id="bs-desc"
-            rows="2">Bưởi da xanh &amp; bưởi sấy dẻo, làm từ vườn nhà hơn 20 năm.</textarea>
-        </div>
-      </form>
-      <div class="card"
-        style="border-color:var(--danger);background:transparent;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
-        <div style="flex:1;min-width:160px">
-          <div style="font-weight:var(--weight-body-semibold);font-size:var(--text-sm2)">Xoá thương hiệu này</div>
-          <div style="font-size:var(--text-sm);color:var(--text-muted)">Sổ tay, cây và nội dung của thương hiệu sẽ bị
-            gỡ.</div>
-        </div>
-        <button class="btn btn--ghost btn--sm" style="color:var(--danger)"
-          onclick="toast('Cần xác nhận để xoá — thao tác này không hoàn tác')"><svg class="icon icon--sm">
-            <use href="#i-trash"></use>
-          </svg> Xoá</button>
-      </div>
-      <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
-        <button class="btn btn--ghost" data-close="#brand-settings">Huỷ</button>
-        <button class="btn" data-close="#brand-settings" onclick="toast('Đã lưu thay đổi')"><svg class="icon icon--sm">
-            <use href="#i-check"></use>
-          </svg> Lưu thay đổi</button>
       </div>
     </div>
   </div>

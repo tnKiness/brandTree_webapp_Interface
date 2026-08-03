@@ -78,6 +78,25 @@ Chạy `python -m http.server` + đo DOM/computed style ở **390 (mobile)** và
 - **Hình cây (`tree-figure__stack`) hết méo:** ảnh nguồn tree-model.jpg là **16:9 (3840×2160)**, cách cũ `background-size:100% 300%` ép thành vuông → méo. Đổi sang **`<img>` object-fit:cover** (ảnh tự nhiên, cắt đúng khung vuông), 3 dải `.tree-band` giờ là **lớp phủ mờ** `#f4fbf6` với `opacity = 1 − --fill` (chưa bồi → phủ đậm/mờ; bồi đủ → trong suốt/rõ). JS `--fill` giữ nguyên. Divider đổi sang xanh nhạt.
 - **style-grid ở chat:** từ lưới 3–6 cột → **1 hàng flex lướt ngang** (`overflow-x:auto`, scroll-snap), card **nhỏ lại 92px** (video 104px), gap `space-3`. Đỡ rối, cuộn ngang được. Nghiệm thu: 2 grid đều display:flex, 1 hàng, scrollable; mobile không tràn ngang; console 0 lỗi.
 
+## Vòng 5 (2026-08-03) — 3 trang Cài đặt (theo bản mẫu)
+Tạo trang cài đặt tài khoản / quản lý thương hiệu / cài đặt thương hiệu; field theo bản mẫu. Quyết định: **3 tab** (Chung·Thành viên·Gói), **thay overlay bằng trang**, field brand **theo mẫu + giữ Năm/Nơi bán**.
+
+- 🆕 `pages/account-settings.html`: Hồ sơ (Tên hiển thị · Số điện thoại · Email · Đổi ảnh · Lưu) · Mật khẩu (Mật khẩu mới + Nhập lại, **validate khớp** báo lỗi, Tạo/đổi) · Trợ giúp & góp ý. App shell đầy đủ.
+- 🆕 `pages/brand-settings.html`: 3 tab `.tabs`+`data-tab`. **Chung** (Tên TH · Sản phẩm chính · Ngành hàng · Năm thành lập · Nơi bán · Mô tả ngắn · Đổi ảnh · Lưu · vùng Xoá) · **Thành viên** (Chủ tiệm + hàng mời "chờ xác nhận" + Thu hồi + Mời qua Zalo/email) · **Gói** (Hạt mầm·Miễn phí *Đang dùng* + Cây lớn *Sắp ra mắt* → Báo tôi khi có). Deep-link `?tab=goi|thanhvien|chung`.
+- ✏️ `pages/brand-manage.html`: mỗi thẻ thêm **nhãn gói** "Gói Hạt mầm · Miễn phí"; nút **Cài đặt** → `brand-settings.html` (link); **gỡ** overlay `#brand-settings`.
+- 🔗 Repoint 5 trang: account-menu "Cài đặt hồ sơ" → `account-settings.html`, "Gói thành viên" → `brand-settings.html?tab=goi` (rail+sidebar). Profile: nút "Cài đặt thương hiệu" → link trang, gỡ overlay `#brand-settings` nhúng.
+- Overlay nguồn `overlays/brand-settings.html` giữ làm khuôn (chỉ gỡ phần nhúng).
+- Nghiệm thu (390 + 1280): 3 tab chuyển đúng, deep-link `?tab=goi` mở đúng, validate mật khẩu khớp/lệch, 2 nhãn gói + 2 link Cài đặt ở brand-manage, 0 tham chiếu `#brand-settings` sót, console 0 lỗi, không tràn ngang, rail hiện ở desktop.
+
+## Vòng 6 (2026-08-03) — đồng bộ design 3 trang cài đặt theo bản mẫu web
+Nguồn mẫu mới: `Cây thương hiệu web new/Cay Thuong Hieu Web Hi-Fi v1.dc.html` (bản web/desktop).
+
+- **#1 Mất padding / block quá nhỏ:** wrapper `.settings-page` trước chỉ có `margin-inline:auto` (padding = 0) → nội dung sát mép. Thêm class CSS `.settings-page` chuẩn: padding `space-6/space-4/space-12` (mobile) · `space-8/space-6` (desktop), gap `space-5`, max-width 800 (narrow 640). Áp cho cả account-settings, brand-settings, brand-manage. Đo lại: padTop 24/32px, gap 20px.
+- **#2 Quản lý thương hiệu → BẢNG (theo mẫu web):** bỏ dạng card, dựng `.data-table` 6 cột **Tên thương hiệu · ID · Ngày tạo · Thành viên · Gói thành viên · Thao tác**; cuộn ngang trong `.table-wrap` trên màn hẹp (page không tràn). Footer note gói Hạt mầm/Cây lớn.
+- **#3 Cài đặt thương hiệu (theo mẫu web):** đầu trang `.settings-head` (badge + "Cài đặt thương hiệu — <tên>" + "ID · Tạo ngày · Gói"); tab đổi tên **Cài đặt chung · Thành viên · Gói thành viên**; Chung đổi nhãn "Ngành nghề"/"Mô tả về thương hiệu" + hint "Điền đủ thông tin…"; Thành viên dùng `.member-row` (Chủ tiệm "Toàn quyền chỉnh sửa" + lời mời + Mời + Xem gói); Gói = **2 thẻ so sánh** `.plan-grid` (Hạt mầm·Miễn phí *Đang dùng* / Cây lớn·Trả phí theo tháng + Nâng cấp).
+- CSS mới: `components.css §19` (`.settings-page`, `.settings-label`, `.settings-head*`, `.table-wrap/.data-table/.tcell-*`, `.member-row*`, `.plan-grid/.plan*`).
+- Nghiệm thu: bảng 6 cột đúng tên + 2 hàng + cuộn ngang nội bộ; settings 3 tab đổi tên OK, 6 field Chung, 2 member-row, 2 plan card (highlight gói hiện tại); padding phục hồi ở cả 3 trang; console 0 lỗi; 390+1280 không tràn ngang.
+
 ## Ghi chú kỹ thuật
 - Bug đã sửa trong lúc làm: khi thêm block `@media(min-width:1440px)` cho feed-layout, ban đầu đặt nhầm rule `.feed-side{display:flex}` vào trong block 1440 → cột phải mất ở 1024–1439px. Đã chuyển lại vào block 1024.
 - Nợ nhỏ: mảng `#news-page` (Xem tất cả) menu Lưu ▾ mở hướng lên có thể sát mép trên panel với item đầu — chấp nhận được, chưa chỉnh.
