@@ -130,6 +130,31 @@
     if (window.toast) window.toast("Đã đánh dấu tất cả đã đọc");
   });
 
+  // ---- MENU "Lưu ▾" (bản tin + post): 2 lựa chọn, không cần id riêng ----
+  function closeSaveMenus(except) {
+    document.querySelectorAll(".save-menu:not([hidden])").forEach(function (m) { if (m !== except) m.hidden = true; });
+  }
+  document.addEventListener("click", function (e) {
+    var tgl = e.target.closest("[data-save-toggle]");
+    if (tgl) {
+      var menu = tgl.parentNode.querySelector(".save-menu");
+      var willOpen = menu && menu.hidden;
+      closeSaveMenus(menu);
+      if (menu) menu.hidden = !willOpen;
+      tgl.setAttribute("aria-expanded", String(!!willOpen));
+      return;
+    }
+    var opt = e.target.closest("[data-save-opt]");
+    if (opt) {
+      var kind = opt.getAttribute("data-save-opt");
+      if (window.toast) window.toast(kind === "shop" ? "Đã lưu làm thông tin cho tiệm" : "Đã lưu để đọc");
+      var m2 = opt.closest(".save-menu"); if (m2) m2.hidden = true;
+      return;
+    }
+    if (!e.target.closest(".save-menu")) closeSaveMenus();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSaveMenus(); });
+
   // Toast tiện ích: window.toast("Đã lưu")
   window.toast = function (msg) {
     var region = document.querySelector(".toast-region");

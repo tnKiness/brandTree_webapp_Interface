@@ -261,14 +261,18 @@
 .feed-side { display: none; }
 @media (min-width: 1024px) {
   .feed-layout {
-    grid-template-columns: minmax(0, 640px) 320px;
-    justify-content: center; align-items: start;
-    max-width: 1040px; padding: var(--space-8) var(--space-6) var(--space-12);
+    grid-template-columns: minmax(0, 1fr) 340px;
+    justify-content: center; align-items: start; gap: var(--space-6);
+    max-width: 1100px; padding: var(--space-8) var(--space-6) var(--space-12);
   }
   .feed-side {
     display: flex; flex-direction: column; gap: var(--space-4);
     position: sticky; top: var(--space-6);
   }
+}
+/* Màn thật rộng: nới thêm để 3 phần trải đều, bớt khoảng trắng 2 bên (giống Facebook) */
+@media (min-width: 1440px) {
+  .feed-layout { max-width: 1240px; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-8); }
 }
 
 /* ============================================================================
@@ -308,8 +312,8 @@
 .chat-scroll { flex: 1; min-height: 0; overflow-y: auto; }
 .chat-thread {
   max-width: 860px; margin-inline: auto;
-  display: flex; flex-direction: column; gap: var(--space-3);
-  padding: var(--space-5) var(--space-4) var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-5);
+  padding: var(--space-6) var(--space-4) var(--space-8);
 }
 .chat-dock {
   flex: none; border-top: var(--hairline) solid var(--border-hairline);

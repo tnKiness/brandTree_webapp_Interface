@@ -1,73 +1,539 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cá nhân — Cây Thương Hiệu</title>
-<link rel="stylesheet" href="../css/tokens.css">
-<link rel="stylesheet" href="../css/base.css">
-<link rel="stylesheet" href="../css/layout.css">
-<link rel="stylesheet" href="../css/components.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thương hiệu — Cây Thương Hiệu</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
 </head>
+
 <body>
 
-<!-- ===== ICON SPRITE ===== -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-more-horizontal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
-  <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
-  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
-  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
-  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-</svg>
+  <!-- ===== ICON SPRITE ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="i-more-horizontal" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18" />
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <line x1="10" y1="11" x2="10" y2="17" />
+      <line x1="14" y1="11" x2="14" y2="17" />
+    </symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24">
+      <path
+        d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+      <path d="M18 14h-8" />
+      <path d="M15 18h-5" />
+      <path d="M10 6h8v4h-8V6Z" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24">
+      <path d="M12 7v14" />
+      <path
+        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path
+        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="m16 17 5-5-5-5" />
+      <path d="M21 12H9" />
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+    </symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+      <path d="m15 5 4 4" />
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path
+        d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+      <path d="M20 3v4" />
+      <path d="M22 5h-4" />
+      <path d="M4 17v2" />
+      <path d="M5 18H3" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </symbol>
+  </svg>
 
-<!-- ===== APP SHELL ===== -->
-<div class="app">
+  <!-- ===== APP SHELL ===== -->
+  <div class="app">
 
-  <!-- NAV RAIL (desktop) -->
-  <nav class="nav nav--rail" aria-label="Điều hướng chính">
-    <div class="nav__top">
-      <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
-      <div style="position:relative">
-      <button class="brand-switcher" data-toggle="#brand-menu-rail" aria-haspopup="true" aria-label="Đổi thương hiệu">
-        <span class="brand-switcher__badge">B</span>
-        <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
-        <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
-      </button>
-      <div class="menu menu--pop" id="brand-menu-rail" hidden style="position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30">
-        <button class="menu__item"><span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">B</span> Tiệm Bưởi Năm Rành <svg class="icon icon--sm" style="margin-left:auto;color:var(--brand)"><use href="#i-check"></use></svg></button>
-        <button class="menu__item" data-open="#confirm-switch"><span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">C</span> Cà phê Chị Tư</button>
-        <div class="menu__sep"></div>
-        <a class="menu__item" href="brand-manage.html?new=1"><svg class="icon"><use href="#i-plus"></use></svg> Tạo thương hiệu mới</a>
-        <a class="menu__item" href="brand-manage.html"><svg class="icon"><use href="#i-settings"></use></svg> Quản lý thương hiệu</a>
+    <!-- NAV RAIL (desktop) -->
+    <nav class="nav nav--rail" aria-label="Điều hướng chính">
+      <div class="nav__top">
+        <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png"
+            alt="Cây Thương Hiệu"></a>
+        <div style="position:relative">
+          <button class="brand-switcher" data-toggle="#brand-menu-rail" aria-haspopup="true"
+            aria-label="Đổi thương hiệu">
+            <span class="brand-switcher__badge">B</span>
+            <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+            <svg class="icon icon--sm" style="color:var(--text-muted)">
+              <use href="#i-chevron-down"></use>
+            </svg>
+          </button>
+          <div class="menu menu--pop" id="brand-menu-rail" hidden
+            style="position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30">
+            <button class="menu__item menu__item--active"><span class="brand-switcher__badge"
+                style="width:24px;height:24px;font-size:var(--text-sm)">B</span> Tiệm Bưởi Năm Rành <svg
+                class="icon icon--sm" style="margin-left:auto;color:var(--brand)">
+                <use href="#i-check"></use>
+              </svg></button>
+            <button class="menu__item" data-open="#confirm-switch"><span class="brand-switcher__badge"
+                style="width:24px;height:24px;font-size:var(--text-sm)">C</span> Cà phê Chị Tư</button>
+            <div class="menu__sep"></div>
+            <a class="menu__item" href="brand-manage.html?new=1"><svg class="icon">
+                <use href="#i-plus"></use>
+              </svg> Tạo thương hiệu mới</a>
+            <a class="menu__item" href="brand-manage.html"><svg class="icon">
+                <use href="#i-settings"></use>
+              </svg> Quản lý thương hiệu</a>
+          </div>
+        </div>
       </div>
+
+      <div class="nav__divider"></div>
+
+      <nav class="nav__menu" aria-label="Chuyển màn hình">
+        <span class="nav__group-label">Khám phá</span>
+        <ul class="nav__items">
+          <li><a class="nav__item" href="community-feed.html"><img src="../assets/icons/re.png" alt=""> Cộng đồng</a>
+          </li>
+          <li><a class="nav__item" href="studio-chat.html"><img src="../assets/icons/binh-tuoi.png" alt=""> Chat AI</a>
+          </li>
+          <li><a class="nav__item" href="knowledge-base.html"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</a>
+          </li>
+          <li><a class="nav__item is-active" href="profile-brand-tree.html" aria-current="page"><img
+                src="../assets/icons/qua-ngot.png" alt=""> Thương hiệu</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__divider"></div>
+
+      <div class="brand-info">
+        <div class="brand-info__main">
+          <div class="brand-info__name">Tiệm Bưởi Năm Rành</div>
+          <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
+        </div>
+        <button class="brand-info__link" data-open="#notebook">
+          <svg class="icon icon--sm">
+            <use href="#i-book-open"></use>
+          </svg>
+          Sổ tay thương hiệu
+          <svg class="icon icon--sm brand-info__chev">
+            <use href="#i-chevron-right"></use>
+          </svg>
+        </button>
       </div>
-    </div>
 
-    <div class="nav__divider"></div>
+      <div class="nav__spacer"></div>
+      <div class="nav__divider"></div>
 
-    <nav class="nav__menu" aria-label="Chuyển màn hình">
-      <span class="nav__group-label">Khám phá</span>
+      <div class="nav__footer">
+        <button class="nav__item" data-open="#notifications"><span class="has-dot" data-count="2"><svg class="icon">
+              <use href="#i-bell"></use>
+            </svg></span> Thông báo</button>
+        <div style="position:relative">
+          <button class="account" data-toggle="#account-menu-rail" aria-haspopup="true" aria-label="Tài khoản">
+            <span class="avatar avatar--sm">D</span>
+            <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa
+                đăng nhập</span></span>
+            <svg class="icon icon--sm" style="color:var(--text-muted)">
+              <use href="#i-chevron-down"></use>
+            </svg>
+          </button>
+          <div class="menu menu--pop" id="account-menu-rail" hidden
+            style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
+            <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon">
+                <use href="#i-settings"></use>
+              </svg> Cài đặt hồ sơ</button>
+            <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon">
+                <use href="#i-sparkles"></use>
+              </svg> Gói thành viên</button>
+            <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon">
+                <use href="#i-message-circle"></use>
+              </svg> Trợ giúp &amp; góp ý</button>
+            <div class="menu__sep"></div>
+            <button class="menu__item" style="color:var(--danger)" onclick="toast('Đã đăng xuất')"><svg class="icon">
+                <use href="#i-log-out"></use>
+              </svg> Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="app__main">
+      <header class="page-head">
+        <button class="btn btn--ghost btn--icon show-mobile" data-open="#sidebar" aria-label="Menu">
+          <svg class="icon icon--sm">
+            <use href="#i-menu"></use>
+          </svg>
+        </button>
+        <span class="page-head__title">Thương hiệu</span>
+        <div class="input-group page-head__search show-desktop">
+          <svg class="icon icon--sm">
+            <use href="#i-search"></use>
+          </svg>
+          <input class="input" placeholder="Tìm trong thương hiệu…">
+        </div>
+        <button class="btn btn--ghost btn--icon show-mobile" data-open="#notifications" aria-label="Thông báo">
+          <span class="has-dot" data-count="2"><svg class="icon icon--sm">
+              <use href="#i-bell"></use>
+            </svg></span>
+        </button>
+      </header>
+
+      <div class="page-body">
+        <div class="profile">
+
+          <!-- ===== Card thương hiệu ===== -->
+          <div class="card brand-head">
+            <span class="brand-head__badge">B</span>
+            <div class="brand-head__main">
+              <div class="brand-head__name">Tiệm Bưởi Năm Rành</div>
+              <div class="brand-head__sub">Thành lập 2021 · Nông sản · Bến Tre</div>
+            </div>
+            <button class="btn btn--ghost" data-open="#brand-settings">
+              <svg class="icon icon--sm">
+                <use href="#i-settings"></use>
+              </svg> Cài đặt thương hiệu
+            </button>
+          </div>
+
+          <!-- ===== Insight / gợi ý bồi đắp ===== -->
+          <div class="card insight">
+            <span class="insight__ic"><svg class="icon icon--md">
+                <use href="#i-sparkles"></use>
+              </svg></span>
+            <div class="insight__body">
+              <div class="insight__label">Gợi ý cho nhà mình</div>
+              <div class="insight__text">Ngành đang chuộng <b>bưởi sấy dẻo</b>. Kể chuyện <b>lò sấy 12 tiếng</b> của
+                tiệm để bồi thêm cho phần <b>Chất riêng của tiệm</b> — cây sẽ xanh hơn.</div>
+            </div>
+            <a class="btn btn--sm"
+              href="studio-chat.html?room=story&ctx=K%E1%BB%83%20chuy%E1%BB%87n%20l%C3%B2%20s%E1%BA%A5y%2012%20ti%E1%BA%BFng"
+              style="flex:none;align-self:center">
+              <svg class="icon icon--sm">
+                <use href="#i-pencil"></use>
+              </svg> Viết ngay
+            </a>
+          </div>
+
+          <!-- ===== Cây thương hiệu ===== -->
+          <div class="card">
+            <div style="display:flex;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap">
+              <div style="flex:1;min-width:0">
+                <div class="tree__title">CÂY THƯƠNG HIỆU <span
+                    style="font-family:var(--font-body);font-weight:var(--weight-body-regular);font-size:var(--text-md);color:var(--text-muted)">(0/10
+                    nhánh)</span></div>
+                <div class="tree__sub">Càng kể nhiều, cây càng xanh — bài viết càng hay.</div>
+              </div>
+              <button class="btn btn--soft btn--sm" onclick="toast('Mở nhánh để bồi đắp cây…')">
+                <svg class="icon icon--sm">
+                  <use href="#i-pencil"></use>
+                </svg> Sửa cây
+              </button>
+            </div>
+
+            <div class="tree__grid">
+              <!-- Hình cây chia 3 dải: dưới = Gốc · giữa = Chất riêng · trên = Chuyện.
+                 Mỗi dải mờ/rõ theo số nhánh đã bồi (JS ở cuối trang tính từ .branch--filled). -->
+              <figure class="tree-figure__stack" id="tree-stack" style="margin:0" aria-label="Cây thương hiệu 3 phần">
+                <img src="../assets/images/tree-model.jpg" alt="Cây thương hiệu">
+                <div class="tree-band tree-band--top" data-tier="2" style="--fill:.22"></div>
+                <div class="tree-band tree-band--mid" data-tier="1" style="--fill:.22"></div>
+                <div class="tree-band tree-band--bottom" data-tier="0" style="--fill:.22"></div>
+                <figcaption class="tree-figure__cap" id="tree-cap">Cây mới ươm · 0/10 nhánh đã xanh</figcaption>
+              </figure>
+
+              <!-- 3 tầng accordion -->
+              <div class="tiers">
+
+                <!-- Phần 1 — Cái gốc của tiệm (3 nhánh) -->
+                <details class="tier">
+                  <summary class="tier__head">
+                    <img class="tier__icon" src="../assets/icons/re.png" alt="">
+                    <span class="tier__name">Cái gốc của tiệm</span>
+                    <span class="badge tier__count"><svg class="icon icon--sm">
+                        <use href="#i-plus"></use>
+                      </svg> 0 / 3</span>
+                    <svg class="icon icon--sm tier__chev">
+                      <use href="#i-chevron-right"></use>
+                    </svg>
+                  </summary>
+                  <div class="tier__body">
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Khách ruột của mình là ai')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Khách ruột của mình là ai</span>
+                        <span class="branch__sub">Ai là người hay mua của tiệm mình? Cùng phác họa nha.</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Nỗi lo mình gỡ cho khách')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Nỗi lo mình gỡ cho khách</span>
+                        <span class="branch__sub">Khách hay băn khoăn điều gì trước khi mua?</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Vì sao mình mở tiệm')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Vì sao mình mở tiệm</span>
+                        <span class="branch__sub">Cái duyên nào đưa nhà mình tới nghề này?</span>
+                      </span>
+                    </button>
+                  </div>
+                </details>
+
+                <!-- Phần 2 — Chất riêng của tiệm (5 nhánh) -->
+                <details class="tier">
+                  <summary class="tier__head">
+                    <img class="tier__icon" src="../assets/icons/canh.png" alt="">
+                    <span class="tier__name">Chất riêng của tiệm</span>
+                    <span class="badge tier__count"><svg class="icon icon--sm">
+                        <use href="#i-plus"></use>
+                      </svg> 0 / 5</span>
+                    <svg class="icon icon--sm tier__chev">
+                      <use href="#i-chevron-right"></use>
+                    </svg>
+                  </summary>
+                  <div class="tier__body">
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Chuyện của tiệm mình')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Chuyện của tiệm mình</span>
+                        <span class="branch__sub">Hồi đầu mở tiệm vui buồn ra sao?</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Điều chỉ tiệm mình mới có')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Điều chỉ tiệm mình mới có</span>
+                        <span class="branch__sub">Điều gì mà chỉ tiệm mình làm được, tiệm khác không có?</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Tiệm mình giống người thế nào')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Tiệm mình giống người thế nào</span>
+                        <span class="branch__sub">Nếu tiệm là một người, tính tình ra sao?</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Cách tiệm mình ăn nói')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Cách tiệm mình ăn nói</span>
+                        <span class="branch__sub">Tiệm mình nói chuyện với khách kiểu gì cho hợp?</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Câu nói để đời của tiệm')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Câu nói để đời của tiệm</span>
+                        <span class="branch__sub">Một câu thật gọn, nghe là nhớ tiệm mình liền.</span>
+                      </span>
+                    </button>
+                  </div>
+                </details>
+
+                <!-- Phần 3 — Chuyện của tiệm (2 nhánh) -->
+                <details class="tier">
+                  <summary class="tier__head">
+                    <img class="tier__icon" src="../assets/icons/qua-ngot.png" alt="">
+                    <span class="tier__name">Chuyện của tiệm</span>
+                    <span class="badge tier__count"><svg class="icon icon--sm">
+                        <use href="#i-plus"></use>
+                      </svg> 0 / 2</span>
+                    <svg class="icon icon--sm tier__chev">
+                      <use href="#i-chevron-right"></use>
+                    </svg>
+                  </summary>
+                  <div class="tier__body">
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Điều mình luôn muốn khách nhớ')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Điều mình luôn muốn khách nhớ</span>
+                        <span class="branch__sub">Vài điều lúc nào cũng muốn khách nhớ về tiệm.</span>
+                      </span>
+                    </button>
+                    <button class="branch branch--empty" onclick="toast('Kể thêm: Mấy chuyện mình hay kể')">
+                      <span class="branch__mark"><svg class="icon icon--sm">
+                          <use href="#i-plus"></use>
+                        </svg></span>
+                      <span style="min-width:0">
+                        <span class="branch__label">Mấy chuyện mình hay kể</span>
+                        <span class="branch__sub">Tiệm mình hay đăng mấy nhóm chuyện gì?</span>
+                      </span>
+                    </button>
+                  </div>
+                </details>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 2 danh sách: đã lưu / đã đăng ===== -->
+          <div class="post-cols">
+
+            <section>
+              <div class="post-col__head"><svg class="icon icon--sm">
+                  <use href="#i-bookmark"></use>
+                </svg> Bài viết đã lưu (3)</div>
+              <div class="post-list">
+                <div class="post-item">Bưởi sấy kết hợp mật ong đang hút giới trẻ</div>
+                <div class="post-item">Chợ Tết online: đặc sản quê được đặt mua tăng mạnh</div>
+                <div class="post-item">Bán khô cá qua mạng, làm sao cho khách tin là hàng nhà làm thật?</div>
+              </div>
+            </section>
+
+            <section>
+              <div class="post-col__head"><svg class="icon icon--sm">
+                  <use href="#i-message-circle"></use>
+                </svg> Bài viết đã đăng</div>
+              <div class="post-list">
+                <div class="post-item post-item--answered">
+                  Bao bì bưởi sấy nên dùng loại nào để giữ giòn lâu?
+                  <span class="post-item__tag"><svg class="icon icon--sm" style="vertical-align:-3px">
+                      <use href="#i-check"></use>
+                    </svg> Admin đã đăng &amp; trả lời — xem trong Cộng đồng</span>
+                </div>
+                <div class="post-item">
+                  <span class="post-item__meta">Hỏi: nên in nhãn ở đâu cho rẻ mà đẹp? · <svg class="icon icon--sm"
+                      style="vertical-align:-3px">
+                      <use href="#i-clock"></use>
+                    </svg> chờ admin duyệt</span>
+                </div>
+                <div class="post-item">
+                  Hỏi: nên in nhãn ở đâu cho rẻ mà đẹp? <span class="post-item__meta">· 8 trả lời</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- NAV BOTTOM (mobile) -->
+    <nav class="nav nav--bottom" aria-label="Điều hướng chính">
       <ul class="nav__items">
         <li><a class="nav__item" href="community-feed.html"><img src="../assets/icons/re.png" alt=""> Cộng đồng</a></li>
-        <li><a class="nav__item" href="studio-chat.html"><img src="../assets/icons/binh-tuoi.png" alt=""> Chat AI</a></li>
-        <li><a class="nav__item" href="knowledge-base.html"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</a></li>
-        <li><a class="nav__item is-active" href="profile-brand-tree.html" aria-current="page"><img src="../assets/icons/qua-ngot.png" alt=""> Cá nhân</a></li>
+        <li><a class="nav__item" href="studio-chat.html"><img src="../assets/icons/binh-tuoi.png" alt=""> Chat AI</a>
+        </li>
+        <li><a class="nav__item" href="knowledge-base.html"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</a>
+        </li>
+        <li><a class="nav__item is-active" href="profile-brand-tree.html"><img src="../assets/icons/qua-ngot.png"
+              alt=""> Thương hiệu</a></li>
       </ul>
     </nav>
+  </div>
+
+  <!-- ===== SIDEBAR (mobile) ===== -->
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden data-close="#sidebar"></div>
+  <aside class="sidebar" id="sidebar" hidden aria-label="Menu">
+    <div class="nav__top">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png"
+            alt="Cây Thương Hiệu"></a>
+        <button class="btn btn--ghost btn--icon" data-close="#sidebar" aria-label="Đóng"><svg class="icon icon--sm">
+            <use href="#i-x"></use>
+          </svg></button>
+      </div>
+      <div style="position:relative">
+        <button class="brand-switcher" data-toggle="#brand-menu-side" aria-haspopup="true" aria-label="Đổi thương hiệu">
+          <span class="brand-switcher__badge">B</span>
+          <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
+          <svg class="icon icon--sm" style="color:var(--text-muted)">
+            <use href="#i-chevron-down"></use>
+          </svg>
+        </button>
+        <div class="menu menu--pop" id="brand-menu-side" hidden
+          style="position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30">
+          <button class="menu__item menu__item--active"><span class="brand-switcher__badge"
+              style="width:24px;height:24px;font-size:var(--text-sm)">B</span> Tiệm Bưởi Năm Rành <svg
+              class="icon icon--sm" style="margin-left:auto;color:var(--brand)">
+              <use href="#i-check"></use>
+            </svg></button>
+          <button class="menu__item" data-open="#confirm-switch"><span class="brand-switcher__badge"
+              style="width:24px;height:24px;font-size:var(--text-sm)">C</span> Cà phê Chị Tư</button>
+          <div class="menu__sep"></div>
+          <a class="menu__item" href="brand-manage.html?new=1"><svg class="icon">
+              <use href="#i-plus"></use>
+            </svg> Tạo thương hiệu mới</a>
+          <a class="menu__item" href="brand-manage.html"><svg class="icon">
+              <use href="#i-settings"></use>
+            </svg> Quản lý thương hiệu</a>
+        </div>
+      </div>
+    </div>
 
     <div class="nav__divider"></div>
 
@@ -77,9 +543,13 @@
         <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
       </div>
       <button class="brand-info__link" data-open="#notebook">
-        <svg class="icon icon--sm"><use href="#i-book-open"></use></svg>
+        <svg class="icon icon--sm">
+          <use href="#i-book-open"></use>
+        </svg>
         Sổ tay thương hiệu
-        <svg class="icon icon--sm brand-info__chev"><use href="#i-chevron-right"></use></svg>
+        <svg class="icon icon--sm brand-info__chev">
+          <use href="#i-chevron-right"></use>
+        </svg>
       </button>
     </div>
 
@@ -87,506 +557,382 @@
     <div class="nav__divider"></div>
 
     <div class="nav__footer">
-      <button class="nav__item" data-open="#notifications"><span class="has-dot" data-count="2"><svg class="icon"><use href="#i-bell"></use></svg></span> Thông báo</button>
+      <button class="menu__item" data-open="#notifications"><span class="has-dot" data-count="2"><svg class="icon">
+            <use href="#i-bell"></use>
+          </svg></span> Thông báo</button>
       <div style="position:relative">
-      <button class="account" data-toggle="#account-menu-rail" aria-haspopup="true" aria-label="Tài khoản">
-        <span class="avatar avatar--sm">D</span>
-        <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa đăng nhập</span></span>
-        <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
-      </button>
-      <div class="menu menu--pop" id="account-menu-rail" hidden style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
-        <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon"><use href="#i-settings"></use></svg> Cài đặt hồ sơ</button>
-        <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon"><use href="#i-sparkles"></use></svg> Gói thành viên</button>
-        <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon"><use href="#i-message-circle"></use></svg> Trợ giúp &amp; góp ý</button>
-        <div class="menu__sep"></div>
-        <button class="menu__item" style="color:var(--danger)" onclick="toast('Đã đăng xuất')"><svg class="icon"><use href="#i-log-out"></use></svg> Đăng xuất</button>
-      </div>
+        <button class="account" data-toggle="#account-menu-side" aria-haspopup="true" aria-label="Tài khoản">
+          <span class="avatar avatar--sm">D</span>
+          <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa
+              đăng nhập</span></span>
+          <svg class="icon icon--sm" style="color:var(--text-muted)">
+            <use href="#i-chevron-down"></use>
+          </svg>
+        </button>
+        <div class="menu menu--pop" id="account-menu-side" hidden
+          style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
+          <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon">
+              <use href="#i-settings"></use>
+            </svg> Cài đặt hồ sơ</button>
+          <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon">
+              <use href="#i-sparkles"></use>
+            </svg> Gói thành viên</button>
+          <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon">
+              <use href="#i-message-circle"></use>
+            </svg> Trợ giúp &amp; góp ý</button>
+          <div class="menu__sep"></div>
+          <button class="menu__item" style="color:var(--danger)" onclick="toast('Đã đăng xuất')"><svg class="icon">
+              <use href="#i-log-out"></use>
+            </svg> Đăng xuất</button>
+        </div>
       </div>
     </div>
-  </nav>
+  </aside>
 
-  <!-- MAIN -->
-  <main class="app__main">
-    <header class="page-head">
-      <button class="btn btn--ghost btn--icon show-mobile" data-open="#sidebar" aria-label="Menu">
-        <svg class="icon icon--sm"><use href="#i-menu"></use></svg>
+  <!-- ===== SỔ TAY (drawer↔page) — nguồn: components/notebook.html ===== -->
+  <div class="panel-scrim" id="notebook-scrim" hidden data-close="#notebook"></div>
+  <section class="panel panel--wide" id="notebook" hidden aria-label="Sổ tay thương hiệu">
+    <header class="panel__head">
+      <button class="btn btn--ghost btn--icon" data-close="#notebook" aria-label="Đóng sổ tay">
+        <svg class="icon icon--sm">
+          <use href="#i-x"></use>
+        </svg>
       </button>
-      <span class="page-head__title">Cá nhân</span>
-      <div class="input-group page-head__search show-desktop">
-        <svg class="icon icon--sm"><use href="#i-search"></use></svg>
-        <input class="input" placeholder="Tìm trong thương hiệu…">
+      <div style="flex:1;min-width:0">
+        <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
+          <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)">
+            <use href="#i-book-open"></use>
+          </svg> Sổ tay thương hiệu
+        </h2>
+        <div style="font-size:var(--text-sm);color:var(--text-muted)">Chỉ mình bạn thấy · bỏ lúc nào cũng được</div>
       </div>
-      <button class="btn btn--ghost btn--icon show-mobile" data-open="#notifications" aria-label="Thông báo">
-        <span class="has-dot" data-count="2"><svg class="icon icon--sm"><use href="#i-bell"></use></svg></span>
-      </button>
     </header>
+    <div class="panel__body">
+      <div class="notebook-body">
 
-    <div class="page-body">
-      <div class="profile">
+        <p class="notebook__intro">Nơi gom những điều muốn nhớ về thương hiệu — một câu chuyện, một ý tưởng, một lời
+          khách khen.</p>
 
-        <!-- ===== Card thương hiệu ===== -->
-        <div class="card brand-head">
-          <span class="brand-head__badge">B</span>
-          <div class="brand-head__main">
-            <div class="brand-head__name">Tiệm Bưởi Năm Rành</div>
-            <div class="brand-head__sub">Thành lập 2021 · Nông sản · Bến Tre</div>
-          </div>
-          <button class="btn btn--ghost" data-open="#brand-settings">
-            <svg class="icon icon--sm"><use href="#i-settings"></use></svg> Cài đặt thương hiệu
+        <div class="card note-compose">
+          <textarea class="input" id="note-input" placeholder="Ghi lại điều muốn nhớ…"
+            aria-label="Ghi chú mới"></textarea>
+          <button class="btn btn--sm" style="align-self:flex-end" data-note-add>
+            <svg class="icon icon--sm">
+              <use href="#i-plus"></use>
+            </svg> Lưu vào sổ
           </button>
         </div>
 
-        <!-- ===== Insight / gợi ý bồi đắp ===== -->
-        <div class="card insight">
-          <span class="insight__ic"><svg class="icon icon--md"><use href="#i-sparkles"></use></svg></span>
-          <div class="insight__body">
-            <div class="insight__label">Gợi ý cho nhà mình</div>
-            <div class="insight__text">Ngành đang chuộng <b>bưởi sấy dẻo</b>. Kể chuyện <b>lò sấy 12 tiếng</b> của tiệm để bồi thêm cho tầng <b>Sản phẩm &amp; cách làm</b> — cây sẽ xanh hơn.</div>
-          </div>
-          <a class="btn btn--sm" href="studio-chat.html?room=story&ctx=K%E1%BB%83%20chuy%E1%BB%87n%20l%C3%B2%20s%E1%BA%A5y%2012%20ti%E1%BA%BFng" style="flex:none;align-self:center">
-            <svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Viết ngay
-          </a>
+        <div class="note-list" id="note-list">
+
+          <article class="card note">
+            <div class="note__top">
+              <div class="note__text">Vườn bưởi của ba, hơn 20 năm — dùng làm <b>câu chuyện gốc</b> của thương hiệu.
+              </div>
+              <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg
+                  class="icon icon--sm">
+                  <use href="#i-more-horizontal"></use>
+                </svg></button>
+            </div>
+            <div class="note__meta"><span class="note__src"><svg class="icon icon--sm">
+                  <use href="#i-sparkles"></use>
+                </svg> Chat AI</span> · 3 ngày trước</div>
+            <div class="note__actions" hidden>
+              <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm">
+                  <use href="#i-pencil"></use>
+                </svg> Sửa</button>
+              <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg
+                  class="icon icon--sm">
+                  <use href="#i-trash"></use>
+                </svg> Bỏ</button>
+            </div>
+            <div class="note__edit" hidden>
+              <textarea class="input"></textarea>
+              <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm">
+                  <use href="#i-check"></use>
+                </svg> Lưu</button>
+            </div>
+          </article>
+
+          <article class="card note">
+            <div class="note__top">
+              <div class="note__text">Bao bì bưởi sấy nên hút chân không để giữ giòn lâu.</div>
+              <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg
+                  class="icon icon--sm">
+                  <use href="#i-more-horizontal"></use>
+                </svg></button>
+            </div>
+            <div class="note__meta"><span class="note__src"><svg class="icon icon--sm">
+                  <use href="#i-message-circle"></use>
+                </svg> Cộng đồng · Admin trả lời</span> · Hôm qua</div>
+            <div class="note__actions" hidden>
+              <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm">
+                  <use href="#i-pencil"></use>
+                </svg> Sửa</button>
+              <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg
+                  class="icon icon--sm">
+                  <use href="#i-trash"></use>
+                </svg> Bỏ</button>
+            </div>
+            <div class="note__edit" hidden>
+              <textarea class="input"></textarea>
+              <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm">
+                  <use href="#i-check"></use>
+                </svg> Lưu</button>
+            </div>
+          </article>
+
+          <article class="card note">
+            <div class="note__top">
+              <div class="note__text">Giá bưởi da xanh tăng 15% dịp cuối năm — có thể làm bài đăng.</div>
+              <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg
+                  class="icon icon--sm">
+                  <use href="#i-more-horizontal"></use>
+                </svg></button>
+            </div>
+            <div class="note__meta"><span class="note__src"><svg class="icon icon--sm">
+                  <use href="#i-newspaper"></use>
+                </svg> Bản tin ngành</span> · 2 ngày trước</div>
+            <div class="note__actions" hidden>
+              <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm">
+                  <use href="#i-pencil"></use>
+                </svg> Sửa</button>
+              <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg
+                  class="icon icon--sm">
+                  <use href="#i-trash"></use>
+                </svg> Bỏ</button>
+            </div>
+            <div class="note__edit" hidden>
+              <textarea class="input"></textarea>
+              <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm">
+                  <use href="#i-check"></use>
+                </svg> Lưu</button>
+            </div>
+          </article>
+
         </div>
 
-        <!-- ===== Cây thương hiệu ===== -->
-        <div class="card">
-          <div style="display:flex;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap">
-            <div style="flex:1;min-width:0">
-              <div class="tree__title">Cây Thương Hiệu của tiệm mình</div>
-              <div class="tree__sub">Càng kể nhiều, cây càng xanh — bài viết càng hay.</div>
-            </div>
-            <button class="btn btn--soft btn--sm" onclick="toast('Mở nhánh để bồi đắp cây…')">
-              <svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa cây
-            </button>
-          </div>
-
-          <div class="tree__grid">
-            <!-- Hình cây 3 tầng -->
-            <figure class="tree-figure" style="margin:0">
-              <img src="../assets/images/tree-model.jpg" alt="Cây thương hiệu 3 tầng">
-              <figcaption class="tree-figure__cap">Cây 3 tầng · 2/3 tầng đã xanh</figcaption>
-            </figure>
-
-            <!-- 3 tầng accordion -->
-            <div class="tiers">
-
-              <details class="tier" open>
-                <summary class="tier__head">
-                  <img class="tier__icon" src="../assets/icons/re.png" alt="">
-                  <span class="tier__name">Gốc rễ · Câu chuyện</span>
-                  <span class="badge badge--success tier__count">2 / 2</span>
-                  <svg class="icon icon--sm tier__chev"><use href="#i-chevron-right"></use></svg>
-                </summary>
-                <div class="tier__body">
-                  <button class="branch branch--filled" onclick="toast('Mở chuyện: Vườn bưởi của ba')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Vườn bưởi của ba</span>
-                      <span class="branch__sub">Gốc rễ hơn 20 năm, nhà mình về tiếp quản 2021.</span>
-                    </span>
-                  </button>
-                  <button class="branch branch--filled" onclick="toast('Mở chuyện: Vì sao chọn nghề')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Vì sao chọn nghề này</span>
-                      <span class="branch__sub">Giữ nghề nhà, làm thêm bưởi sấy cho đỡ phí mùa.</span>
-                    </span>
-                  </button>
-                </div>
-              </details>
-
-              <details class="tier" open>
-                <summary class="tier__head">
-                  <img class="tier__icon" src="../assets/icons/la.png" alt="">
-                  <span class="tier__name">Sản phẩm &amp; cách làm</span>
-                  <span class="badge badge--pending tier__count">1 / 2</span>
-                  <svg class="icon icon--sm tier__chev"><use href="#i-chevron-right"></use></svg>
-                </summary>
-                <div class="tier__body">
-                  <button class="branch branch--filled" onclick="toast('Mở chuyện: Bưởi sấy dẻo')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Bưởi sấy dẻo — sản phẩm chính</span>
-                      <span class="branch__sub">Hộp 250g, sấy chậm không tẩm đường.</span>
-                    </span>
-                  </button>
-                  <button class="branch branch--empty" onclick="toast('Kể thêm: Quy trình lò sấy')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-plus"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Quy trình lò sấy 12 tiếng</span>
-                      <span class="branch__sub">Chưa kể — bấm để bồi đắp nhánh này.</span>
-                    </span>
-                  </button>
-                </div>
-              </details>
-
-              <details class="tier">
-                <summary class="tier__head">
-                  <img class="tier__icon" src="../assets/icons/qua-ngot.png" alt="">
-                  <span class="tier__name">Khách hàng &amp; thành quả</span>
-                  <span class="badge tier__count"><svg class="icon icon--sm"><use href="#i-plus"></use></svg> 0 / 2</span>
-                  <svg class="icon icon--sm tier__chev"><use href="#i-chevron-right"></use></svg>
-                </summary>
-                <div class="tier__body">
-                  <button class="branch branch--empty" onclick="toast('Kể thêm: Khách quen mua Tết')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-plus"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Khách quen mua Tết</span>
-                      <span class="branch__sub">Chưa kể — bấm để bồi đắp nhánh này.</span>
-                    </span>
-                  </button>
-                  <button class="branch branch--empty" onclick="toast('Kể thêm: Phản hồi của khách')">
-                    <span class="branch__mark"><svg class="icon icon--sm"><use href="#i-plus"></use></svg></span>
-                    <span style="min-width:0">
-                      <span class="branch__label">Phản hồi của khách</span>
-                      <span class="branch__sub">Chưa kể — bấm để bồi đắp nhánh này.</span>
-                    </span>
-                  </button>
-                </div>
-              </details>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== 2 danh sách: đã lưu / đã đăng ===== -->
-        <div class="post-cols">
-
-          <section>
-            <div class="post-col__head"><svg class="icon icon--sm"><use href="#i-bookmark"></use></svg> Bài viết đã lưu (3)</div>
-            <div class="post-list">
-              <div class="post-item">Bưởi sấy kết hợp mật ong đang hút giới trẻ</div>
-              <div class="post-item">Chợ Tết online: đặc sản quê được đặt mua tăng mạnh</div>
-              <div class="post-item">Bán khô cá qua mạng, làm sao cho khách tin là hàng nhà làm thật?</div>
-            </div>
-          </section>
-
-          <section>
-            <div class="post-col__head"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg> Bài viết đã đăng</div>
-            <div class="post-list">
-              <div class="post-item post-item--answered">
-                Bao bì bưởi sấy nên dùng loại nào để giữ giòn lâu?
-                <span class="post-item__tag"><svg class="icon icon--sm" style="vertical-align:-3px"><use href="#i-check"></use></svg> Admin đã đăng &amp; trả lời — xem trong Cộng đồng</span>
-              </div>
-              <div class="post-item">
-                <span class="post-item__meta">Hỏi: nên in nhãn ở đâu cho rẻ mà đẹp? · <svg class="icon icon--sm" style="vertical-align:-3px"><use href="#i-clock"></use></svg> chờ admin duyệt</span>
-              </div>
-              <div class="post-item">
-                Hỏi: nên in nhãn ở đâu cho rẻ mà đẹp? <span class="post-item__meta">· 8 trả lời</span>
-              </div>
-            </div>
-          </section>
-
+        <div class="note-empty" id="note-empty" hidden>
+          <img src="../assets/icons/binh-tuoi.png" alt="">
+          <div class="note-empty__title">Sổ còn trống</div>
+          <div class="note-empty__sub">Thấy bài hay ở Cộng đồng hay Bản tin ngành thì bấm “Ghi vào sổ”, hoặc gõ trực
+            tiếp ở ô trên.</div>
         </div>
 
       </div>
     </div>
-  </main>
+  </section>
 
-  <!-- NAV BOTTOM (mobile) -->
-  <nav class="nav nav--bottom" aria-label="Điều hướng chính">
-    <ul class="nav__items">
-      <li><a class="nav__item" href="community-feed.html"><img src="../assets/icons/re.png" alt=""> Cộng đồng</a></li>
-      <li><a class="nav__item nav__item--raised" href="studio-chat.html"><span class="nav__icon-box"><img src="../assets/icons/binh-tuoi.png" alt="" style="width:24px;height:24px"></span> Chat AI</a></li>
-      <li><a class="nav__item" href="knowledge-base.html"><img src="../assets/icons/la.png" alt=""> Kinh nghiệm</a></li>
-      <li><a class="nav__item is-active" href="profile-brand-tree.html"><img src="../assets/icons/qua-ngot.png" alt=""> Cá nhân</a></li>
-    </ul>
-  </nav>
-</div>
-
-<!-- ===== SIDEBAR (mobile) ===== -->
-<div class="sidebar-scrim" id="sidebar-scrim" hidden data-close="#sidebar"></div>
-<aside class="sidebar" id="sidebar" hidden aria-label="Menu">
-  <div class="nav__top">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <a class="nav__brand" href="community-feed.html"><img src="../assets/images/logo-composite-green.png" alt="Cây Thương Hiệu"></a>
-      <button class="btn btn--ghost btn--icon" data-close="#sidebar" aria-label="Đóng"><svg class="icon icon--sm"><use href="#i-x"></use></svg></button>
-    </div>
-    <div style="position:relative">
-    <button class="brand-switcher" data-toggle="#brand-menu-side" aria-haspopup="true" aria-label="Đổi thương hiệu">
-      <span class="brand-switcher__badge">B</span>
-      <span class="brand-switcher__label">Tiệm Bưởi Năm Rành</span>
-      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
-    </button>
-    <div class="menu menu--pop" id="brand-menu-side" hidden style="position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30">
-      <button class="menu__item"><span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">B</span> Tiệm Bưởi Năm Rành <svg class="icon icon--sm" style="margin-left:auto;color:var(--brand)"><use href="#i-check"></use></svg></button>
-      <button class="menu__item" data-open="#confirm-switch"><span class="brand-switcher__badge" style="width:24px;height:24px;font-size:var(--text-sm)">C</span> Cà phê Chị Tư</button>
-    </div>
-    </div>
-  </div>
-
-  <div class="nav__divider"></div>
-
-  <div class="brand-info">
-    <div class="brand-info__main">
-      <div class="brand-info__name">Tiệm Bưởi Năm Rành</div>
-      <div class="brand-info__meta">Thành lập 2021 · Nông sản</div>
-    </div>
-    <button class="brand-info__link" data-open="#notebook">
-      <svg class="icon icon--sm"><use href="#i-book-open"></use></svg>
-      Sổ tay thương hiệu
-      <svg class="icon icon--sm brand-info__chev"><use href="#i-chevron-right"></use></svg>
-    </button>
-  </div>
-
-  <div class="nav__divider"></div>
-
-  <div class="nav__menu">
-    <span class="nav__group-label">Thương hiệu</span>
-    <a class="menu__item" href="brand-manage.html?new=1"><svg class="icon"><use href="#i-plus"></use></svg> Tạo thương hiệu mới</a>
-    <a class="menu__item" href="brand-manage.html"><svg class="icon"><use href="#i-settings"></use></svg> Quản lý thương hiệu</a>
-  </div>
-
-  <div class="nav__spacer"></div>
-  <div class="nav__divider"></div>
-
-  <div class="nav__footer">
-    <button class="menu__item" data-open="#notifications"><span class="has-dot" data-count="2"><svg class="icon"><use href="#i-bell"></use></svg></span> Thông báo</button>
-    <div style="position:relative">
-    <button class="account" data-toggle="#account-menu-side" aria-haspopup="true" aria-label="Tài khoản">
-      <span class="avatar avatar--sm">D</span>
-      <span class="account__meta"><span class="account__name">Doanh chủ mới</span><span class="account__role">Chưa đăng nhập</span></span>
-      <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-chevron-down"></use></svg>
-    </button>
-    <div class="menu menu--pop" id="account-menu-side" hidden style="position:absolute;bottom:calc(100% + 6px);left:0;right:0;z-index:30">
-      <button class="menu__item" onclick="toast('Mở cài đặt hồ sơ…')"><svg class="icon"><use href="#i-settings"></use></svg> Cài đặt hồ sơ</button>
-      <button class="menu__item" onclick="toast('Mở gói thành viên…')"><svg class="icon"><use href="#i-sparkles"></use></svg> Gói thành viên</button>
-      <button class="menu__item" onclick="toast('Mở trợ giúp &amp; góp ý…')"><svg class="icon"><use href="#i-message-circle"></use></svg> Trợ giúp &amp; góp ý</button>
-      <div class="menu__sep"></div>
-      <button class="menu__item" style="color:var(--danger)" onclick="toast('Đã đăng xuất')"><svg class="icon"><use href="#i-log-out"></use></svg> Đăng xuất</button>
-    </div>
-    </div>
-  </div>
-</aside>
-
-<!-- ===== SỔ TAY (drawer↔page) — nguồn: components/notebook.html ===== -->
-<div class="panel-scrim" id="notebook-scrim" hidden data-close="#notebook"></div>
-<section class="panel panel--wide" id="notebook" hidden aria-label="Sổ tay thương hiệu">
-  <header class="panel__head">
-    <button class="btn btn--ghost btn--icon" data-close="#notebook" aria-label="Đóng sổ tay">
-      <svg class="icon icon--sm"><use href="#i-x"></use></svg>
-    </button>
-    <div style="flex:1;min-width:0">
-      <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
-        <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)"><use href="#i-book-open"></use></svg> Sổ tay thương hiệu
-      </h2>
-      <div style="font-size:var(--text-sm);color:var(--text-muted)">Chỉ mình bạn thấy · bỏ lúc nào cũng được</div>
-    </div>
-  </header>
-  <div class="panel__body">
-    <div class="notebook-body">
-
-      <p class="notebook__intro">Nơi gom những điều muốn nhớ về thương hiệu — một câu chuyện, một ý tưởng, một lời khách khen.</p>
-
-      <div class="card note-compose">
-        <textarea class="input" id="note-input" placeholder="Ghi lại điều muốn nhớ…" aria-label="Ghi chú mới"></textarea>
-        <button class="btn btn--sm" style="align-self:flex-end" data-note-add>
-          <svg class="icon icon--sm"><use href="#i-plus"></use></svg> Lưu vào sổ
-        </button>
+  <!-- ===== TOAST REGION ===== -->
+  <!-- ===== OVERLAY: Xác nhận đổi thương hiệu (nguồn: overlays/confirm-switch-brand.html) ===== -->
+  <div class="overlay" id="confirm-switch" hidden>
+    <div class="overlay__scrim" data-close="#confirm-switch"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title"
+      style="width:min(420px,100%);gap:var(--space-4);text-align:center;align-items:center">
+      <div class="sheet__grab"></div>
+      <span class="brand-switcher__badge" style="width:56px;height:56px;font-size:var(--text-xl)">C</span>
+      <div>
+        <h2 id="cs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-lg2)">Đổi sang “Cà phê
+          Chị Tư”?</h2>
+        <p style="margin:8px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Sổ tay, cây thương hiệu và nội dung
+          sẽ hiển thị theo thương hiệu này. Đổi lại lúc nào cũng được.</p>
       </div>
-
-      <div class="note-list" id="note-list">
-
-        <article class="card note">
-          <div class="note__top">
-            <div class="note__text">Vườn bưởi của ba, hơn 20 năm — dùng làm <b>câu chuyện gốc</b> của thương hiệu.</div>
-            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
-          </div>
-          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> Chat AI</span> · 3 ngày trước</div>
-          <div class="note__actions" hidden>
-            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
-            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
-          </div>
-          <div class="note__edit" hidden>
-            <textarea class="input"></textarea>
-            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
-          </div>
-        </article>
-
-        <article class="card note">
-          <div class="note__top">
-            <div class="note__text">Bao bì bưởi sấy nên hút chân không để giữ giòn lâu.</div>
-            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
-          </div>
-          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg> Cộng đồng · Admin trả lời</span> · Hôm qua</div>
-          <div class="note__actions" hidden>
-            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
-            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
-          </div>
-          <div class="note__edit" hidden>
-            <textarea class="input"></textarea>
-            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
-          </div>
-        </article>
-
-        <article class="card note">
-          <div class="note__top">
-            <div class="note__text">Giá bưởi da xanh tăng 15% dịp cuối năm — có thể làm bài đăng.</div>
-            <button class="btn btn--ghost btn--icon btn--sm note__menu-btn" data-note-menu aria-label="Tùy chọn"><svg class="icon icon--sm"><use href="#i-more-horizontal"></use></svg></button>
-          </div>
-          <div class="note__meta"><span class="note__src"><svg class="icon icon--sm"><use href="#i-newspaper"></use></svg> Bản tin ngành</span> · 2 ngày trước</div>
-          <div class="note__actions" hidden>
-            <button class="btn btn--ghost btn--sm" data-note-edit><svg class="icon icon--sm"><use href="#i-pencil"></use></svg> Sửa</button>
-            <button class="btn btn--ghost btn--sm" style="color:var(--danger)" data-note-del><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Bỏ</button>
-          </div>
-          <div class="note__edit" hidden>
-            <textarea class="input"></textarea>
-            <button class="btn btn--sm" style="align-self:flex-end" data-note-save><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu</button>
-          </div>
-        </article>
-
+      <div style="display:flex;gap:var(--space-3);width:100%">
+        <button class="btn btn--ghost" data-close="#confirm-switch" style="flex:1">Thôi</button>
+        <button class="btn" data-close="#confirm-switch" onclick="toast('Đã đổi sang Cà phê Chị Tư')"
+          style="flex:1"><svg class="icon icon--sm">
+            <use href="#i-check"></use>
+          </svg> Đổi thương hiệu</button>
       </div>
-
-      <div class="note-empty" id="note-empty" hidden>
-        <img src="../assets/icons/binh-tuoi.png" alt="">
-        <div class="note-empty__title">Sổ còn trống</div>
-        <div class="note-empty__sub">Thấy bài hay ở Cộng đồng hay Bản tin ngành thì bấm “Ghi vào sổ”, hoặc gõ trực tiếp ở ô trên.</div>
-      </div>
-
     </div>
   </div>
-</section>
 
-<!-- ===== TOAST REGION ===== -->
-<!-- ===== OVERLAY: Xác nhận đổi thương hiệu (nguồn: overlays/confirm-switch-brand.html) ===== -->
-<div class="overlay" id="confirm-switch" hidden>
-  <div class="overlay__scrim" data-close="#confirm-switch"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title" style="width:min(420px,100%);gap:var(--space-4);text-align:center;align-items:center">
-    <div class="sheet__grab"></div>
-    <span class="brand-switcher__badge" style="width:56px;height:56px;font-size:var(--text-xl)">C</span>
-    <div>
-      <h2 id="cs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-lg2)">Đổi sang “Cà phê Chị Tư”?</h2>
-      <p style="margin:8px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Sổ tay, cây thương hiệu và nội dung sẽ hiển thị theo thương hiệu này. Đổi lại lúc nào cũng được.</p>
-    </div>
-    <div style="display:flex;gap:var(--space-3);width:100%">
-      <button class="btn btn--ghost" data-close="#confirm-switch" style="flex:1">Thôi</button>
-      <button class="btn" data-close="#confirm-switch" onclick="toast('Đã đổi sang Cà phê Chị Tư')" style="flex:1"><svg class="icon icon--sm"><use href="#i-check"></use></svg> Đổi thương hiệu</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== OVERLAY: Cài đặt thương hiệu (nguồn: overlays/brand-settings.html) ===== -->
-<div class="overlay" id="brand-settings" hidden>
-  <div class="overlay__scrim" data-close="#brand-settings"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bs-title" style="width:min(540px,100%);gap:var(--space-4)">
-    <div class="sheet__grab"></div>
-    <header style="display:flex;align-items:flex-start;gap:var(--space-3)">
-      <div style="flex:1;min-width:0">
-        <h2 id="bs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-xl)">Cài đặt thương hiệu</h2>
-        <p style="margin:4px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Chỉnh thông tin của <b>Tiệm Bưởi Năm Rành</b>.</p>
-      </div>
-      <button class="btn btn--ghost btn--icon" data-close="#brand-settings" aria-label="Đóng"><svg class="icon icon--sm"><use href="#i-x"></use></svg></button>
-    </header>
-    <form style="display:flex;flex-direction:column;gap:var(--space-4)" onsubmit="return false">
-      <div style="display:flex;align-items:center;gap:var(--space-4)">
-        <span class="brand-head__badge" style="width:52px;height:52px">B</span>
+  <!-- ===== OVERLAY: Cài đặt thương hiệu (nguồn: overlays/brand-settings.html) ===== -->
+  <div class="overlay" id="brand-settings" hidden>
+    <div class="overlay__scrim" data-close="#brand-settings"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bs-title"
+      style="width:min(540px,100%);gap:var(--space-4)">
+      <div class="sheet__grab"></div>
+      <header style="display:flex;align-items:flex-start;gap:var(--space-3)">
         <div style="flex:1;min-width:0">
-          <div style="font-size:var(--text-sm2);font-weight:var(--weight-body-semibold)">Ảnh đại diện</div>
-          <div style="font-size:var(--text-sm);color:var(--text-muted)">Tạm dùng chữ cái đầu — tải logo sau cũng được.</div>
+          <h2 id="bs-title" style="margin:0;font-family:var(--font-display);font-size:var(--text-xl)">Cài đặt thương
+            hiệu</h2>
+          <p style="margin:4px 0 0;font-size:var(--text-sm2);color:var(--text-muted)">Chỉnh thông tin của <b>Tiệm Bưởi
+              Năm Rành</b>.</p>
         </div>
-        <button class="btn btn--ghost btn--sm" onclick="toast('Mở thư viện ảnh…')">Đổi ảnh</button>
-      </div>
-      <div class="field">
-        <label class="field__label" for="bs-name">Tên thương hiệu</label>
-        <input class="input" id="bs-name" value="Tiệm Bưởi Năm Rành" autocomplete="off">
-      </div>
-      <div class="field">
-        <label class="field__label" for="bs-cat">Ngành nghề</label>
-        <div class="select-wrap">
-          <select class="input select" id="bs-cat">
-            <option selected>Nông sản</option><option>Ăn uống</option><option>Thời trang</option><option>Thủ công · Quà tặng</option><option>Khác</option>
-          </select>
-          <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+        <button class="btn btn--ghost btn--icon" data-close="#brand-settings" aria-label="Đóng"><svg
+            class="icon icon--sm">
+            <use href="#i-x"></use>
+          </svg></button>
+      </header>
+      <form style="display:flex;flex-direction:column;gap:var(--space-4)" onsubmit="return false">
+        <div style="display:flex;align-items:center;gap:var(--space-4)">
+          <span class="brand-head__badge" style="width:52px;height:52px">B</span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:var(--text-sm2);font-weight:var(--weight-body-semibold)">Ảnh đại diện</div>
+            <div style="font-size:var(--text-sm);color:var(--text-muted)">Tạm dùng chữ cái đầu — tải logo sau cũng được.
+            </div>
+          </div>
+          <button class="btn btn--ghost btn--sm" onclick="toast('Mở thư viện ảnh…')">Đổi ảnh</button>
         </div>
-      </div>
-      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
-        <div class="field" style="flex:1;min-width:120px">
-          <label class="field__label" for="bs-year">Năm thành lập</label>
-          <input class="input" id="bs-year" value="2021" inputmode="numeric">
+        <div class="field">
+          <label class="field__label" for="bs-name">Tên thương hiệu</label>
+          <input class="input" id="bs-name" value="Tiệm Bưởi Năm Rành" autocomplete="off">
         </div>
-        <div class="field" style="flex:2;min-width:160px">
-          <label class="field__label" for="bs-place">Nơi bán</label>
-          <input class="input" id="bs-place" value="Bến Tre" autocomplete="off">
+        <div class="field">
+          <label class="field__label" for="bs-cat">Ngành nghề</label>
+          <div class="select-wrap">
+            <select class="input select" id="bs-cat">
+              <option selected>Nông sản</option>
+              <option>Ăn uống</option>
+              <option>Thời trang</option>
+              <option>Thủ công · Quà tặng</option>
+              <option>Khác</option>
+            </select>
+            <svg class="icon icon--sm">
+              <use href="#i-chevron-down"></use>
+            </svg>
+          </div>
         </div>
+        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+          <div class="field" style="flex:1;min-width:120px">
+            <label class="field__label" for="bs-year">Năm thành lập</label>
+            <input class="input" id="bs-year" value="2021" inputmode="numeric">
+          </div>
+          <div class="field" style="flex:2;min-width:160px">
+            <label class="field__label" for="bs-place">Nơi bán</label>
+            <input class="input" id="bs-place" value="Bến Tre" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="bs-desc">Giới thiệu ngắn</label>
+          <textarea class="input" id="bs-desc"
+            rows="2">Bưởi da xanh &amp; bưởi sấy dẻo, làm từ vườn nhà hơn 20 năm.</textarea>
+        </div>
+      </form>
+      <div class="card"
+        style="border-color:var(--danger);background:transparent;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
+        <div style="flex:1;min-width:160px">
+          <div style="font-weight:var(--weight-body-semibold);font-size:var(--text-sm2)">Xoá thương hiệu này</div>
+          <div style="font-size:var(--text-sm);color:var(--text-muted)">Sổ tay, cây và nội dung của thương hiệu sẽ bị
+            gỡ.</div>
+        </div>
+        <button class="btn btn--ghost btn--sm" style="color:var(--danger)"
+          onclick="toast('Cần xác nhận để xoá — thao tác này không hoàn tác')"><svg class="icon icon--sm">
+            <use href="#i-trash"></use>
+          </svg> Xoá</button>
       </div>
-      <div class="field">
-        <label class="field__label" for="bs-desc">Giới thiệu ngắn</label>
-        <textarea class="input" id="bs-desc" rows="2">Bưởi da xanh &amp; bưởi sấy dẻo, làm từ vườn nhà hơn 20 năm.</textarea>
+      <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
+        <button class="btn btn--ghost" data-close="#brand-settings">Huỷ</button>
+        <button class="btn" data-close="#brand-settings" onclick="toast('Đã lưu thay đổi')"><svg class="icon icon--sm">
+            <use href="#i-check"></use>
+          </svg> Lưu thay đổi</button>
       </div>
-    </form>
-    <div class="card" style="border-color:var(--danger);background:transparent;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
-      <div style="flex:1;min-width:160px">
-        <div style="font-weight:var(--weight-body-semibold);font-size:var(--text-sm2)">Xoá thương hiệu này</div>
-        <div style="font-size:var(--text-sm);color:var(--text-muted)">Sổ tay, cây và nội dung của thương hiệu sẽ bị gỡ.</div>
-      </div>
-      <button class="btn btn--ghost btn--sm" style="color:var(--danger)" onclick="toast('Cần xác nhận để xoá — thao tác này không hoàn tác')"><svg class="icon icon--sm"><use href="#i-trash"></use></svg> Xoá</button>
-    </div>
-    <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
-      <button class="btn btn--ghost" data-close="#brand-settings">Huỷ</button>
-      <button class="btn" data-close="#brand-settings" onclick="toast('Đã lưu thay đổi')"><svg class="icon icon--sm"><use href="#i-check"></use></svg> Lưu thay đổi</button>
     </div>
   </div>
-</div>
 
-<!-- ===== THÔNG BÁO (drawer↔page) — nguồn: components/notifications.html ===== -->
-<div class="panel-scrim" id="notifications-scrim" hidden data-close="#notifications"></div>
-<section class="panel panel--wide" id="notifications" hidden aria-label="Thông báo">
-  <header class="panel__head">
-    <button class="btn btn--ghost btn--icon" data-close="#notifications" aria-label="Đóng thông báo">
-      <svg class="icon icon--sm"><use href="#i-x"></use></svg>
-    </button>
-    <div style="flex:1;min-width:0">
-      <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
-        <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)"><use href="#i-bell"></use></svg> Thông báo
-      </h2>
-      <div style="font-size:var(--text-sm);color:var(--text-muted)">Cập nhật mới nhất về nhà mình</div>
+  <!-- ===== THÔNG BÁO (drawer↔page) — nguồn: components/notifications.html ===== -->
+  <div class="panel-scrim" id="notifications-scrim" hidden data-close="#notifications"></div>
+  <section class="panel panel--wide" id="notifications" hidden aria-label="Thông báo">
+    <header class="panel__head">
+      <button class="btn btn--ghost btn--icon" data-close="#notifications" aria-label="Đóng thông báo">
+        <svg class="icon icon--sm">
+          <use href="#i-x"></use>
+        </svg>
+      </button>
+      <div style="flex:1;min-width:0">
+        <h2 style="margin:0;font-size:var(--text-lg2);font-family:var(--font-display)">
+          <svg class="icon icon--sm" style="vertical-align:-3px;color:var(--brand)">
+            <use href="#i-bell"></use>
+          </svg> Thông báo
+        </h2>
+        <div style="font-size:var(--text-sm);color:var(--text-muted)">Cập nhật mới nhất về nhà mình</div>
+      </div>
+      <button class="btn btn--ghost btn--sm" data-notif-read style="flex:none">
+        <svg class="icon icon--sm">
+          <use href="#i-check"></use>
+        </svg> Đánh dấu đã đọc
+      </button>
+    </header>
+    <div class="panel__body">
+      <div class="notif-list" id="notif-list">
+        <div class="notif-group__label">Mới</div>
+        <a class="notif notif--unread" href="community-feed.html">
+          <span class="notif__icon"><svg class="icon icon--sm">
+              <use href="#i-message-circle"></use>
+            </svg></span>
+          <div class="notif__body">
+            <div class="notif__text">Admin vừa <b>trả lời</b> câu hỏi “Bao bì bưởi sấy nên dùng loại nào để giòn lâu?”
+              của bạn.</div>
+            <div class="notif__time">2 giờ trước</div>
+          </div>
+          <span class="notif__dot"></span>
+        </a>
+        <a class="notif notif--unread" href="community-feed.html">
+          <span class="notif__icon"><svg class="icon icon--sm">
+              <use href="#i-newspaper"></use>
+            </svg></span>
+          <div class="notif__body">
+            <div class="notif__text"><b>Bản tin ngành</b> mới: “Bưởi da xanh tăng giá 15% dịp cuối năm” — có thể làm bài
+              đăng.</div>
+            <div class="notif__time">Hôm nay</div>
+          </div>
+          <span class="notif__dot"></span>
+        </a>
+        <div class="notif-group__label">Trước đó</div>
+        <a class="notif" href="profile-brand-tree.html">
+          <span class="notif__icon"><svg class="icon icon--sm">
+              <use href="#i-sparkles"></use>
+            </svg></span>
+          <div class="notif__body">
+            <div class="notif__text">Phần <b>Chất riêng của tiệm</b> còn nhiều nhánh chưa kể — bồi thêm để cây xanh hơn
+              nha.</div>
+            <div class="notif__time">2 ngày trước</div>
+          </div>
+        </a>
+        <a class="notif" href="studio-chat.html?room=story">
+          <span class="notif__icon"><svg class="icon icon--sm">
+              <use href="#i-sparkles"></use>
+            </svg></span>
+          <div class="notif__body">
+            <div class="notif__text">Chào mừng nhà mình! Bắt đầu bằng việc <b>kể câu chuyện đầu tiên</b> cho cây thương
+              hiệu.</div>
+            <div class="notif__time">3 ngày trước</div>
+          </div>
+        </a>
+      </div>
+      <div class="notif-empty" id="notif-empty" hidden>Chưa có thông báo nào.</div>
     </div>
-    <button class="btn btn--ghost btn--sm" data-notif-read style="flex:none">
-      <svg class="icon icon--sm"><use href="#i-check"></use></svg> Đánh dấu đã đọc
-    </button>
-  </header>
-  <div class="panel__body">
-    <div class="notif-list" id="notif-list">
-      <div class="notif-group__label">Mới</div>
-      <a class="notif notif--unread" href="community-feed.html">
-        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-message-circle"></use></svg></span>
-        <div class="notif__body">
-          <div class="notif__text">Admin vừa <b>trả lời</b> câu hỏi “Bao bì bưởi sấy nên dùng loại nào để giòn lâu?” của bạn.</div>
-          <div class="notif__time">2 giờ trước</div>
-        </div>
-        <span class="notif__dot"></span>
-      </a>
-      <a class="notif notif--unread" href="community-feed.html">
-        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-newspaper"></use></svg></span>
-        <div class="notif__body">
-          <div class="notif__text"><b>Bản tin ngành</b> mới: “Bưởi da xanh tăng giá 15% dịp cuối năm” — có thể làm bài đăng.</div>
-          <div class="notif__time">Hôm nay</div>
-        </div>
-        <span class="notif__dot"></span>
-      </a>
-      <div class="notif-group__label">Trước đó</div>
-      <a class="notif" href="profile-brand-tree.html">
-        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
-        <div class="notif__body">
-          <div class="notif__text">Tầng <b>Sản phẩm &amp; cách làm</b> còn 1 nhánh chưa kể — bồi thêm để cây xanh hơn nha.</div>
-          <div class="notif__time">2 ngày trước</div>
-        </div>
-      </a>
-      <a class="notif" href="studio-chat.html?room=story">
-        <span class="notif__icon"><svg class="icon icon--sm"><use href="#i-sparkles"></use></svg></span>
-        <div class="notif__body">
-          <div class="notif__text">Chào mừng nhà mình! Bắt đầu bằng việc <b>kể câu chuyện đầu tiên</b> cho cây thương hiệu.</div>
-          <div class="notif__time">3 ngày trước</div>
-        </div>
-      </a>
-    </div>
-    <div class="notif-empty" id="notif-empty" hidden>Chưa có thông báo nào.</div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== TOAST REGION ===== -->
-<div class="toast-region"></div>
+  <!-- ===== TOAST REGION ===== -->
+  <div class="toast-region"></div>
 
-<script src="../js/ui.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    /* Hình cây 3 dải: opacity mỗi dải theo tỉ lệ nhánh đã bồi của tầng tương ứng.
+       Tầng 0 (Gốc)→dải dưới · Tầng 1 (Chất riêng)→dải giữa · Tầng 2 (Chuyện)→dải trên. */
+    (function () {
+      var stack = document.getElementById("tree-stack");
+      if (!stack) return;
+      var tiers = document.querySelectorAll(".tiers .tier");
+      var filledTotal = 0, total = 0;
+      tiers.forEach(function (tier, i) {
+        var all = tier.querySelectorAll(".branch").length;
+        var filled = tier.querySelectorAll(".branch--filled").length;
+        filledTotal += filled; total += all;
+        var ratio = all ? filled / all : 0;
+        var band = stack.querySelector('.tree-band[data-tier="' + i + '"]');
+        if (band) band.style.setProperty("--fill", (0.22 + 0.78 * ratio).toFixed(3));
+      });
+      var cap = document.getElementById("tree-cap");
+      if (cap) {
+        var word = filledTotal === 0 ? "Cây mới ươm"
+          : (filledTotal >= total ? "Cây đã xanh tốt" : "Cây đang lớn");
+        cap.textContent = word + " · " + filledTotal + "/" + total + " nhánh đã xanh";
+      }
+    })();
+  </script>
 </body>
+
 </html>
