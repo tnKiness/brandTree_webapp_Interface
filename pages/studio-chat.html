@@ -366,13 +366,27 @@
                   <use href="#i-newspaper"></use>
                 </svg>
                 <div style="min-width:0">
-                  <div class="ctx-card__label">Viết từ bản tin ngành</div>
+                  <div class="ctx-card__label" id="ctx-label">Viết từ bản tin ngành</div>
                   <div class="ctx-card__title" id="ctx-title">Giá bưởi da xanh tăng 15% dịp cuối năm</div>
                 </div>
               </div>
 
               <!-- ============ PHÒNG: CÂU CHUYỆN CỦA TIỆM ============ -->
               <div class="thread" data-thread="story" hidden>
+
+                <!-- Trò chuyện MỚI: hiện khi mở từ 1 nhánh còn trống của Cây thương hiệu -->
+                <div id="story-fresh" hidden>
+                  <div class="msg msg--ai">
+                    <div class="bubble bubble--ai">
+                      Chào nhà mình! Mình cùng bồi nhánh <b id="story-fresh-topic">này</b> cho cây thương hiệu nha.
+                      <span class="bubble__hint">Kể mình nghe vài dòng — chuyện càng thiệt càng hay, mình gom lại thành
+                        câu chuyện thương hiệu.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Trò chuyện ĐÃ LƯU: nội dung nhánh đã bồi trước đó -->
+                <div id="story-saved">
                 <div class="msg msg--ai">
                   <div class="bubble bubble--ai">
                     Chào nhà mình! <b>Kể mình nghe tiệm mình bắt đầu từ đâu?</b>
@@ -425,6 +439,7 @@
                     <button class="chip">Bồi vô cây thương hiệu</button>
                   </div>
                 </div>
+                </div><!-- /#story-saved -->
               </div>
 
               <!-- ============ PHÒNG: BÀI ĐĂNG MẠNG XÃ HỘI ============ -->
@@ -1324,6 +1339,34 @@
         document.getElementById("ctx-title").textContent = ctx;
         document.getElementById("ctx-card").hidden = false;
       }
+
+      /* Mở từ 1 nhánh của Cây thương hiệu (trang Thương hiệu):
+           studio-chat.html?room=story&topic=<nhãn nhánh>[&new=1]
+           - new=1     → nhánh còn trống → mở trò chuyện MỚI (#story-fresh)
+           - không new → nhánh đã có thông tin → mở lại trò chuyện ĐÃ LƯU (#story-saved) */
+      var topic = q.get("topic");
+      if (topic) {
+        var isNew = q.get("new");
+        var lbl = document.getElementById("ctx-label");
+        if (lbl) lbl.textContent = isNew ? "Bồi nhánh cây thương hiệu" : "Nhánh cây thương hiệu";
+        document.getElementById("ctx-title").textContent = topic;
+        var ctxIconUse = document.querySelector("#ctx-card .icon use");
+        if (ctxIconUse) ctxIconUse.setAttribute("href", "#i-sparkles");
+        document.getElementById("ctx-card").hidden = false;
+
+        var fresh = document.getElementById("story-fresh");
+        var saved = document.getElementById("story-saved");
+        if (isNew) {
+          var ft = document.getElementById("story-fresh-topic");
+          if (ft) ft.textContent = "«" + topic + "»";
+          if (fresh) fresh.hidden = false;
+          if (saved) saved.hidden = true;
+        } else {
+          if (fresh) fresh.hidden = true;
+          if (saved) saved.hidden = false;
+        }
+      }
+
       if (q.get("room") || ctx) openRoom(q.get("room") || "post");
     })();
   </script>

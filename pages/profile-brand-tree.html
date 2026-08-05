@@ -304,13 +304,13 @@
                     <span class="tier__name">Cái gốc của tiệm</span>
                     <span class="badge tier__count"><svg class="icon icon--sm">
                         <use href="#i-plus"></use>
-                      </svg> 0 / 3</span>
+                      </svg> 1 / 3</span>
                     <svg class="icon icon--sm tier__chev">
                       <use href="#i-chevron-right"></use>
                     </svg>
                   </summary>
                   <div class="tier__body">
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Khách ruột của mình là ai')">
+                    <button class="branch branch--empty" data-topic="Khách ruột của mình là ai">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -319,7 +319,7 @@
                         <span class="branch__sub">Ai là người hay mua của tiệm mình? Cùng phác họa nha.</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Nỗi lo mình gỡ cho khách')">
+                    <button class="branch branch--empty" data-topic="Nỗi lo mình gỡ cho khách">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -328,9 +328,9 @@
                         <span class="branch__sub">Khách hay băn khoăn điều gì trước khi mua?</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Vì sao mình mở tiệm')">
+                    <button class="branch branch--filled" data-topic="Vì sao mình mở tiệm">
                       <span class="branch__mark"><svg class="icon icon--sm">
-                          <use href="#i-plus"></use>
+                          <use href="#i-check"></use>
                         </svg></span>
                       <span style="min-width:0">
                         <span class="branch__label">Vì sao mình mở tiệm</span>
@@ -353,7 +353,7 @@
                     </svg>
                   </summary>
                   <div class="tier__body">
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Chuyện của tiệm mình')">
+                    <button class="branch branch--empty" data-topic="Chuyện của tiệm mình">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -362,7 +362,7 @@
                         <span class="branch__sub">Hồi đầu mở tiệm vui buồn ra sao?</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Điều chỉ tiệm mình mới có')">
+                    <button class="branch branch--empty" data-topic="Điều chỉ tiệm mình mới có">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -371,7 +371,7 @@
                         <span class="branch__sub">Điều gì mà chỉ tiệm mình làm được, tiệm khác không có?</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Tiệm mình giống người thế nào')">
+                    <button class="branch branch--empty" data-topic="Tiệm mình giống người thế nào">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -380,7 +380,7 @@
                         <span class="branch__sub">Nếu tiệm là một người, tính tình ra sao?</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Cách tiệm mình ăn nói')">
+                    <button class="branch branch--empty" data-topic="Cách tiệm mình ăn nói">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -389,7 +389,7 @@
                         <span class="branch__sub">Tiệm mình nói chuyện với khách kiểu gì cho hợp?</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Câu nói để đời của tiệm')">
+                    <button class="branch branch--empty" data-topic="Câu nói để đời của tiệm">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -414,7 +414,7 @@
                     </svg>
                   </summary>
                   <div class="tier__body">
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Điều mình luôn muốn khách nhớ')">
+                    <button class="branch branch--empty" data-topic="Điều mình luôn muốn khách nhớ">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -423,7 +423,7 @@
                         <span class="branch__sub">Vài điều lúc nào cũng muốn khách nhớ về tiệm.</span>
                       </span>
                     </button>
-                    <button class="branch branch--empty" onclick="toast('Kể thêm: Mấy chuyện mình hay kể')">
+                    <button class="branch branch--empty" data-topic="Mấy chuyện mình hay kể">
                       <span class="branch__mark"><svg class="icon icon--sm">
                           <use href="#i-plus"></use>
                         </svg></span>
@@ -848,6 +848,24 @@
           : (filledTotal >= total ? "Cây đã xanh tốt" : "Cây đang lớn");
         cap.textContent = word + " · " + filledTotal + "/" + total + " nhánh đã xanh";
       }
+    })();
+
+    /* Bấm 1 nhánh ở Cây thương hiệu → mở phòng "Câu chuyện của Tiệm" ở Chat AI:
+         - Nhánh đã bồi (.branch--filled) → mở lại trò chuyện ĐÃ LƯU của nhánh đó.
+         - Nhánh còn trống (.branch--empty) → mở trò chuyện MỚI để kể cho nhánh đó.
+       Nhánh mang theo nhãn qua ?topic=… (và &new=1 nếu còn trống). */
+    (function () {
+      var tiers = document.querySelector(".tiers");
+      if (!tiers) return;
+      tiers.addEventListener("click", function (e) {
+        var b = e.target.closest(".branch");
+        if (!b) return;
+        var label = b.querySelector(".branch__label");
+        var topic = (b.getAttribute("data-topic") || (label && label.textContent) || "").trim();
+        var url = "studio-chat.html?room=story&topic=" + encodeURIComponent(topic);
+        if (!b.classList.contains("branch--filled")) url += "&new=1";
+        window.location.href = url;
+      });
     })();
   </script>
 </body>
